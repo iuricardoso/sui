@@ -1,0 +1,425 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Código-Fonte de libsui/src/sui.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('sui_8cpp_source.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">sui.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sui_8cpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * @file sui.cpp</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * @brief Implementação da ponte (bridge) entre a API C (@ref sui.h) e a camada C++ (@ref oosui.hpp).</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * @details</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * Este arquivo define a representação concreta do tipo opaco @ref SUI_t, a estrutura</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * auxiliar @ref ButtonContext e o adaptador de callback @ref internal_btn_cb, além</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * de implementar todas as funções `extern &quot;C&quot;` declaradas em @ref sui.h.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * @see sui.h</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * @see oosui.hpp</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="sui_8h.html">sui.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="oosui_8hpp.html">oosui.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;cstdarg&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"></span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * @defgroup sui_c_internal Ponte Interna C -&gt; C++ (sui.cpp)</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * @brief Estruturas e funções internas que conectam a API C à camada orientada a objetos OOSUI.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * @{</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"></span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * @brief Contexto interno usado para repassar cliques de `oosui::Button` para callbacks em C.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * @details</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> * Como `oosui::Button::ClickCallback` recebe `(Component&amp; sender, void* userData)` e</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"> * @ref sui_callback_t recebe apenas `(SUI ui)`, um ponteiro para `ButtonContext` é</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * passado como `userData` ao botão C++ para recuperar o `SUI`, o `id` e o callback C.</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="struct_button_context.html">   37</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_button_context.html">ButtonContext</a> {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">   38</a></span>    <a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> <a class="code hl_variable" href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">ui</a>;              <span class="comment">///&lt; Ponteiro para a instância SUI proprietária do botão.</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="struct_button_context.html#a357f676a74a2b8dcb528f8a48126d9d1">   39</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_button_context.html#a357f676a74a2b8dcb528f8a48126d9d1">id</a>;              <span class="comment">///&lt; Identificador inteiro do botão registrado pelo usuário.</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="struct_button_context.html#afaad7d40fc90bd6adb8589de3d41df1a">   40</a></span>    <a class="code hl_typedef" href="group__sui__c__api.html#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a> <a class="code hl_variable" href="struct_button_context.html#afaad7d40fc90bd6adb8589de3d41df1a">cb</a>;   <span class="comment">///&lt; Ponteiro para a função callback em C registrada via sui_setcallback().</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="struct_button_context.html#aa5521cb71cddaafb6644f2f84cc4b450">   41</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="struct_button_context.html#aa5521cb71cddaafb6644f2f84cc4b450">user_data</a>;     <span class="comment">///&lt; Dado de usuário associado ao contexto no registro (inicializado como `nullptr` na v0.5).</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>};</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"></span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * @brief Definição interna do tipo opaco @ref SUI_t (referenciado como @ref SUI).</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * @details</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> * Armazena a janela principal C++, o mapeamento de IDs para componentes, a lista de</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> * contextos de botão para liberação segura ao encerrar e o estado retido do último</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment"> * callback disparado.</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html">   52</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_s_u_i__t.html">SUI_t</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">   53</a></span>    <a class="code hl_class" href="classoosui_1_1_window.html">oosui::Window</a>* <a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>;                       <span class="comment">///&lt; Ponteiro para a janela principal OOSUI gerenciada pela instância SUI.</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">   54</a></span>    std::map&lt;int, oosui::Component*&gt; <a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>; <span class="comment">///&lt; Mapa que associa IDs inteiros aos componentes Input, Output e Button criados.</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html#a50b438e08d797602cf547d65b29cb2a7">   55</a></span>    std::vector&lt;ButtonContext*&gt; <a class="code hl_variable" href="struct_s_u_i__t.html#a50b438e08d797602cf547d65b29cb2a7">btn_contexts</a>;    <span class="comment">///&lt; Lista de contextos de callback alocados para liberação em sui_run().</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">   57</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">last_id</a>;                                 <span class="comment">///&lt; ID do último botão cujo callback foi disparado (`-1` inicialmente).</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">   58</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">last_userdata</a>;                         <span class="comment">///&lt; Ponteiro `user_data` do último callback disparado (`nullptr` inicialmente).</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"></span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">/** @} */</span> <span class="comment">// fim do grupo sui_c_internal</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9">   65</a></span><a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> <a class="code hl_function" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* title) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui = <span class="keyword">new</span> <a class="code hl_struct" href="struct_s_u_i__t.html">SUI_t</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a> = <span class="keyword">new</span> <a class="code hl_class" href="classoosui_1_1_window.html">oosui::Window</a>(title);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">last_id</a> = -1;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">last_userdata</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> ui;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47">   73</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">char</span>* label) {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>* input = <span class="keyword">new</span> <a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>(label);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id] = input;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_panel.html#af85e27a176961e39d5e8a634b6aea802">addComponent</a>(input);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117">   80</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">char</span>* label) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_class" href="classoosui_1_1_output.html">oosui::Output</a>* output = <span class="keyword">new</span> <a class="code hl_class" href="classoosui_1_1_output.html">oosui::Output</a>(label);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id] = output;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_panel.html#af85e27a176961e39d5e8a634b6aea802">addComponent</a>(output);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236">   87</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">char</span>* label) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_class" href="classoosui_1_1_button.html">oosui::Button</a>* btn = <span class="keyword">new</span> <a class="code hl_class" href="classoosui_1_1_button.html">oosui::Button</a>(label);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id] = btn;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_panel.html#af85e27a176961e39d5e8a634b6aea802">addComponent</a>(btn);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment"></span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment"> * @ingroup sui_c_internal</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment"> * @brief Callback adaptador interno C++ que aciona o callback em C do usuário.</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="comment"> * @details</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment"> * Converte `userData` para `ButtonContext*`, atualiza `last_id` e `last_userdata`</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"> * na estrutura @ref SUI_t e invoca `ctx-&gt;cb(ctx-&gt;ui)`.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * @param sender Referência ao botão (`oosui::Button`) que originou o evento (não utilizado diretamente).</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * @param userData Ponteiro para o `ButtonContext` associado ao botão clicado.</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00105" data-start="{" data-end="}">
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">  105</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">internal_btn_cb</a>(<a class="code hl_class" href="classoosui_1_1_component.html">oosui::Component</a>&amp; sender, <span class="keywordtype">void</span>* userData) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_struct" href="struct_button_context.html">ButtonContext</a>* ctx = <span class="keyword">static_cast&lt;</span><a class="code hl_struct" href="struct_button_context.html">ButtonContext</a>*<span class="keyword">&gt;</span>(userData);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">if</span> (ctx &amp;&amp; ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#afaad7d40fc90bd6adb8589de3d41df1a">cb</a>) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="comment">// Atualiza o estado da estrutura SUI com as propriedades do botão que ativou o evento</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">ui</a>-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">last_id</a> = ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#a357f676a74a2b8dcb528f8a48126d9d1">id</a>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">ui</a>-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">last_userdata</a> = ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#aa5521cb71cddaafb6644f2f84cc4b450">user_data</a>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="comment">// Dispara o callback C</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#afaad7d40fc90bd6adb8589de3d41df1a">cb</a>(ctx-&gt;<a class="code hl_variable" href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">ui</a>);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb">  117</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <a class="code hl_typedef" href="group__sui__c__api.html#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a> cb) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_class" href="classoosui_1_1_component.html">oosui::Component</a>* comp = ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id];</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_class" href="classoosui_1_1_button.html">oosui::Button</a>* btn = <span class="keyword">dynamic_cast&lt;</span><a class="code hl_class" href="classoosui_1_1_button.html">oosui::Button</a>*<span class="keyword">&gt;</span>(comp);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">if</span> (btn) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="comment">// Agora armazenamos o ponteiro &quot;data&quot; dentro do contexto do botão</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_struct" href="struct_button_context.html">ButtonContext</a>* ctx = <span class="keyword">new</span> <a class="code hl_struct" href="struct_button_context.html">ButtonContext</a>{ui, id, cb, <span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#a50b438e08d797602cf547d65b29cb2a7">btn_contexts</a>.push_back(ctx);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        btn-&gt;<a class="code hl_function" href="classoosui_1_1_button.html#a9c4d9b0d636c8068590f4ba6cabb6ef5">setCallback</a>(<a class="code hl_function" href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">internal_btn_cb</a>, ctx);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    }</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}</div>
+</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="foldopen" id="foldopen00131" data-start="{" data-end="}">
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#gab62c48b73c7fe4e75e09c9a048fc58c9">  131</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="group__sui__c__api.html#gab62c48b73c7fe4e75e09c9a048fc58c9">sui_get_id</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui) {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">return</span> ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">last_id</a>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga02f2f7163637ef85e7dc9ab4b85316a4">  136</a></span><span class="keywordtype">void</span>* <a class="code hl_function" href="group__sui__c__api.html#ga02f2f7163637ef85e7dc9ab4b85316a4">sui_get_userdata</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">return</span> ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">last_userdata</a>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>}</div>
+</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="foldopen" id="foldopen00141" data-start="{" data-end="}">
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga3f3c02c5a25ef6df9a850155bd4c3d2d">  141</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#ga3f3c02c5a25ef6df9a850155bd4c3d2d">sui_alert</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keyword">const</span> <span class="keywordtype">char</span>* format, ...) {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    va_list args;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    va_start(args, format);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="comment">// Calcula o tamanho necessário do buffer</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    va_list args_copy;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    va_copy(args_copy, args);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">int</span> len = vsnprintf(<span class="keyword">nullptr</span>, 0, format, args_copy);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    va_end(args_copy);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">if</span> (len &gt;= 0) {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        std::vector&lt;char&gt; buffer(len + 1);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        vsnprintf(buffer.data(), len + 1, format, args);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="comment">// Obtém o HWND da janela principal se a UI for válida, senão usa NULL</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        HWND hwnd = (ui &amp;&amp; ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>) ? ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_component.html#a5b7f9b3a59903e496b35b1fa06c1f35d">getHWND</a>() : NULL;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="comment">// Chama a função da oosui, utilizando &quot;Alerta&quot; como título padrão</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <a class="code hl_function" href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f">oosui::ShowMessage</a>(hwnd, std::string(buffer.data()), <span class="stringliteral">&quot;Alerta&quot;</span>);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    }</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    va_end(args);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
+</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="foldopen" id="foldopen00165" data-start="{" data-end="}">
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">  165</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">char</span>* format, ...) {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_class" href="classoosui_1_1_component.html">oosui::Component</a>* comp = ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id];</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="comment">// Cast para Input permite buscar o texto tanto de Inputs normais quanto de Outputs</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>* input = <span class="keyword">dynamic_cast&lt;</span><a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>*<span class="keyword">&gt;</span>(comp);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">if</span> (input) {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        std::string text = input-&gt;<a class="code hl_function" href="classoosui_1_1_input.html#a643e4c5640eac66c19a9c76c28bee6c7">getText</a>();</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        va_list args;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        va_start(args, format);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keywordtype">int</span> res = vsscanf(text.c_str(), format, args);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        va_end(args);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">return</span> res;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="foldopen" id="foldopen00185" data-start="{" data-end="}">
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">  185</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">char</span>* format, ...) {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">if</span> (!ui) <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <a class="code hl_class" href="classoosui_1_1_component.html">oosui::Component</a>* comp = ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>[id];</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>* input = <span class="keyword">dynamic_cast&lt;</span><a class="code hl_class" href="classoosui_1_1_input.html">oosui::Input</a>*<span class="keyword">&gt;</span>(comp);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordflow">if</span> (input) {</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        va_list args;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        va_start(args, format);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="comment">// Calcula o tamanho necessário do buffer</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        va_list args_copy;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        va_copy(args_copy, args);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordtype">int</span> len = vsnprintf(<span class="keyword">nullptr</span>, 0, format, args_copy);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        va_end(args_copy);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">if</span> (len &gt;= 0) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>            std::vector&lt;char&gt; buffer(len + 1);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            vsnprintf(buffer.data(), len + 1, format, args);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            input-&gt;<a class="code hl_function" href="classoosui_1_1_input.html#a7682c37944fe5ce8ca9691cca18b991c">setText</a>(std::string(buffer.data()));</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        va_end(args);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keywordflow">return</span> len;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    }</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>}</div>
+</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="foldopen" id="foldopen00213" data-start="{" data-end="}">
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e">  213</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordflow">if</span> (ui &amp;&amp; ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>) {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_window.html#a94fea39c3735dab0df0c76d680d1bad0">show</a>();</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    }</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>}</div>
+</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850">  219</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a>* ui_ptr) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">if</span> (!ui_ptr || !*ui_ptr) <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui = *ui_ptr;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordflow">if</span> (ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>) {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>-&gt;<a class="code hl_function" href="classoosui_1_1_window.html#a95d1640504019c4aa6dd69b57872bcf0">runEventLoop</a>();</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    }</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="comment">// Liberações de memória ao fechar a janela</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> <span class="keyword">const</span>&amp; [<span class="keywordtype">id</span>, comp] : ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">components</a>) {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keyword">delete</span> comp;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    }</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>* ctx : ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#a50b438e08d797602cf547d65b29cb2a7">btn_contexts</a>) {</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keyword">delete</span> ctx;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keyword">delete</span> ui-&gt;<a class="code hl_variable" href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">window</a>;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keyword">delete</span> ui;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    *ui_ptr = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>}</div>
+</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>} <span class="comment">// extern &quot;C&quot;</span></div>
+<div class="ttc" id="aclassoosui_1_1_button_html"><div class="ttname"><a href="classoosui_1_1_button.html">oosui::Button</a></div><div class="ttdoc">Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00657">oosui.hpp:657</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_button_html_a9c4d9b0d636c8068590f4ba6cabb6ef5"><div class="ttname"><a href="classoosui_1_1_button.html#a9c4d9b0d636c8068590f4ba6cabb6ef5">oosui::Button::setCallback</a></div><div class="ttdeci">void setCallback(ClickCallback cb, void *userData)</div><div class="ttdoc">Registra a função callback executada quando o botão é clicado.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00522">oosui.cpp:522</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_component_html"><div class="ttname"><a href="classoosui_1_1_component.html">oosui::Component</a></div><div class="ttdoc">Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00193">oosui.hpp:193</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_component_html_a5b7f9b3a59903e496b35b1fa06c1f35d"><div class="ttname"><a href="classoosui_1_1_component.html#a5b7f9b3a59903e496b35b1fa06c1f35d">oosui::Component::getHWND</a></div><div class="ttdeci">HWND getHWND() const</div><div class="ttdoc">Retorna o handle nativo HWND do componente (nullptr se ainda não criado).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00146">oosui.cpp:146</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_input_html"><div class="ttname"><a href="classoosui_1_1_input.html">oosui::Input</a></div><div class="ttdoc">Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00865">oosui.hpp:865</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_input_html_a643e4c5640eac66c19a9c76c28bee6c7"><div class="ttname"><a href="classoosui_1_1_input.html#a643e4c5640eac66c19a9c76c28bee6c7">oosui::Input::getText</a></div><div class="ttdeci">std::string getText() const</div><div class="ttdoc">Obtém o texto atual da caixa de edição convertido para std::string em UTF-8.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00795">oosui.cpp:795</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_input_html_a7682c37944fe5ce8ca9691cca18b991c"><div class="ttname"><a href="classoosui_1_1_input.html#a7682c37944fe5ce8ca9691cca18b991c">oosui::Input::setText</a></div><div class="ttdeci">void setText(const std::wstring &amp;text)</div><div class="ttdoc">Define o texto atual da caixa de edição (std::wstring).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00774">oosui.cpp:774</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_output_html"><div class="ttname"><a href="classoosui_1_1_output.html">oosui::Output</a></div><div class="ttdoc">Campo de saída de dados não editável derivado de Input.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l01008">oosui.hpp:1008</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_panel_html_af85e27a176961e39d5e8a634b6aea802"><div class="ttname"><a href="classoosui_1_1_panel.html#af85e27a176961e39d5e8a634b6aea802">oosui::Panel::addComponent</a></div><div class="ttdeci">void addComponent(Component *comp)</div><div class="ttdoc">Adiciona manualmente um componente ao painel, se ainda não estiver registrado.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00356">oosui.cpp:356</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_window_html"><div class="ttname"><a href="classoosui_1_1_window.html">oosui::Window</a></div><div class="ttdoc">Janela principal top-level da aplicação OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00568">oosui.hpp:568</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_window_html_a94fea39c3735dab0df0c76d680d1bad0"><div class="ttname"><a href="classoosui_1_1_window.html#a94fea39c3735dab0df0c76d680d1bad0">oosui::Window::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Finaliza o modo de construção, cria o HWND (se necessário), exibe a janela e foca o primeiro controle...</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00438">oosui.cpp:438</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_window_html_a95d1640504019c4aa6dd69b57872bcf0"><div class="ttname"><a href="classoosui_1_1_window.html#a95d1640504019c4aa6dd69b57872bcf0">oosui::Window::runEventLoop</a></div><div class="ttdeci">void runEventLoop()</div><div class="ttdoc">Executa o loop principal de eventos Win32 até o fechamento da janela.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00446">oosui.cpp:446</a></div></div>
+<div class="ttc" id="agroup__oosui__core_html_ga9a4bd82382261ef2de5934179218b53f"><div class="ttname"><a href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f">oosui::ShowMessage</a></div><div class="ttdeci">void ShowMessage(HWND hwnd, const std::string &amp;msg, const std::string &amp;title)</div><div class="ttdoc">Exibe uma caixa de mensagem modal do Windows (MessageBoxW) a partir de strings std::string.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00042">oosui.cpp:42</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga02f2f7163637ef85e7dc9ab4b85316a4"><div class="ttname"><a href="group__sui__c__api.html#ga02f2f7163637ef85e7dc9ab4b85316a4">sui_get_userdata</a></div><div class="ttdeci">void * sui_get_userdata(SUI ui)</div><div class="ttdoc">Recupera o ponteiro de dado de usuário associado ao último callback disparado.</div><div class="ttdef"><b>Definição</b> <a href="#l00136">sui.cpp:136</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga38cb6cb33e359b47adcfc5ed27e7d117"><div class="ttname"><a href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a></div><div class="ttdeci">void sui_valueoutput(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um campo de saída somente leitura à janela.</div><div class="ttdef"><b>Definição</b> <a href="#l00080">sui.cpp:80</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga3f3c02c5a25ef6df9a850155bd4c3d2d"><div class="ttname"><a href="group__sui__c__api.html#ga3f3c02c5a25ef6df9a850155bd4c3d2d">sui_alert</a></div><div class="ttdeci">void sui_alert(SUI ui, const char *format,...)</div><div class="ttdoc">Exibe uma caixa de diálogo modal de alerta com formatação estilo printf.</div><div class="ttdef"><b>Definição</b> <a href="#l00141">sui.cpp:141</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga478848434b716e1d1ac77a191b0d47fb"><div class="ttname"><a href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a></div><div class="ttdeci">void sui_setcallback(SUI ui, int id, sui_callback_t cb)</div><div class="ttdoc">Associa uma função de callback ao clique de um botão existente.</div><div class="ttdef"><b>Definição</b> <a href="#l00117">sui.cpp:117</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga4f29be6f4e29a0300f95de2c06f610a9"><div class="ttname"><a href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a></div><div class="ttdeci">SUI sui_new(const char *title)</div><div class="ttdoc">Cria e inicializa uma nova janela da interface gráfica SUI.</div><div class="ttdef"><b>Definição</b> <a href="#l00065">sui.cpp:65</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga6820ad1dd15d0eef85c718c0806f9268"><div class="ttname"><a href="group__sui__c__api.html#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a></div><div class="ttdeci">int(* sui_callback_t)(SUI ui)</div><div class="ttdoc">Tipo de ponteiro de função para callbacks de clique de botão na API C.</div><div class="ttdef"><b>Definição</b> <a href="sui_8h_source.html#l00057">sui.h:57</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga6cff3017e8f45fcea200037e59ea8850"><div class="ttname"><a href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a></div><div class="ttdeci">int sui_run(SUI *ui_ptr)</div><div class="ttdoc">Executa o loop de eventos da janela e libera toda a memória ao fechar.</div><div class="ttdef"><b>Definição</b> <a href="#l00219">sui.cpp:219</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga95980087ea3a9214210c99ae861ced8c"><div class="ttname"><a href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a></div><div class="ttdeci">int sui_printf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Formata um texto estilo printf e o atribui a um campo de entrada ou saída.</div><div class="ttdef"><b>Definição</b> <a href="#l00185">sui.cpp:185</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gaa8df2095e62d39c53c340eb49f85b236"><div class="ttname"><a href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a></div><div class="ttdeci">void sui_button(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um botão clicável à janela.</div><div class="ttdef"><b>Definição</b> <a href="#l00087">sui.cpp:87</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gaae6f6ad9f1f551d98c4f04eedc3fd946"><div class="ttname"><a href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a></div><div class="ttdeci">int sui_scanf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.</div><div class="ttdef"><b>Definição</b> <a href="#l00165">sui.cpp:165</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gab62c48b73c7fe4e75e09c9a048fc58c9"><div class="ttname"><a href="group__sui__c__api.html#gab62c48b73c7fe4e75e09c9a048fc58c9">sui_get_id</a></div><div class="ttdeci">int sui_get_id(SUI ui)</div><div class="ttdoc">Recupera o identificador (id) do último botão cujo callback foi disparado.</div><div class="ttdef"><b>Definição</b> <a href="#l00131">sui.cpp:131</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gab883c7decf20b93a0a104614fb54501b"><div class="ttname"><a href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a></div><div class="ttdeci">struct SUI_t * SUI</div><div class="ttdoc">Handle opaco que representa uma instância de interface gráfica SUI (janela principal).</div><div class="ttdef"><b>Definição</b> <a href="sui_8h_source.html#l00042">sui.h:42</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gabb246f6edd57cf2a588416dec50dbc47"><div class="ttname"><a href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a></div><div class="ttdeci">void sui_valueinput(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um campo de entrada de texto/valores editável à janela.</div><div class="ttdef"><b>Definição</b> <a href="#l00073">sui.cpp:73</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gabcc1fec1e4f0276534272f5f974cca7e"><div class="ttname"><a href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a></div><div class="ttdeci">void sui_show(SUI ui)</div><div class="ttdoc">Exibe a janela SUI na tela e foca o primeiro controle interativo.</div><div class="ttdef"><b>Definição</b> <a href="#l00213">sui.cpp:213</a></div></div>
+<div class="ttc" id="agroup__sui__c__internal_html_ga9be5d80d48e350488a7a3a62356e7338"><div class="ttname"><a href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">internal_btn_cb</a></div><div class="ttdeci">static void internal_btn_cb(oosui::Component &amp;sender, void *userData)</div><div class="ttdoc">Callback adaptador interno C++ que aciona o callback em C do usuário.</div><div class="ttdef"><b>Definição</b> <a href="#l00105">sui.cpp:105</a></div></div>
+<div class="ttc" id="aoosui_8hpp_html"><div class="ttname"><a href="oosui_8hpp.html">oosui.hpp</a></div><div class="ttdoc">Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).</div></div>
+<div class="ttc" id="astruct_button_context_html"><div class="ttname"><a href="struct_button_context.html">ButtonContext</a></div><div class="ttdoc">Contexto interno usado para repassar cliques de oosui::Button para callbacks em C.</div><div class="ttdef"><b>Definição</b> <a href="#l00037">sui.cpp:37</a></div></div>
+<div class="ttc" id="astruct_button_context_html_a27c60f88e9e0c661977ef6712cc559fa"><div class="ttname"><a href="struct_button_context.html#a27c60f88e9e0c661977ef6712cc559fa">ButtonContext::ui</a></div><div class="ttdeci">SUI ui</div><div class="ttdoc">Ponteiro para a instância SUI proprietária do botão.</div><div class="ttdef"><b>Definição</b> <a href="#l00038">sui.cpp:38</a></div></div>
+<div class="ttc" id="astruct_button_context_html_a357f676a74a2b8dcb528f8a48126d9d1"><div class="ttname"><a href="struct_button_context.html#a357f676a74a2b8dcb528f8a48126d9d1">ButtonContext::id</a></div><div class="ttdeci">int id</div><div class="ttdoc">Identificador inteiro do botão registrado pelo usuário.</div><div class="ttdef"><b>Definição</b> <a href="#l00039">sui.cpp:39</a></div></div>
+<div class="ttc" id="astruct_button_context_html_aa5521cb71cddaafb6644f2f84cc4b450"><div class="ttname"><a href="struct_button_context.html#aa5521cb71cddaafb6644f2f84cc4b450">ButtonContext::user_data</a></div><div class="ttdeci">void * user_data</div><div class="ttdoc">Dado de usuário associado ao contexto no registro (inicializado como nullptr na v0....</div><div class="ttdef"><b>Definição</b> <a href="#l00041">sui.cpp:41</a></div></div>
+<div class="ttc" id="astruct_button_context_html_afaad7d40fc90bd6adb8589de3d41df1a"><div class="ttname"><a href="struct_button_context.html#afaad7d40fc90bd6adb8589de3d41df1a">ButtonContext::cb</a></div><div class="ttdeci">sui_callback_t cb</div><div class="ttdoc">Ponteiro para a função callback em C registrada via sui_setcallback().</div><div class="ttdef"><b>Definição</b> <a href="#l00040">sui.cpp:40</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html"><div class="ttname"><a href="struct_s_u_i__t.html">SUI_t</a></div><div class="ttdoc">Definição interna do tipo opaco SUI_t (referenciado como SUI).</div><div class="ttdef"><b>Definição</b> <a href="#l00052">sui.cpp:52</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html_a3555d9f2ad193218b6ccd4b0de3460a4"><div class="ttname"><a href="struct_s_u_i__t.html#a3555d9f2ad193218b6ccd4b0de3460a4">SUI_t::last_userdata</a></div><div class="ttdeci">void * last_userdata</div><div class="ttdoc">Ponteiro user_data do último callback disparado (nullptr inicialmente).</div><div class="ttdef"><b>Definição</b> <a href="#l00058">sui.cpp:58</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html_a50b438e08d797602cf547d65b29cb2a7"><div class="ttname"><a href="struct_s_u_i__t.html#a50b438e08d797602cf547d65b29cb2a7">SUI_t::btn_contexts</a></div><div class="ttdeci">std::vector&lt; ButtonContext * &gt; btn_contexts</div><div class="ttdoc">Lista de contextos de callback alocados para liberação em sui_run().</div><div class="ttdef"><b>Definição</b> <a href="#l00055">sui.cpp:55</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html_aa0016f697da13fe6d0199708b8587bd6"><div class="ttname"><a href="struct_s_u_i__t.html#aa0016f697da13fe6d0199708b8587bd6">SUI_t::window</a></div><div class="ttdeci">oosui::Window * window</div><div class="ttdoc">Ponteiro para a janela principal OOSUI gerenciada pela instância SUI.</div><div class="ttdef"><b>Definição</b> <a href="#l00053">sui.cpp:53</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html_ab42215c40dded7fc385050db1d583f84"><div class="ttname"><a href="struct_s_u_i__t.html#ab42215c40dded7fc385050db1d583f84">SUI_t::last_id</a></div><div class="ttdeci">int last_id</div><div class="ttdoc">ID do último botão cujo callback foi disparado (-1 inicialmente).</div><div class="ttdef"><b>Definição</b> <a href="#l00057">sui.cpp:57</a></div></div>
+<div class="ttc" id="astruct_s_u_i__t_html_ae73810b8a67ea4836f49cf3aa0ecca64"><div class="ttname"><a href="struct_s_u_i__t.html#ae73810b8a67ea4836f49cf3aa0ecca64">SUI_t::components</a></div><div class="ttdeci">std::map&lt; int, oosui::Component * &gt; components</div><div class="ttdoc">Mapa que associa IDs inteiros aos componentes Input, Output e Button criados.</div><div class="ttdef"><b>Definição</b> <a href="#l00054">sui.cpp:54</a></div></div>
+<div class="ttc" id="asui_8h_html"><div class="ttname"><a href="sui_8h.html">sui.h</a></div><div class="ttdoc">Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_8804fc0c3dacd96780005015e53095dd.html">libsui</a></li><li class="navelem"><a class="el" href="dir_780825d22569779d77dcf036a8580049.html">src</a></li><li class="navelem"><a class="el" href="sui_8cpp.html">sui.cpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

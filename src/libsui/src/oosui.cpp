@@ -1,3 +1,16 @@
+/**
+ * @file oosui.cpp
+ * @brief ImplementaÃ§Ã£o do nÃºcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).
+ *
+ * @details
+ * ContÃ©m a implementaÃ§Ã£o de todas as classes e funÃ§Ãµes declaradas em @ref oosui.hpp :
+ * utilitÃ¡rios de codificaÃ§Ã£o (oosui::utils), diÃ¡logos (oosui::ShowMessage),
+ * inicializador oosui::GDIPlusManager, oosui::Component, oosui::Panel,
+ * oosui::Window, oosui::Button, oosui::Label, oosui::LinkLabel,
+ * oosui::Input, oosui::Output, oosui::VerticalLayout e oosui::Table.
+ *
+ * @see oosui.hpp
+ */
 #include "oosui.hpp"
 
 namespace oosui {
@@ -356,8 +369,8 @@ void Panel::addComponent(Component* comp) {
 void Panel::adjustToContent() {
     if (!m_hwnd) return;
 
-    int currentY = 10; // Margem superior padrão
-    int spacing = 5;   // Espaçamento padrão
+    int currentY = 10; // Margem superior padrÃ£o
+    int spacing = 5;   // EspaÃ§amento padrÃ£o
     int marginBottom = 10;
 
     if (m_layout) {
@@ -375,7 +388,7 @@ void Panel::adjustToContent() {
 
     int neededHeight = (currentY > 10) ? (currentY - spacing + marginBottom) : m_height;
 
-    // Para Painéis normais (sem moldura de janela), ajusta diretamente o tamanho útil
+    // Para PainÃ©is normais (sem moldura de janela), ajusta diretamente o tamanho Ãºtil
     SetWindowPos(m_hwnd, NULL, 0, 0, m_width, neededHeight, SWP_NOMOVE | SWP_NOZORDER);
 }
 
@@ -388,7 +401,7 @@ void Panel::create(HWND parentHwnd, int id) {
     int childId = 1;
     for (auto* comp : m_components) comp->create(m_hwnd, childId++);
 
-    // Executa o ajuste de conteúdo do painel apenas na criação
+    // Executa o ajuste de conteÃºdo do painel apenas na criaÃ§Ã£o
     adjustToContent();
 }
 
@@ -462,7 +475,7 @@ void Window::adjustToContent() {
 
     int neededClientHeight = (currentY > 10) ? (currentY - spacing + marginBottom) : m_height;
 
-    // Para a Janela Principal, calcula a área externa somando bordas e barra de título
+    // Para a Janela Principal, calcula a Ã¡rea externa somando bordas e barra de tÃ­tulo
     LONG style = GetWindowLongW(m_hwnd, GWL_STYLE);
     LONG exStyle = GetWindowLongW(m_hwnd, GWL_EXSTYLE);
 
@@ -485,7 +498,7 @@ void Window::create(HWND parentHwnd, int id) {
     int childId = 1;
     for (auto* comp : m_components) comp->create(m_hwnd, childId++);
 
-    // Ajusta a altura da janela ao conteúdo apenas uma vez durante a criação
+    // Ajusta a altura da janela ao conteÃºdo apenas uma vez durante a criaÃ§Ã£o
     adjustToContent();
 }
 
@@ -937,7 +950,7 @@ void Table::removeColumn(int index) {
     m_cols--;
 
     if (m_hwnd) {
-        ListView_DeleteColumn(m_hwnd, index + 1); // +1 devido à coluna de cabeçalho de linha
+        ListView_DeleteColumn(m_hwnd, index + 1); // +1 devido Ã  coluna de cabeÃ§alho de linha
     }
 }
 
@@ -1016,7 +1029,7 @@ int Table::getColumnCount() const { return m_cols; }
 
 void Table::selectRow(int row) {
     if (m_hwnd && row >= 0 && row < m_rows) {
-        ListView_SetItemState(m_hwnd, -1, 0, LVIS_SELECTED); // Limpa seleção atual
+        ListView_SetItemState(m_hwnd, -1, 0, LVIS_SELECTED); // Limpa seleÃ§Ã£o atual
         ListView_SetItemState(m_hwnd, row, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
         ListView_EnsureVisible(m_hwnd, row, FALSE);
     }
@@ -1034,7 +1047,7 @@ void Table::moveCursor(int dRow, int dCol) {
     m_cursorCol += dCol;
     m_cursorRow += dRow;
 
-    // Deslocamento quebra para a próxima linha se ultrapassar as colunas
+    // Deslocamento quebra para a prÃ³xima linha se ultrapassar as colunas
     while (m_cursorCol >= m_cols && m_cols > 0) {
         m_cursorCol -= m_cols;
         m_cursorRow++;
@@ -1086,19 +1099,19 @@ void Table::create(HWND parentHwnd, int id) {
         m_x, m_y, m_width, m_height, parentHwnd, (HMENU)(UINT_PTR)id, GetModuleHandle(NULL), NULL
     );
 
-    // Aplica estilos de grade e seleção de linha inteira
+    // Aplica estilos de grade e seleÃ§Ã£o de linha inteira
     ListView_SetExtendedListViewStyle(m_hwnd, LVS_EX_GRIDLINES | LVS_EX_FULLROWSELECT);
 
     if (m_hFont) SendMessageW(m_hwnd, WM_SETFONT, (WPARAM)m_hFont, TRUE);
 
-    // Coluna 0 dedicada para o Cabeçalho da Linha (ex: 1, 2, 3)
+    // Coluna 0 dedicada para o CabeÃ§alho da Linha (ex: 1, 2, 3)
     LVCOLUMNW lvcHeader = {0};
     lvcHeader.mask = LVCF_TEXT | LVCF_WIDTH;
-    lvcHeader.cx = 40; // Largura do cabeçalho da linha
+    lvcHeader.cx = 40; // Largura do cabeÃ§alho da linha
     lvcHeader.pszText = (LPWSTR)L"";
     SendMessageW(m_hwnd, LVM_INSERTCOLUMNW, 0, (LPARAM)&lvcHeader);
 
-    // Sincroniza estado lógico do C++ com a API Win32
+    // Sincroniza estado lÃ³gico do C++ com a API Win32
     for (int c = 0; c < m_cols; ++c) {
         syncColumnToView(c);
     }

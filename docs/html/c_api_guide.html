@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Guia Completo da API C (sui.h)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('c_api_guide.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Guia Completo da API C (sui.h)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#c_types">Tipos Fundamentais</a>
+  </li>
+  <li class="level1">
+    <a href="#c_workflow">Fluxo de Uso em C</a>
+  </li>
+  <li class="level1">
+    <a href="#c_summary">Referência Funcional Resumida</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md18">Criação e Ciclo de Vida</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md19">Controles Disponíveis</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md20">Leitura e Escrita Formatada (&lt;tt&gt;stdio&lt;/tt&gt;-like)</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md21">Eventos, Callbacks e Alertas</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#c_notes">Observações e Cuidados Importantes</a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2gabri_2_one_drive_2_documentos_2_git_hub_2sui_2docs_2pages_2c__api__guide"></a></p>
+<p>A interface em C da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> é declarada em <code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code> e implementada em <code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code> sobre as classes C++ do namespace <code>oosui</code>. Todas as declarações públicas estão protegidas por <code>extern "C"</code>, permitindo uso direto tanto em arquivos <code>.c</code> quanto <code>.cpp</code>.</p>
+<hr  />
+<h1><a class="anchor" id="c_types"></a>
+Tipos Fundamentais</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Tipo   </th><th class="markdownTableHeadNone">Definição   </th><th class="markdownTableHeadNone">Descrição    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code>   </td><td class="markdownTableBodyNone"><code>typedef struct SUI_t* <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>;</code>   </td><td class="markdownTableBodyNone">Ponteiro opaco que representa uma janela/interface gráfica <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> e mantém o mapa de componentes por ID, contextos de callbacks e estado do último evento.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="group__sui__c__api.html#ga6820ad1dd15d0eef85c718c0806f9268" title="Tipo de ponteiro de função para callbacks de clique de botão na API C.">sui_callback_t</a></code>   </td><td class="markdownTableBodyNone"><code>typedef int (*sui_callback_t)(<a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> ui);</code>   </td><td class="markdownTableBodyNone">Assinatura de função callback associada a um botão. Recebe o handle <code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> da janela onde o clique ocorreu e retorna <code>int</code>.   </td></tr>
+</table>
+<hr  />
+<h1><a class="anchor" id="c_workflow"></a>
+Fluxo de Uso em C</h1>
+<p>Um programa típico usando <code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code> segue cinco etapas:</p>
+<ol type="1">
+<li><b>Definir identificadores inteiros (IDs)</b> para cada controle (geralmente com <code>enum</code>).</li>
+<li><b>Criar a janela</b> com <code><a class="el" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9" title="Cria e inicializa uma nova janela da interface gráfica SUI.">sui_new()</a></code>.</li>
+<li><b>Adicionar os controles</b> na ordem vertical desejada usando <code><a class="el" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput()</a></code>, <code><a class="el" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236" title="Adiciona um botão clicável à janela.">sui_button()</a></code> e <code><a class="el" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput()</a></code>.</li>
+<li><b>Registrar callbacks</b> nos botões com <code><a class="el" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback()</a></code>.</li>
+<li><b>Exibir a janela e iniciar o loop de eventos</b> chamando <code><a class="el" href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e" title="Exibe a janela SUI na tela e foca o primeiro controle interativo.">sui_show()</a></code> seguido de <code>sui_run(&amp;ui)</code>.</li>
+</ol>
+<hr  />
+<h1><a class="anchor" id="c_summary"></a>
+Referência Funcional Resumida</h1>
+<h2><a class="anchor" id="autotoc_md18"></a>
+Criação e Ciclo de Vida</h2>
+<ul>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9" title="Cria e inicializa uma nova janela da interface gráfica SUI.">sui_new(const char* title)</a></code></b>: cria uma nova instância <code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> associada a uma <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window(title)</a></code> com dimensões padrão (<code>x=100, y=100, width=360, height=300</code>) e inicializa <code>last_id = -1</code> e <code>last_userdata = nullptr</code>.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e" title="Exibe a janela SUI na tela e foca o primeiro controle interativo.">sui_show(SUI ui)</a></code></b>: finaliza a construção da janela, cria os controles Win32 subjacentes, ajusta a altura da janela ao conteúdo, exibe a janela e foca o primeiro controle.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850" title="Executa o loop de eventos da janela e libera toda a memória ao fechar.">sui_run(SUI* ui_ptr)</a></code></b>: executa o loop de eventos Win32 até o fechamento da janela; em seguida libera toda a memória alocada internamente (componentes, contextos de botão, janela e estrutura <code><a class="el" href="struct_s_u_i__t.html" title="Definição interna do tipo opaco SUI_t (referenciado como SUI).">SUI_t</a></code>), zera <code>*ui_ptr</code> (<code>nullptr</code>) e retorna <code>0</code> (ou <code>-1</code> se <code>ui_ptr</code> ou <code>*ui_ptr</code> forem nulos).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md19"></a>
+Controles Disponíveis</h2>
+<ul>
+<li><b><code><a class="el" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput(SUI ui, int id, const char* label)</a></code></b>: cria um campo de entrada editável (<code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code>) com o rótulo especificado e o associa ao identificador <code>id</code>.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput(SUI ui, int id, const char* label)</a></code></b>: cria um campo de saída somente leitura (<code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a></code>) com o rótulo especificado e o associa ao identificador <code>id</code>.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236" title="Adiciona um botão clicável à janela.">sui_button(SUI ui, int id, const char* label)</a></code></b>: cria um botão clicável (<code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code>) com o texto especificado e o associa ao identificador <code>id</code>.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md20"></a>
+Leitura e Escrita Formatada (<code>stdio</code>-like)</h2>
+<ul>
+<li><b><code><a class="el" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf(SUI ui, int id, const char* format, ...)</a></code></b>: lê o texto atual do componente identificado por <code>id</code> (funciona tanto para <code>Input</code> quanto para <code>Output</code>, pois <code>Output</code> herda de <code>Input</code>) e aplica <code>vsscanf()</code> com a string de formato e os ponteiros passados nos argumentos variádicos. Retorna o número de itens atribuídos com sucesso (ou <code>0</code> se <code>ui</code> for nulo ou <code>id</code> não for um <code>Input</code>/<code>Output</code>).</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf(SUI ui, int id, const char* format, ...)</a></code></b>: formata uma string usando <code>vsnprintf()</code> (calculando exatamente o tamanho necessário do buffer) e atualiza o texto do componente <code>Input</code> ou <code>Output</code> identificado por <code>id</code> via <code>setText()</code>. Retorna a quantidade de caracteres escritos (ou <code>0</code> se <code>ui</code> for nulo ou <code>id</code> não for um <code>Input</code>/<code>Output</code>).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md21"></a>
+Eventos, Callbacks e Alertas</h2>
+<ul>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback(SUI ui, int id, sui_callback_t cb)</a></code></b>: associa a função <code>cb</code> ao componente <code>id</code> caso ele seja um <code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code>. Internamente, cria um <code><a class="el" href="struct_button_context.html" title="Contexto interno usado para repassar cliques de oosui::Button para callbacks em C.">ButtonContext</a></code> que, ao ser acionado pelo clique, atualiza <code>ui-&gt;last_id</code> e <code>ui-&gt;last_userdata</code> antes de chamar <code>cb(ui)</code>.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#gab62c48b73c7fe4e75e09c9a048fc58c9" title="Recupera o identificador (id) do último botão cujo callback foi disparado.">sui_get_id(SUI ui)</a></code></b>: retorna o <code>id</code> do último botão cujo callback foi disparado (ou <code>-1</code> antes de qualquer disparo ou se <code>ui</code> for nulo). Útil quando uma mesma função de callback atende múltiplos botões.</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga02f2f7163637ef85e7dc9ab4b85316a4" title="Recupera o ponteiro de dado de usuário associado ao último callback disparado.">sui_get_userdata(SUI ui)</a></code></b>: retorna o ponteiro <code>void*</code> retido em <code>last_userdata</code> do último callback disparado (ou <code>nullptr</code> se <code>ui</code> for nulo).</li>
+<li><b><code><a class="el" href="group__sui__c__api.html#ga3f3c02c5a25ef6df9a850155bd4c3d2d" title="Exibe uma caixa de diálogo modal de alerta com formatação estilo printf.">sui_alert(SUI ui, const char* format, ...)</a></code></b>: formata uma mensagem com <code>vsnprintf()</code> e exibe uma caixa de diálogo modal (<code>MessageBoxW</code> via <code><a class="el" href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f" title="Exibe uma caixa de mensagem modal do Windows (MessageBoxW) a partir de strings std::string.">oosui::ShowMessage</a></code>) com o título fixo <code>"Alerta"</code>, vinculada ao <code>HWND</code> da janela de <code>ui</code> (ou <code>NULL</code> se <code>ui</code> for nulo).</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="c_notes"></a>
+Observações e Cuidados Importantes</h1>
+<ol type="1">
+<li><b>IDs duplicados</b>: os componentes são armazenados em <code>std::map&lt;int, <a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a>*&gt;</code>. Reutilizar o mesmo <code>id</code> sobrescreve a entrada no mapa (embora o componente anterior continue na <code>Window</code>). Utilize um <code>enum</code> para garantir IDs únicos.</li>
+<li><b>Ordem de chamada de <code>sui_setcallback</code></b>: <code>sui_setcallback(ui, id, cb)</code> procura <code>id</code> em <code>ui-&gt;components[id]</code>. Portanto, o botão <b>deve</b> ter sido criado antes via <code>sui_button(ui, id, label)</code>.</li>
+<li><b>Uso de <code>sui_get_userdata</code> na v0.5</b>: na versão atual (<code>0.5</code>), a assinatura pública de <code><a class="el" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback(SUI ui, int id, sui_callback_t cb)</a></code> não recebe um parâmetro <code>void* user_data</code>, inicializando <code><a class="el" href="struct_button_context.html#aa5521cb71cddaafb6644f2f84cc4b450" title="Dado de usuário associado ao contexto no registro (inicializado como nullptr na v0....">ButtonContext::user_data</a></code> como <code>nullptr</code>. Consequentemente, <code>sui_get_userdata(ui)</code> retornará <code>NULL</code> até que uma extensão futura permita passar dados de usuário no registro.</li>
+<li><b>Uso de <code>sui_scanf</code> com strings</b>: assim como <code>sscanf</code>, formatos como <code>"%s"</code> leem até o primeiro espaço em branco; para ler linhas completas com espaços, utilize especificador scanset como <code>"%[^\n]"</code>.</li>
+<li><b>Não reutilize <code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> após <code>sui_run(&amp;ui)</code></b>: <code>sui_run</code> destrói todos os recursos e define <code>ui = NULL</code>. </li>
+</ol>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="index.html">Biblioteca SUI — Simplex User Interface (v0.5)</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

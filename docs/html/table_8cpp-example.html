@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: table.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('table_8cpp-example.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">table.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Exemplo em C++ demonstrando o componente <code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code> e contexto de callback.</p>
+<p>Exemplo em C++ demonstrando o componente <code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code> e contexto de callback.Demonstra a criação de <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>, registro automático de <code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code>, <code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code> e <code><a class="el" href="classoosui_1_1_label.html" title="Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).">oosui::Label</a></code>, manipulação de colunas e linhas (<code>addColumn</code>, <code>addRow</code>, <code>setCellText</code>, <code>getRowCount</code>, <code>getCellText</code>), passagem de struct <code>AppContext</code> via <code>userData</code> em <code>Button::setCallback()</code> e atualização dinâmica de rótulos ao clicar no botão.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="oosui_8hpp.html">oosui.hpp</a>&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespaceoosui.html">oosui</a>;</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>AppContext {</div>
+<div class="line">    <a id="_a0" name="_a0"></a><a class="code hl_class" href="classoosui_1_1_table.html">Table</a>* pTable;</div>
+<div class="line">    <a id="_a1" name="_a1"></a><a class="code hl_class" href="classoosui_1_1_label.html">Label</a>* pOutCol1;</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_label.html">Label</a>* pOutCol2;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> cbCalc(<a id="_a2" name="_a2"></a><a class="code hl_class" href="classoosui_1_1_component.html">Component</a>&amp; sender, <span class="keywordtype">void</span>* userData) {</div>
+<div class="line">    AppContext * ctx = (AppContext*)(userData);</div>
+<div class="line">    <span class="keywordtype">double</span> sum1 = 0.0;</div>
+<div class="line">    <span class="keywordtype">double</span> sum2 = 0.0;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> r = 0; r &lt; ctx-&gt;pTable-&gt;getRowCount(); ++r) {</div>
+<div class="line">        <span class="keywordflow">try</span> {</div>
+<div class="line">            std::string val1 = ctx-&gt;pTable-&gt;getCellText(r, 0);</div>
+<div class="line">            <span class="keywordflow">if</span> (!val1.empty()) sum1 += std::stod(val1);</div>
+<div class="line">        } <span class="keywordflow">catch</span> (...) {}</div>
+<div class="line"> </div>
+<div class="line">        <span class="keywordflow">try</span> {</div>
+<div class="line">            std::string val2 = ctx-&gt;pTable-&gt;getCellText(r, 1);</div>
+<div class="line">            <span class="keywordflow">if</span> (!val2.empty()) sum2 += std::stod(val2);</div>
+<div class="line">        } <span class="keywordflow">catch</span> (...) {}</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    ctx-&gt;pOutCol1-&gt;setText(<span class="stringliteral">&quot;Soma Col 1: &quot;</span> + std::to_string(sum1));</div>
+<div class="line">    ctx-&gt;pOutCol2-&gt;setText(<span class="stringliteral">&quot;Soma Col 2: &quot;</span> + std::to_string(sum2));</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">    AppContext ctx;</div>
+<div class="line"> </div>
+<div class="line">    <a id="_a3" name="_a3"></a><a class="code hl_class" href="classoosui_1_1_window.html">Window</a> win(<span class="stringliteral">&quot;Calculadora de Tabela OOSUI&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_table.html">Table</a> table;</div>
+<div class="line">    table.<a id="a4" name="a4"></a><a class="code hl_function" href="classoosui_1_1_table.html#a10a07bb9a81d9f8fa6e994d1a2f84698">addColumn</a>(<span class="stringliteral">&quot;Coluna 1&quot;</span>);</div>
+<div class="line">    table.<a class="code hl_function" href="classoosui_1_1_table.html#a10a07bb9a81d9f8fa6e994d1a2f84698">addColumn</a>(<span class="stringliteral">&quot;Coluna 2&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 10; ++i) {</div>
+<div class="line">        table.<a id="a5" name="a5"></a><a class="code hl_function" href="classoosui_1_1_table.html#a490f8f9e97d0bd0a555ffbda05e3d44d">addRow</a>(std::to_string(i + 1));</div>
+<div class="line">        table.<a id="a6" name="a6"></a><a class="code hl_function" href="classoosui_1_1_table.html#a8cb17a171ec9e4941b9bdd26d71fbdc5">setCellText</a>(i, 0, <span class="stringliteral">&quot;5&quot;</span>);</div>
+<div class="line">        table.<a class="code hl_function" href="classoosui_1_1_table.html#a8cb17a171ec9e4941b9bdd26d71fbdc5">setCellText</a>(i, 1, <span class="stringliteral">&quot;15&quot;</span>);</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <a id="_a7" name="_a7"></a><a class="code hl_class" href="classoosui_1_1_button.html">Button</a> btnCalc(<span class="stringliteral">&quot;Calcular Soma&quot;</span>);</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_label.html">Label</a> outCol1(<span class="stringliteral">&quot;Soma Col 1: 0&quot;</span>);</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_label.html">Label</a> outCol2(<span class="stringliteral">&quot;Soma Col 2: 0&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line"> </div>
+<div class="line">    ctx.pTable = &amp;table;</div>
+<div class="line">    ctx.pOutCol1 = &amp;outCol1;</div>
+<div class="line">    ctx.pOutCol2 = &amp;outCol2;</div>
+<div class="line"> </div>
+<div class="line">    btnCalc.setCallback(cbCalc, &amp;ctx);</div>
+<div class="line"> </div>
+<div class="line">    win.show();</div>
+<div class="line">    win.runEventLoop();</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassoosui_1_1_button_html"><div class="ttname"><a href="classoosui_1_1_button.html">oosui::Button</a></div><div class="ttdoc">Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00657">oosui.hpp:657</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_component_html"><div class="ttname"><a href="classoosui_1_1_component.html">oosui::Component</a></div><div class="ttdoc">Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00193">oosui.hpp:193</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_label_html"><div class="ttname"><a href="classoosui_1_1_label.html">oosui::Label</a></div><div class="ttdoc">Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00737">oosui.hpp:737</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_table_html"><div class="ttname"><a href="classoosui_1_1_table.html">oosui::Table</a></div><div class="ttdoc">Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l01127">oosui.hpp:1127</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_table_html_a10a07bb9a81d9f8fa6e994d1a2f84698"><div class="ttname"><a href="classoosui_1_1_table.html#a10a07bb9a81d9f8fa6e994d1a2f84698">oosui::Table::addColumn</a></div><div class="ttdeci">void addColumn(const std::wstring &amp;header=L&quot;&quot;)</div><div class="ttdoc">Adiciona uma nova coluna ao final da tabela (std::wstring).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00927">oosui.cpp:927</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_table_html_a490f8f9e97d0bd0a555ffbda05e3d44d"><div class="ttname"><a href="classoosui_1_1_table.html#a490f8f9e97d0bd0a555ffbda05e3d44d">oosui::Table::addRow</a></div><div class="ttdeci">void addRow(const std::wstring &amp;header=L&quot;&quot;)</div><div class="ttdoc">Adiciona uma nova linha vazia ao final da tabela (std::wstring).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00957">oosui.cpp:957</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_table_html_a8cb17a171ec9e4941b9bdd26d71fbdc5"><div class="ttname"><a href="classoosui_1_1_table.html#a8cb17a171ec9e4941b9bdd26d71fbdc5">oosui::Table::setCellText</a></div><div class="ttdeci">void setCellText(int row, int col, const std::wstring &amp;text)</div><div class="ttdoc">Define o conteúdo textual de uma célula (std::wstring).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00982">oosui.cpp:982</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_window_html"><div class="ttname"><a href="classoosui_1_1_window.html">oosui::Window</a></div><div class="ttdoc">Janela principal top-level da aplicação OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00568">oosui.hpp:568</a></div></div>
+<div class="ttc" id="anamespaceoosui_html"><div class="ttname"><a href="namespaceoosui.html">oosui</a></div><div class="ttdoc">Namespace principal da camada orientada a objetos da biblioteca SUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00078">oosui.hpp:78</a></div></div>
+<div class="ttc" id="aoosui_8hpp_html"><div class="ttname"><a href="oosui_8hpp.html">oosui.hpp</a></div><div class="ttdoc">Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).</div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Exemplos Oficiais Comentados</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('examples_guide.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Exemplos Oficiais Comentados</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#example_basic">1. Soma de Dois Números em C (&lt;tt&gt;src/samples/basic.c&lt;/tt&gt;)</a>
+  </li>
+  <li class="level1">
+    <a href="#example_table">2. Calculadora de Tabela em C++ (&lt;tt&gt;src/samples/table.cpp&lt;/tt&gt;)</a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2gabri_2_one_drive_2_documentos_2_git_hub_2sui_2docs_2pages_2examples"></a></p>
+<p>O repositório contém dois exemplos completos em <code>src/samples/</code> demonstrando tanto a API procedural em C quanto a API orientada a objetos em C++ (veja também o código-fonte completo em <a class="el" href="basic_8c-example.html">basic.c</a> e <a class="el" href="table_8cpp-example.html">table.cpp</a>).</p>
+<hr  />
+<h1><a class="anchor" id="example_basic"></a>
+1. Soma de Dois Números em C (<code>src/samples/basic.c</code>)</h1>
+<p>O arquivo <code>src/samples/basic.c</code> implementa uma calculadora simples de soma utilizando exclusivamente <code>&lt;<a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a>&gt;</code>:</p>
+<ol type="1">
+<li><b>Declaração dos IDs</b>: <div class="fragment"><div class="line"><span class="keyword">enum</span> {inN1, inN2, btSomar, outResultado};</div>
+</div><!-- fragment --> Cada controle recebe um identificador único inteiro.</li>
+<li><b>Função de Callback (<code>click</code>)</b>: <div class="fragment"><div class="line"><span class="keywordtype">int</span> click(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui) {</div>
+<div class="line">    <span class="keywordtype">float</span> n1, n2, soma;</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>(ui, inN1, <span class="stringliteral">&quot;%f&quot;</span>, &amp;n1);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>(ui, inN2, <span class="stringliteral">&quot;%f&quot;</span>, &amp;n2);</div>
+<div class="line">    soma = n1 + n2;</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a>(ui, outResultado, <span class="stringliteral">&quot;%0.2f&quot;</span>, soma);</div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__sui__c__api_html_ga95980087ea3a9214210c99ae861ced8c"><div class="ttname"><a href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a></div><div class="ttdeci">int sui_printf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Formata um texto estilo printf e o atribui a um campo de entrada ou saída.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00185">sui.cpp:185</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gaae6f6ad9f1f551d98c4f04eedc3fd946"><div class="ttname"><a href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a></div><div class="ttdeci">int sui_scanf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00165">sui.cpp:165</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gab883c7decf20b93a0a104614fb54501b"><div class="ttname"><a href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a></div><div class="ttdeci">struct SUI_t * SUI</div><div class="ttdoc">Handle opaco que representa uma instância de interface gráfica SUI (janela principal).</div><div class="ttdef"><b>Definição</b> <a href="sui_8h_source.html#l00042">sui.h:42</a></div></div>
+</div><!-- fragment --><ul>
+<li><code><a class="el" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf()</a></code> lê e converte os valores digitados nos campos <code>inN1</code> e <code>inN2</code>.</li>
+<li><code><a class="el" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf()</a></code> formata o resultado com duas casas decimais e escreve no campo somente leitura <code>outResultado</code>.</li>
+</ul>
+</li>
+<li><b>Montagem e Execução (<code>main</code>)</b>:<ul>
+<li><code>sui_new("Soma de dois números")</code> cria a janela principal.</li>
+<li><code><a class="el" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput()</a></code>, <code><a class="el" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236" title="Adiciona um botão clicável à janela.">sui_button()</a></code>, <code><a class="el" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback()</a></code> e <code><a class="el" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput()</a></code> constroem a interface verticalmente.</li>
+<li><code>sui_show(ui)</code> cria os <code>HWND</code>s, ajusta a altura da janela e exibe a interface.</li>
+<li><code>sui_run(&amp;ui)</code> mantém a janela aberta até o usuário fechá-la e libera toda a memória.</li>
+</ul>
+</li>
+</ol>
+<hr  />
+<h1><a class="anchor" id="example_table"></a>
+2. Calculadora de Tabela em C++ (<code>src/samples/table.cpp</code>)</h1>
+<p>O arquivo <code>src/samples/table.cpp</code> demonstra o uso direto de <code>&lt;<a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a>&gt;</code>, em especial <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>, <code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code>, <code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code>, <code><a class="el" href="classoosui_1_1_label.html" title="Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).">oosui::Label</a></code> e passagem de contexto via <code>userData</code>:</p>
+<ol type="1">
+<li><b>Estrutura de Contexto (<code>AppContext</code>)</b>: <div class="fragment"><div class="line"><span class="keyword">struct </span>AppContext {</div>
+<div class="line">    Table* pTable;</div>
+<div class="line">    Label* pOutCol1;</div>
+<div class="line">    Label* pOutCol2;</div>
+<div class="line">};</div>
+</div><!-- fragment --> Agrupa ponteiros para os componentes que precisam ser lidos e atualizados pelo callback do botão.</li>
+<li><b>Callback <code>cbCalc(Component&amp; sender, void* userData)</code></b>:<ul>
+<li>Recupera <code>AppContext*</code> a partir de <code>userData</code>.</li>
+<li>Percorre todas as linhas <code>0..getRowCount()-1</code> lendo as colunas <code>0</code> e <code>1</code> com <code>getCellText(r, col)</code> e convertendo com <code>std::stod</code> dentro de blocos <code>try/catch</code>.</li>
+<li>Atualiza os dois rótulos <code>pOutCol1</code> e <code>pOutCol2</code> com <code>setText()</code>.</li>
+</ul>
+</li>
+<li><b>Construção Automática em <code>main()</code></b>:<ul>
+<li><code>Window win("Calculadora de Tabela OOSUI")</code> empilha a janela como painel ativo.</li>
+<li><code>Table table</code> se registra automaticamente na janela, recebe 2 colunas (<code>"Coluna 1"</code>, <code>"Coluna 2"</code>) e 10 linhas preenchidas inicialmente com <code>"5"</code> e <code>"15"</code>.</li>
+<li><code>Button btnCalc("Calcular Soma")</code>, <code>Label outCol1(...)</code> e <code>Label outCol2(...)</code> também são registrados automaticamente na <code>Window</code> pela ordem de declaração.</li>
+<li><code>btnCalc.setCallback(cbCalc, &amp;ctx)</code> conecta o evento de clique ao contexto da aplicação.</li>
+<li><code>win.show()</code> e <code>win.runEventLoop()</code> exibem e executam a aplicação. </li>
+</ul>
+</li>
+</ol>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="index.html">Biblioteca SUI — Simplex User Interface (v0.5)</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Guia Completo da API C++ (OOSUI)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('cpp_api_guide.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Guia Completo da API C++ (OOSUI)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#cpp_window_panel">Janela Principal e Painéis (&lt;tt&gt;Window&lt;/tt&gt; e &lt;tt&gt;Panel&lt;/tt&gt;)</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md24">&lt;tt&gt;oosui::Window&lt;/tt&gt;</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md25">&lt;tt&gt;oosui::Panel&lt;/tt&gt;</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#cpp_layouts">Layouts (&lt;tt&gt;Layout&lt;/tt&gt; e &lt;tt&gt;VerticalLayout&lt;/tt&gt;)</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md27">&lt;tt&gt;oosui::VerticalLayout&lt;/tt&gt;</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#cpp_styling">Estilização: Cores e Fontes</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md29">Regra de Herança e Sobrescrita (&lt;tt&gt;explicitOverride&lt;/tt&gt;)</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#cpp_controls">Controles Disponíveis</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md31">&lt;tt&gt;oosui::Button&lt;/tt&gt;</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md32">&lt;tt&gt;oosui::Label&lt;/tt&gt; e &lt;tt&gt;oosui::LinkLabel&lt;/tt&gt;</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md33">&lt;tt&gt;oosui::Input&lt;/tt&gt; e &lt;tt&gt;oosui::Output&lt;/tt&gt;</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md34">&lt;tt&gt;oosui::Table&lt;/tt&gt;</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#cpp_utils">Utilitários e Diálogos</a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2gabri_2_one_drive_2_documentos_2_git_hub_2sui_2docs_2pages_2cpp__api__guide"></a></p>
+<p>A camada C++ (<b>OOSUI</b> — <em>Object-Oriented <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></em>) é declarada em <code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code> e implementada em <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code> dentro do namespace <code>oosui</code>. Ela oferece controle direto sobre janelas, painéis, layouts, tipografia, cores, links e tabelas.</p>
+<hr  />
+<h1><a class="anchor" id="cpp_window_panel"></a>
+Janela Principal e Painéis (<code>Window</code> e <code>Panel</code>)</h1>
+<h2><a class="anchor" id="autotoc_md24"></a>
+<code>oosui::Window</code></h2>
+<p>Representa a janela principal da aplicação. Por padrão, é criada nas coordenadas <code>(100, 100)</code> com largura <code>360</code> e altura <code>300</code>. Na criação dos controles (<code>show()</code> -&gt; <code>create()</code>), a altura da janela é ajustada automaticamente ao conteúdo (<code>adjustToContent()</code>).</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classoosui_1_1_window.html">oosui::Window</a> win(<span class="stringliteral">&quot;Título da Janela&quot;</span>);</div>
+<div class="line"><span class="comment">// ... instancie componentes aqui ...</span></div>
+<div class="line">win.show();</div>
+<div class="line">win.runEventLoop();</div>
+<div class="ttc" id="aclassoosui_1_1_window_html"><div class="ttname"><a href="classoosui_1_1_window.html">oosui::Window</a></div><div class="ttdoc">Janela principal top-level da aplicação OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00568">oosui.hpp:568</a></div></div>
+</div><!-- fragment --><p>Métodos principais:</p><ul>
+<li><code>setTitle(...)</code>: altera o título da janela (<code>std::wstring</code> ou <code>std::string</code>).</li>
+<li><code>maximize()</code> / <code>minimize()</code>: maximiza (<code>SW_MAXIMIZE</code>) ou minimiza (<code>SW_MINIMIZE</code>) a janela após criada.</li>
+<li><code>show()</code>: encerra a pilha de construção, cria o <code>HWND</code> da janela e dos filhos (se necessário), exibe a janela e foca o primeiro componente navegável.</li>
+<li><code>runEventLoop()</code>: executa o loop de mensagens até <code>WM_DESTROY</code>.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md25"></a>
+<code>oosui::Panel</code></h2>
+<p>Contêiner intermediário que permite agrupar componentes com layout, cores e fontes próprias. Ao ser construído, chama <code>startBuilding()</code>, tornando-se o painel ativo para os componentes declarados em seguida:</p>
+<div class="fragment"><div class="line">Window win(<span class="stringliteral">&quot;Painel Aninhado&quot;</span>);</div>
+<div class="line">Panel grupo(0, 0, 340, 100);</div>
+<div class="line">grupo.setBgColor(RGB(230, 235, 245));</div>
+<div class="line">Label lbl(<span class="stringliteral">&quot;Dentro do painel&quot;</span>);</div>
+<div class="line">Button btn(<span class="stringliteral">&quot;Ação&quot;</span>);</div>
+<div class="line">grupo.endBuilding(); <span class="comment">// Volta o foco de construção para &#39;win&#39;</span></div>
+<div class="line"> </div>
+<div class="line">Button btnFora(<span class="stringliteral">&quot;Fora do painel&quot;</span>);</div>
+<div class="line">win.show();</div>
+<div class="line">win.runEventLoop();</div>
+</div><!-- fragment --><blockquote class="doxtable">
+<p><b>Importante:</b> Como <code>Panel::Panel()</code> empurra o painel na pilha, lembre-se de chamar <code>endBuilding()</code> ao terminar de adicionar os filhos desse painel antes de adicionar novos filhos ao painel pai (a menos que o painel interno saia de escopo — o que destruiria os ponteiros se não houver cuidado!). </p>
+</blockquote>
+<hr  />
+<h1><a class="anchor" id="cpp_layouts"></a>
+Layouts (<code>Layout</code> e <code>VerticalLayout</code>)</h1>
+<p>Todo <code>Panel</code> (inclusive <code>Window</code>) nasce com um <code><a class="el" href="classoosui_1_1_vertical_layout.html" title="Gerenciador de layout que empilha os componentes de um painel verticalmente.">oosui::VerticalLayout</a></code> padrão (<code>spacing = 5</code>, <code>margin = 10</code>, <code>autoWidth = true</code>).</p>
+<h2><a class="anchor" id="autotoc_md27"></a>
+<code>oosui::VerticalLayout</code></h2>
+<p>Organiza os componentes do painel em coluna única de cima para baixo:</p><ul>
+<li><code>setSpacing(int spacing)</code>: espaço vertical em pixels entre componentes consecutivos (padrão <code>5</code>).</li>
+<li><code>setMargin(int margin)</code> / <code>setMargins(top, bottom, left, right)</code>: define as margens internas do painel (padrão <code>10</code> em todos os lados).</li>
+<li><code>setAutoWidth(bool autoWidth)</code>: quando <code>true</code> (padrão), ajusta a largura de cada componente para <code>panel-&gt;getWidth() - marginLeft - marginRight</code>; quando <code>false</code>, preserva <code>comp-&gt;getWidth()</code>.</li>
+<li><code>update(Panel* panel)</code>: recalcula e aplica posição e tamanho de cada componente filho.</li>
+</ul>
+<p>Você pode substituir o layout de um painel com <code>panel.setLayout(new VerticalLayout(10, 16))</code> (o painel assume a posse do ponteiro e deleta o layout anterior) ou criar sua própria subclasse de <code><a class="el" href="classoosui_1_1_layout.html" title="Interface abstrata para estratégias de posicionamento de componentes dentro de um Panel.">oosui::Layout</a></code> implementando <code>update(Panel* panel)</code>.</p>
+<hr  />
+<h1><a class="anchor" id="cpp_styling"></a>
+Estilização: Cores e Fontes</h1>
+<p>Todos os componentes herdam de <code><a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a></code> os seguintes métodos de estilo:</p>
+<ul>
+<li><code>setBgColor(COLORREF color, bool explicitOverride = true)</code>: altera a cor de fundo (ex.: <code>RGB(240, 240, 240)</code>).</li>
+<li><code>setTextColor(COLORREF color, bool explicitOverride = true)</code>: altera a cor do texto.</li>
+<li><code>setFont(family, size, style = Gdiplus::FontStyleRegular, explicitOverride = true)</code>: altera família da fonte (padrão <code>L"Segoe UI"</code>), tamanho em pontos (padrão <code>12.0f</code>) e estilo (<code>Gdiplus::FontStyleRegular</code>, <code>Gdiplus::FontStyleBold</code>, <code>Gdiplus::FontStyleItalic</code>, etc.).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md29"></a>
+Regra de Herança e Sobrescrita (<code>explicitOverride</code>)</h2>
+<ul>
+<li>Quando <code>setBgColor</code>, <code>setTextColor</code> ou <code>setFont</code> são chamados diretamente pelo usuário (<code>explicitOverride = true</code>), o componente marca internamente <code>m_hasCustomBgColor</code>, <code>m_hasCustomTextColor</code> ou <code>m_hasCustomFont</code> como <code>true</code>.</li>
+<li>Quando chamados em um <code>Panel</code>/<code>Window</code>, a alteração propaga automaticamente para todos os componentes filhos que <b>não</b> possuem customização explícita (<code>explicitOverride = false</code>), e novos componentes adicionados depois também herdam os estilos atuais do painel.</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="cpp_controls"></a>
+Controles Disponíveis</h1>
+<h2><a class="anchor" id="autotoc_md31"></a>
+<code>oosui::Button</code></h2>
+<ul>
+<li>Altura padrão: <code>35</code> px. Cor de fundo padrão: <code>RGB(225, 225, 225)</code>.</li>
+<li>Callback: <code>setCallback(ClickCallback cb, void* userData)</code>, onde <code>ClickCallback</code> é <code>void(*)(Component&amp; sender, void* userData)</code>.</li>
+<li><code>setLabel(...)</code>: atualiza o texto do botão.</li>
+<li><code>triggerClick()</code>: dispara manualmente o callback registrado.</li>
+<li>Renderização: GDI+ com anti-aliasing, cor mais escura ao pressionar (<code>RGB(180, 180, 180)</code>) e borda azul (<code>RGB(0, 120, 215)</code>, espessura <code>2.0f</code>) quando focado.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md32"></a>
+<code>oosui::Label</code> e <code>oosui::LinkLabel</code></h2>
+<ul>
+<li><code>Label</code> possui altura padrão <code>25</code> px, alinhamento configurável via <code>setAlignment(Gdiplus::StringAlignment)</code> (<code>StringAlignmentNear</code>, <code>StringAlignmentCenter</code>, <code>StringAlignmentFar</code>) e transparência configurável via <code>setTransparent(bool)</code> (padrão <code>true</code>, desenhando o fundo do pai com <code>DrawThemeParentBackground</code>).</li>
+<li><code>LinkLabel</code> herda de <code>Label</code> e cria um controle nativo <code>SysLink</code> do Windows, aceitando marcação HTML <code>&lt;a&gt;</code>: <div class="fragment"><div class="line">LinkLabel link(<span class="stringliteral">&quot;Visite a &lt;a href=\&quot;https://example.com\&quot;&gt;página do projeto&lt;/a&gt;&quot;</span>);</div>
+</div><!-- fragment --> Ao clicar ou pressionar <code>Enter</code> com foco no link, o <code>Panel</code> abre a URL automaticamente via <code>ShellExecuteW</code>.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md33"></a>
+<code>oosui::Input</code> e <code>oosui::Output</code></h2>
+<ul>
+<li><code>Input</code> combina um rótulo estático opcional (<code>m_label</code>) acima de um controle <code>EDIT</code> (<code>m_editHeight</code>, padrão <code>25</code> px).</li>
+<li>A altura total do componente (<code>m_height</code>) é recalculada em <code>updateFont()</code> como <code>m_editHeight + m_labelHeight</code>, onde <code>m_labelHeight</code> é <code>0</code> (se rótulo vazio) ou <code>heightPx + 4</code>.</li>
+<li>Métodos principais: <code>setLabel(...)</code>, <code>setText(...)</code>, <code>getText()</code> (<code>std::string</code> em UTF-8), <code>getTextW()</code> (<code>std::wstring</code>).</li>
+<li><code>Output</code> herda de <code>Input</code> e aplica <code>EM_SETREADONLY</code> como <code>TRUE</code> na criação; permite alternar dinamicamente com <code>setReadOnly(bool)</code>.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md34"></a>
+<code>oosui::Table</code></h2>
+<p>Controle tabular avançado baseado em <code>WC_LISTVIEWW</code> em modo relatório (<code>LVS_REPORT</code>) com linhas de grade (<code>LVS_EX_GRIDLINES</code>) e seleção de linha inteira (<code>LVS_EX_FULLROWSELECT</code>). Dimensões padrão: <code>width = 300</code>, <code>height = 200</code>.</p>
+<ul>
+<li><b>Estrutura de colunas</b>: a coluna <code>0</code> do ListView (largura <code>40</code> px) é reservada ao cabeçalho das linhas; as colunas de dados do usuário (<code>0..m_cols-1</code>) ocupam os índices <code>1..m_cols</code> do ListView (largura inicial <code>100</code> px cada).</li>
+<li><b>Gerenciamento de colunas e linhas</b>:<ul>
+<li><code>addColumn(header)</code> / <code>removeColumn(index)</code>: se <code>header</code> for vazio, gera letras estilo planilha (<code>A</code>, <code>B</code>, ..., <code>Z</code>, <code>AA</code>, ... via <code>indexToLetter()</code>).</li>
+<li><code>addRow(header)</code> / <code>removeRow(index)</code>: se <code>header</code> for vazio, gera numeração sequencial baseada em <code>1</code> (<code>"1"</code>, <code>"2"</code>, ...).</li>
+<li><code>setColumnHeader(col, text)</code> / <code>setRowHeader(row, text)</code>.</li>
+<li><code>getRowCount()</code> / <code>getColumnCount()</code>.</li>
+</ul>
+</li>
+<li><b>Acesso a células</b>:<ul>
+<li><code>setCellText(row, col, text)</code> (<code>std::wstring</code> ou <code>std::string</code>).</li>
+<li><code>getCellTextW(row, col)</code> / <code>getCellText(row, col)</code>.</li>
+</ul>
+</li>
+<li><b>Seleção e Cursor lógico</b>:<ul>
+<li><code>selectRow(int row)</code>: seleciona visualmente a linha e garante visibilidade (<code>ListView_EnsureVisible</code>).</li>
+<li><code>setCursor(row, col)</code>, <code>getCursorRow()</code>, <code>getCursorCol()</code>, <code>moveCursor(dRow = 0, dCol = 1)</code> (com quebra automática entre colunas/linhas) e <code>isCursorAtEnd()</code> (<code>m_cursorRow &gt;= m_rows</code>).</li>
+</ul>
+</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="cpp_utils"></a>
+Utilitários e Diálogos</h1>
+<ul>
+<li><code>oosui::ShowMessage(HWND hwnd, msg, title)</code>: exibe uma caixa de diálogo modal com botão OK (<code>MessageBoxW</code>). Aceita <code>std::string</code> ou <code>std::wstring</code>.</li>
+<li><code><a class="el" href="namespaceoosui_1_1utils.html#a42afab1e7a54f9be0a18a1110ecdcda9" title="Converte uma std::string multibyte para std::wstring (UTF-16).">oosui::utils::to_wstring</a>(const std::string&amp;)</code> e <code><a class="el" href="namespaceoosui_1_1utils.html#a548ba7b01d9e7d7fe61b61e1d0617fa8" title="Converte uma std::wstring (UTF-16) para std::string codificada em UTF-8.">oosui::utils::to_string</a>(const std::wstring&amp;)</code>: conversão entre strings multibyte (UTF-8 / ACP) e UTF-16.</li>
+<li><code><a class="el" href="classoosui_1_1_g_d_i_plus_manager.html" title="Singleton responsável pelo ciclo de vida do GDI+ e inicialização de Common Controls.">oosui::GDIPlusManager</a></code>: singleton gerenciado automaticamente por <code>Window</code>; expõe <code>getInstance()</code> e <code>isAvailable()</code>. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="index.html">Biblioteca SUI — Simplex User Interface (v0.5)</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

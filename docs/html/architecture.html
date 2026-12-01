@@ -1,0 +1,289 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Arquitetura Interna e Ciclo de Vida</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('architecture.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Arquitetura Interna e Ciclo de Vida</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#arch_layers">Arquitetura em Duas Camadas</a>
+  </li>
+  <li class="level1">
+    <a href="#arch_hierarchy">Hierarquia de Classes C++</a>
+  </li>
+  <li class="level1">
+    <a href="#arch_building_stack">Pilha de Construção Automática</a>
+  </li>
+  <li class="level1">
+    <a href="#arch_lifecycle">Ciclo de Vida Win32 e Loop de Eventos</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md4">Criação Diferida de Janelas (&lt;tt&gt;HWND&lt;/tt&gt;)</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md5">Roteamento de Mensagens em &lt;tt&gt;Panel::WndProc&lt;/tt&gt;</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#arch_memory">Gerenciamento de Memória e Propriedade (Ownership)</a>
+  </li>
+  <li class="level1">
+    <a href="#arch_encoding">Codificação de Texto (UTF-8, ANSI e UTF-16)</a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2gabri_2_one_drive_2_documentos_2_git_hub_2sui_2docs_2pages_2architecture"></a></p>
+<p>Esta página detalha o funcionamento interno da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>, incluindo sua estrutura em camadas, hierarquia de classes, mecanismo de construção automática, fluxo de mensagens Win32 e regras de gerenciamento de memória.</p>
+<hr  />
+<h1><a class="anchor" id="arch_layers"></a>
+Arquitetura em Duas Camadas</h1>
+<p>A <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> separa a interface de programação em dois níveis:</p>
+<div class="fragment"><div class="line">+-------------------------------------------------------------+</div>
+<div class="line">|  Aplicação em C (sui.h)      |  Aplicação em C++ (oosui.hpp)|</div>
+<div class="line">+------------------------------+------------------------------+</div>
+<div class="line">|  Bridge C -&gt; C++ (sui.cpp)   |                              |</div>
+<div class="line">|  - SUI_t / ButtonContext     |                              |</div>
+<div class="line">|  - sui_scanf / sui_printf    |                              |</div>
+<div class="line">+------------------------------+------------------------------+</div>
+<div class="line">|           Núcleo Orientado a Objetos (oosui.cpp)            |</div>
+<div class="line">|  Window, Panel, VerticalLayout, Button, Label, LinkLabel,   |</div>
+<div class="line">|  Input, Output, Table, GDIPlusManager, utils                |</div>
+<div class="line">+-------------------------------------------------------------+</div>
+<div class="line">|        API Nativa Windows (Win32 / GDI+ / DWM / ComCtl32)   |</div>
+<div class="line">+-------------------------------------------------------------+</div>
+</div><!-- fragment --><ul>
+<li>A camada <b><code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code> / <code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code></b> atua como fachada procedural (<code>extern "C"</code>), mantendo o tipo opaco <code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> (<code>struct SUI_t*</code>), um mapa <code>std::map&lt;int, <a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a>*&gt;</code> indexado por IDs inteiros e uma lista de contextos <code>ButtonContext*</code> para encaminhar cliques da convenção C++ (<code>Component&amp;, void*</code>) para callbacks C (<code>int (*)(<a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>)</code>).</li>
+<li>A camada <b><code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code> / <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code></b> encapsula controles nativos do Windows (<code>HWND</code>), desenho customizado com GDI+, temas visuais (<code>uxtheme</code>), efeito DWM (<code>dwmapi</code>), fontes proporcionais ao DPI e layout automático.</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="arch_hierarchy"></a>
+Hierarquia de Classes C++</h1>
+<p>Todas as classes e funções C++ residem no namespace <code>oosui</code>:</p>
+<ul>
+<li><code><a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a></code> — classe base abstrata para todo elemento visual (gerencia posição, tamanho, cores, fonte, <code>HWND</code> e pincel de fundo).<ul>
+<li><code><a class="el" href="classoosui_1_1_panel.html" title="Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.">oosui::Panel</a></code> — contêiner de componentes que registra a classe de janela <code>OOSUI_PanelClass</code>, roteia mensagens Win32 e aplica um <code><a class="el" href="classoosui_1_1_layout.html" title="Interface abstrata para estratégias de posicionamento de componentes dentro de um Panel.">oosui::Layout</a></code>.<ul>
+<li><code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> — janela principal top-level (<code>WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN</code>), aplica DWM e encerra o loop de mensagens em <code>WM_DESTROY</code>.</li>
+</ul>
+</li>
+<li><code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code> — botão <em>owner-drawn</em> (<code>BUTTON</code> + <code>BS_OWNERDRAW | WS_TABSTOP</code>) desenhado via GDI+ e com suporte a callback de clique.</li>
+<li><code><a class="el" href="classoosui_1_1_label.html" title="Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).">oosui::Label</a></code> — rótulo <em>owner-drawn</em> (<code>STATIC</code> + <code>SS_OWNERDRAW | SS_NOTIFY</code>) com suporte a alinhamento, fundo transparente e ClearType.<ul>
+<li><code><a class="el" href="classoosui_1_1_link_label.html" title="Rótulo com hiperlink clicável baseado no controle nativo SysLink do Windows.">oosui::LinkLabel</a></code> — rótulo interativo nativo (<code>SysLink</code> + <code>LWS_TRANSPARENT | WS_TABSTOP</code>) capaz de abrir URLs via <code>ShellExecuteW</code>.</li>
+</ul>
+</li>
+<li><code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code> — componente composto por um rótulo opcional (<code>STATIC</code>) acima de uma caixa de edição (<code>EDIT</code> com <code>WS_EX_CLIENTEDGE</code>).<ul>
+<li><code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a></code> — especialização de <code>Input</code> configurada automaticamente como somente leitura (<code>EM_SETREADONLY</code>).</li>
+</ul>
+</li>
+<li><code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code> — grade tabular baseada em <code>WC_LISTVIEWW</code> (<code>LVS_REPORT | LVS_EX_GRIDLINES | LVS_EX_FULLROWSELECT</code>) com cabeçalhos de linha e coluna e cursor lógico.</li>
+</ul>
+</li>
+<li><code><a class="el" href="classoosui_1_1_layout.html" title="Interface abstrata para estratégias de posicionamento de componentes dentro de um Panel.">oosui::Layout</a></code> — interface abstrata para algoritmos de posicionamento de filhos dentro de um <code><a class="el" href="classoosui_1_1_panel.html" title="Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.">oosui::Panel</a></code>.<ul>
+<li><code><a class="el" href="classoosui_1_1_vertical_layout.html" title="Gerenciador de layout que empilha os componentes de um painel verticalmente.">oosui::VerticalLayout</a></code> — empilha componentes verticalmente com espaçamento, margens e largura automática configuráveis.</li>
+</ul>
+</li>
+<li><code><a class="el" href="classoosui_1_1_g_d_i_plus_manager.html" title="Singleton responsável pelo ciclo de vida do GDI+ e inicialização de Common Controls.">oosui::GDIPlusManager</a></code> — singleton responsável por inicializar/finalizar o GDI+ e registrar as classes de controles comuns (<code>ICC_LINK_CLASS | ICC_LISTVIEW_CLASSES</code>).</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="arch_building_stack"></a>
+Pilha de Construção Automática</h1>
+<p>Um dos diferenciais da camada <code>oosui</code> é dispensar chamadas manuais repetidas a <code>addComponent()</code>:</p>
+<ol type="1">
+<li>Ao construir um <code><a class="el" href="classoosui_1_1_panel.html" title="Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.">oosui::Panel</a></code> (ou <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>, que herda de <code>Panel</code>), o construtor instancia <code>new VerticalLayout()</code> e chama <code>Panel::startBuilding()</code>, empilhando <code>this</code> em <code>Panel::getActivePanelsStack()</code>.</li>
+<li>Ao construir qualquer <code><a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a></code>, seu construtor consulta <code>Panel::getActivePanel()</code>. Caso exista um painel ativo no topo da pilha (e não seja o próprio componente), chama automaticamente <code>activePanel-&gt;addComponent(this)</code>.</li>
+<li>Ao chamar <code>Panel::addComponent()</code>:<ul>
+<li>Componentes sem cor de fundo customizada (<code>!hasCustomBgColor()</code>) herdam <code>m_bgColor</code> do painel (com <code>explicitOverride = false</code>).</li>
+<li>Componentes sem cor de texto customizada (<code>!hasCustomTextColor()</code>) herdam <code>m_textColor</code> do painel (com <code>explicitOverride = false</code>).</li>
+<li>Componentes sem fonte customizada (<code>!hasCustomFont()</code>) herdam <code>m_fontFamily</code>, <code>m_fontSize</code> e <code>m_fontStyle</code> do painel (com <code>explicitOverride = false</code>).</li>
+<li>Se o <code>HWND</code> do painel já existir, <code>comp-&gt;create()</code> é chamado imediatamente.</li>
+<li><code>Panel::updateLayout()</code> recalcula posições e tamanhos conforme o <code>Layout</code> atual.</li>
+</ul>
+</li>
+<li>Ao chamar <code>Window::show()</code>, <code>endBuilding()</code> remove a janela da pilha ativa antes da criação dos <code>HWND</code>s. O destrutor <code>Panel::~Panel()</code> também garante a remoção da pilha via <code>endBuilding()</code>.</li>
+</ol>
+<blockquote class="doxtable">
+<p><b>Atenção:</b> Se você criar painéis aninhados (<code>Panel</code> dentro de <code>Window</code>), o painel interno passa a ser o painel ativo na pilha até que <code>panelInterno.endBuilding()</code> seja chamado ou o painel interno seja destruído. </p>
+</blockquote>
+<hr  />
+<h1><a class="anchor" id="arch_lifecycle"></a>
+Ciclo de Vida Win32 e Loop de Eventos</h1>
+<h2><a class="anchor" id="autotoc_md4"></a>
+Criação Diferida de Janelas (<code>HWND</code>)</h2>
+<p>No modelo OOSUI, os objetos C++ (<code>Window</code>, <code>Button</code>, <code>Input</code>, etc.) podem ser configurados antes que qualquer <code>HWND</code> do Windows exista:</p>
+<ol type="1">
+<li>Durante a construção dos objetos, apenas o estado lógico (texto, dimensões, cores, fontes, linhas/colunas da tabela) é armazenado nos membros da classe.</li>
+<li>Quando <code>Window::show()</code> é invocado:<ul>
+<li>Chama <code>endBuilding()</code>.</li>
+<li>Se <code>!m_hwnd</code>, chama <code>Window::create(NULL, 0)</code>, que:<ul>
+<li>Registra a classe Win32 <code>OOSUI_PanelClass</code> (se ainda não registrada).</li>
+<li>Cria a janela principal via <code>CreateWindowExW</code> com <code>WS_EX_CONTROLPARENT</code> e <code>WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN</code>.</li>
+<li>Executa <code>applyDWM()</code> (<code>DwmEnableBlurBehindWindow(m_hwnd, NULL)</code>).</li>
+<li>Percorre <code>m_components</code> chamando <code>comp-&gt;create(m_hwnd, childId++)</code> com IDs sequenciais iniciando em <code>1</code>.</li>
+<li>Executa <code>Window::adjustToContent()</code>, calculando a altura necessária para abrigar todos os componentes mais margens e bordas da janela (<code>AdjustWindowRectEx</code>).</li>
+</ul>
+</li>
+<li>Exibe a janela (<code>ShowWindow(m_hwnd, SW_SHOW)</code> e <code>UpdateWindow(m_hwnd)</code>) e foca o primeiro controle navegável (<code>focusFirstComponent()</code>).</li>
+</ul>
+</li>
+<li><code>Window::runEventLoop()</code> executa o loop clássico <code>GetMessage(&amp;msg, NULL, 0, 0)</code> passando cada mensagem por <code>IsDialogMessage(m_hwnd, &amp;msg)</code> antes de <code>TranslateMessage()</code> e <code>DispatchMessage()</code>, garantindo navegação por teclado (<code>Tab</code> / <code>Shift+Tab</code>) entre controles com <code>WS_TABSTOP</code>.</li>
+<li>Ao fechar a janela, <code>Window::WndProc</code> intercepta <code>WM_DESTROY</code> e chama <code>PostQuitMessage(0)</code>, encerrando <code>runEventLoop()</code>.</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Roteamento de Mensagens em <code>Panel::WndProc</code></h2>
+<p><code>Panel::StaticWndProc</code> associa o ponteiro <code>Panel*</code> ao <code>HWND</code> em <code>WM_NCCREATE</code> usando <code>SetWindowLongPtr(..., GWLP_USERDATA, ...)</code> e delega todas as mensagens para <code>Panel::WndProc</code>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Mensagem Win32   </th><th class="markdownTableHeadNone">Ação executada    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>WM_SETFOCUS</code>   </td><td class="markdownTableBodyNone">Move o foco para o primeiro controle filho com <code>WS_TABSTOP</code> via <code>GetNextDlgTabItem</code>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>WM_ERASEBKGND</code>   </td><td class="markdownTableBodyNone">Preenche a área cliente com <code>m_bgBrush</code>.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>WM_CTLCOLORSTATIC</code> / <code>WM_CTLCOLOREDIT</code>   </td><td class="markdownTableBodyNone">Localiza o componente via <code>handlesHWND(hCtl)</code> e delega a <code>onCtlColor()</code>; caso contrário usa <code>TRANSPARENT</code> e <code>m_bgBrush</code>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>WM_DRAWITEM</code>   </td><td class="markdownTableBodyNone">Localiza o componente via <code>getHWND() == dis-&gt;hwndItem</code> e chama <code>comp-&gt;draw(dis)</code> (usado por <code>Button</code> e <code>Label</code>).    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>WM_COMMAND</code>   </td><td class="markdownTableBodyNone">Se <code>HIWORD(wParam) == BN_CLICKED</code>, localiza o componente pelo <code>HWND</code> e chama <code>comp-&gt;triggerClick()</code>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>WM_NOTIFY</code>   </td><td class="markdownTableBodyNone">Se <code>NM_CLICK</code> ou <code>NM_RETURN</code> vier de um componente (<code>LinkLabel</code>), abre <code>pNMLink-&gt;item.szUrl</code> com <code>ShellExecuteW(NULL, L"open", ...)</code>.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>WM_SIZE</code>   </td><td class="markdownTableBodyNone">Atualiza <code>m_width</code> e <code>m_height</code> com <code>LOWORD</code>/<code>HIWORD</code> de <code>lParam</code> e chama <code>updateLayout()</code>.   </td></tr>
+</table>
+<hr  />
+<h1><a class="anchor" id="arch_memory"></a>
+Gerenciamento de Memória e Propriedade (Ownership)</h1>
+<p>As duas camadas adotam modelos distintos de propriedade de memória:</p>
+<ul>
+<li><b>Na API C (<code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code>)</b>:<ul>
+<li><code><a class="el" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9" title="Cria e inicializa uma nova janela da interface gráfica SUI.">sui_new()</a></code> aloca <code><a class="el" href="struct_s_u_i__t.html" title="Definição interna do tipo opaco SUI_t (referenciado como SUI).">SUI_t</a></code> e <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> dinamicamente com <code>new</code>.</li>
+<li><code><a class="el" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput()</a></code>, <code><a class="el" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput()</a></code> e <code><a class="el" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236" title="Adiciona um botão clicável à janela.">sui_button()</a></code> alocam <code>Input</code>, <code>Output</code> e <code>Button</code> com <code>new</code> e os armazenam em <code>ui-&gt;components[id]</code>.</li>
+<li><code><a class="el" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback()</a></code> aloca <code><a class="el" href="struct_button_context.html" title="Contexto interno usado para repassar cliques de oosui::Button para callbacks em C.">ButtonContext</a></code> com <code>new</code> e o armazena em <code>ui-&gt;btn_contexts</code>.</li>
+<li><b><code>sui_run(&amp;ui)</code> é obrigatório para liberar recursos</b>: após <code>runEventLoop()</code> terminar, ele executa <code>delete</code> em todos os componentes de <code>ui-&gt;components</code>, todos os contextos em <code>ui-&gt;btn_contexts</code>, em <code>ui-&gt;window</code> e no próprio <code>ui</code>, definindo <code>*ui_ptr = nullptr</code>.</li>
+</ul>
+</li>
+<li><b>Na API C++ (<code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code> / <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code>)</b>:<ul>
+<li><code>Panel::~Panel()</code> <b>deleta <code>m_layout</code></b>, mas <b>não deleta</b> os ponteiros em <code>m_components</code>. Componentes em C++ normalmente são declarados como variáveis automáticas (na pilha, como em <code>table.cpp</code>), ou gerenciados manualmente pelo chamador se alocados com <code>new</code>.</li>
+<li><code>Panel::setLayout(Layout* layout)</code> deleta o layout anterior caso <code>m_layout &amp;&amp; m_layout != layout</code>, assumindo posse do novo ponteiro.</li>
+<li><code>Component::~Component()</code> libera <code>m_bgBrush</code> e destrói <code>m_hwnd</code> (<code>DestroyWindow</code>) se ainda existir.</li>
+<li><code>Label::~Label()</code> e <code>Input::~Input()</code> liberam seus respectivos <code>HFONT</code> (<code>m_hFont</code>), e <code>Input::~Input()</code> também libera <code>m_editBgBrush</code>.</li>
+</ul>
+</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="arch_encoding"></a>
+Codificação de Texto (UTF-8, ANSI e UTF-16)</h1>
+<p>Internamente, toda a camada OOSUI utiliza <code>std::wstring</code> (UTF-16) e chamadas Unicode Win32 (<code>CreateWindowExW</code>, <code>SetWindowTextW</code>, <code>MessageBoxW</code>, <code>LVCOLUMNW</code>, <code>LVITEMW</code>), garantidas pela definição <code>#define UNICODE</code> em <code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code>.</p>
+<p>As sobrecargas que recebem <code>const std::string&amp;</code> convertem o texto com <code><a class="el" href="namespaceoosui_1_1utils.html#a42afab1e7a54f9be0a18a1110ecdcda9" title="Converte uma std::string multibyte para std::wstring (UTF-16).">oosui::utils::to_wstring()</a></code>:</p><ol type="1">
+<li>Primeiro tenta decodificar como <b>UTF-8 estrito</b> (<code>MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, ...)</code>).</li>
+<li>Se houver sequência inválida para UTF-8 (por exemplo, um arquivo-fonte salvo em Windows-1252 / ISO-8859-1 como <code>basic.c</code>), faz <em>fallback</em> automático para a página de códigos ANSI do sistema (<code>CP_ACP</code>).</li>
+</ol>
+<p>O caminho inverso (<code><a class="el" href="namespaceoosui_1_1utils.html#a548ba7b01d9e7d7fe61b61e1d0617fa8" title="Converte uma std::wstring (UTF-16) para std::string codificada em UTF-8.">oosui::utils::to_string()</a></code>) converte <code>std::wstring</code> para <code>std::string</code> em <b>UTF-8</b> (<code>CP_UTF8</code>). </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="index.html">Biblioteca SUI — Simplex User Interface (v0.5)</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

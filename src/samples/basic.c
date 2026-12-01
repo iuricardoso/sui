@@ -1,14 +1,14 @@
 #include <sui.h>
 
-/*  Define os IDs para cada componente da interface gr·fica de usu·rio: inN1 e
-    inN2 s„o os ids dos campos de entrada numÈrica. btSomar È o id do bot„o e
-    outResultado È o id do campo de saÌda.
+/*  Define os IDs para cada componente da interface gr√°fica de usu√°rio: inN1 e
+    inN2 s√£o os ids dos campos de entrada num√©rica. btSomar √© o id do bot√£o e
+    outResultado √© o id do campo de sa√≠da.
 */
 
 enum {inN1, inN2, btSomar, outResultado};
 
-/* callback do bot„o somar, em que recebe por par‚metro a ui (painel ou janela)
-    que contÈm o componente.
+/* callback do bot√£o somar, em que recebe por par√¢metro a ui (painel ou janela)
+    que cont√©m o componente.
 */
 int click(SUI ui) {
     float n1, n2, soma;
@@ -24,18 +24,18 @@ int click(SUI ui) {
 }
 
 int main() {
-    // Cria uma janela gr·fica com tÌtulo.
-    SUI ui = sui_new("Soma de dois n˙meros");
+    // Cria uma janela gr√°fica com t√≠tulo.
+    SUI ui = sui_new("Soma de dois n√∫meros");
 
     // Cria dois campos Input.
-    sui_valueinput(ui, inN1, "Primeiro n˙mero:");
-    sui_valueinput(ui, inN2, "Segundo n˙mero:");
+    sui_valueinput(ui, inN1, "Primeiro n√∫mero:");
+    sui_valueinput(ui, inN2, "Segundo n√∫mero:");
 
-    // Cria um bot„o e configura o callback.
+    // Cria um bot√£o e configura o callback.
     sui_button(ui, btSomar, "Somar");
     sui_setcallback(ui, btSomar, click);
 
-    // Cria um campo de saÌda.
+    // Cria um campo de sa√≠da.
     sui_valueoutput(ui, outResultado, "Resultado:");
 
     // Apresenta a janela

@@ -1,0 +1,673 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Referência da Classe oosui::VerticalLayout</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('classoosui_1_1_vertical_layout.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Membros Públicos</a> &#124;
+<a href="#pri-attribs">Atributos Privados</a> &#124;
+<a href="classoosui_1_1_vertical_layout-members.html">Lista de todos os Membros</a>  </div>
+  <div class="headertitle"><div class="title">Referência da Classe oosui::VerticalLayout<div class="ingroups"><a class="el" href="group__oosui__layouts.html">Gerenciamento de Layout (OOSUI)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Gerenciador de layout que empilha os componentes de um painel verticalmente.  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>&gt;</code></p>
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
+  <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Diagrama de hierarquia da classe oosui::VerticalLayout:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+ <div class="center">
+  <img src="classoosui_1_1_vertical_layout.png" usemap="#oosui::VerticalLayout_map" alt=""/>
+  <map id="oosui::VerticalLayout_map" name="oosui::VerticalLayout_map">
+<area href="classoosui_1_1_layout.html" title="Interface abstrata para estratégias de posicionamento de componentes dentro de um Panel." alt="oosui::Layout" shape="rect" coords="0,0,130,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Membros Públicos</h2></td></tr>
+<tr class="memitem:aa7b7fd4df8fec513563a9541403ea9a9" id="r_aa7b7fd4df8fec513563a9541403ea9a9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7b7fd4df8fec513563a9541403ea9a9">VerticalLayout</a> (int spacing=5, int margin=10)</td></tr>
+<tr class="memdesc:aa7b7fd4df8fec513563a9541403ea9a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói um layout vertical com espaçamento e margem uniforme nos quatro lados.  <br /></td></tr>
+<tr class="separator:aa7b7fd4df8fec513563a9541403ea9a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd705822a0b8e8a022af1f8a18ba7fc0" id="r_acd705822a0b8e8a022af1f8a18ba7fc0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd705822a0b8e8a022af1f8a18ba7fc0">VerticalLayout</a> (int spacing, int top, int bottom, int left, int right)</td></tr>
+<tr class="memdesc:acd705822a0b8e8a022af1f8a18ba7fc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói um layout vertical com margens individuais para cada lado.  <br /></td></tr>
+<tr class="separator:acd705822a0b8e8a022af1f8a18ba7fc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acba80403815b9968b99c52a3fccb460d" id="r_acba80403815b9968b99c52a3fccb460d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acba80403815b9968b99c52a3fccb460d">setSpacing</a> (int spacing)</td></tr>
+<tr class="memdesc:acba80403815b9968b99c52a3fccb460d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define o espaçamento vertical entre componentes.  <br /></td></tr>
+<tr class="separator:acba80403815b9968b99c52a3fccb460d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59e31e3c5ce9a35c9999fee11ba59de8" id="r_a59e31e3c5ce9a35c9999fee11ba59de8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59e31e3c5ce9a35c9999fee11ba59de8">getSpacing</a> () const</td></tr>
+<tr class="memdesc:a59e31e3c5ce9a35c9999fee11ba59de8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o espaçamento vertical atual.  <br /></td></tr>
+<tr class="separator:a59e31e3c5ce9a35c9999fee11ba59de8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf133a5f23ca73ac7418f5dc85ab670f" id="r_adf133a5f23ca73ac7418f5dc85ab670f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf133a5f23ca73ac7418f5dc85ab670f">setMargin</a> (int margin)</td></tr>
+<tr class="memdesc:adf133a5f23ca73ac7418f5dc85ab670f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define uma margem uniforme nos quatro lados do painel.  <br /></td></tr>
+<tr class="separator:adf133a5f23ca73ac7418f5dc85ab670f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21a0e6e7389c7110333d07b01b1c2abb" id="r_a21a0e6e7389c7110333d07b01b1c2abb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21a0e6e7389c7110333d07b01b1c2abb">setMargins</a> (int top, int bottom, int left, int right)</td></tr>
+<tr class="memdesc:a21a0e6e7389c7110333d07b01b1c2abb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define margens individuais nos quatro lados do painel.  <br /></td></tr>
+<tr class="separator:a21a0e6e7389c7110333d07b01b1c2abb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2e96f58f2cc2009214a49f848bbf29a" id="r_ac2e96f58f2cc2009214a49f848bbf29a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2e96f58f2cc2009214a49f848bbf29a">setAutoWidth</a> (bool autoWidth)</td></tr>
+<tr class="memdesc:ac2e96f58f2cc2009214a49f848bbf29a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ativa ou desativa o ajuste automático de largura dos filhos.  <br /></td></tr>
+<tr class="separator:ac2e96f58f2cc2009214a49f848bbf29a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a713ad6a4a728eabe6d677712e6e75b06" id="r_a713ad6a4a728eabe6d677712e6e75b06"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a713ad6a4a728eabe6d677712e6e75b06">isAutoWidth</a> () const</td></tr>
+<tr class="memdesc:a713ad6a4a728eabe6d677712e6e75b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se o ajuste automático de largura está ativo.  <br /></td></tr>
+<tr class="separator:a713ad6a4a728eabe6d677712e6e75b06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea0d034f6dd787509299eb3270a28d8c" id="r_aea0d034f6dd787509299eb3270a28d8c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea0d034f6dd787509299eb3270a28d8c">update</a> (<a class="el" href="classoosui_1_1_panel.html">Panel</a> *panel) override</td></tr>
+<tr class="memdesc:aea0d034f6dd787509299eb3270a28d8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recalcula posição e largura/altura de cada componente presente em <code>panel</code>.  <br /></td></tr>
+<tr class="separator:aea0d034f6dd787509299eb3270a28d8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Atributos Privados</h2></td></tr>
+<tr class="memitem:ac84787a485d932cd5301f5339ab80af2" id="r_ac84787a485d932cd5301f5339ab80af2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac84787a485d932cd5301f5339ab80af2">m_spacing</a> = 5</td></tr>
+<tr class="memdesc:ac84787a485d932cd5301f5339ab80af2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Espaçamento vertical entre componentes adjacentes em pixels (padrão <code>5</code>).  <br /></td></tr>
+<tr class="separator:ac84787a485d932cd5301f5339ab80af2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ebe53edbb1616f897f69ffab217c4e4" id="r_a0ebe53edbb1616f897f69ffab217c4e4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ebe53edbb1616f897f69ffab217c4e4">m_marginTop</a> = 10</td></tr>
+<tr class="memdesc:a0ebe53edbb1616f897f69ffab217c4e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margem superior interna do painel em pixels (padrão <code>10</code>).  <br /></td></tr>
+<tr class="separator:a0ebe53edbb1616f897f69ffab217c4e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea441b6611e663e64fc60c7eec0b7c0e" id="r_aea441b6611e663e64fc60c7eec0b7c0e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea441b6611e663e64fc60c7eec0b7c0e">m_marginBottom</a> = 10</td></tr>
+<tr class="memdesc:aea441b6611e663e64fc60c7eec0b7c0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margem inferior interna do painel em pixels (padrão <code>10</code>).  <br /></td></tr>
+<tr class="separator:aea441b6611e663e64fc60c7eec0b7c0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb21004df7ebd02550ad21e0353683ff" id="r_acb21004df7ebd02550ad21e0353683ff"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb21004df7ebd02550ad21e0353683ff">m_marginLeft</a> = 10</td></tr>
+<tr class="memdesc:acb21004df7ebd02550ad21e0353683ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margem esquerda interna do painel em pixels (padrão <code>10</code>).  <br /></td></tr>
+<tr class="separator:acb21004df7ebd02550ad21e0353683ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2864c0d8fe255476bd93b545a41186d9" id="r_a2864c0d8fe255476bd93b545a41186d9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2864c0d8fe255476bd93b545a41186d9">m_marginRight</a> = 10</td></tr>
+<tr class="memdesc:a2864c0d8fe255476bd93b545a41186d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margem direita interna do painel em pixels (padrão <code>10</code>).  <br /></td></tr>
+<tr class="separator:a2864c0d8fe255476bd93b545a41186d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5afd8d856c16bd042b03d1502cc9edfd" id="r_a5afd8d856c16bd042b03d1502cc9edfd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5afd8d856c16bd042b03d1502cc9edfd">m_autoWidth</a> = true</td></tr>
+<tr class="memdesc:a5afd8d856c16bd042b03d1502cc9edfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se os componentes devem expandir para preencher a largura útil.  <br /></td></tr>
+<tr class="separator:a5afd8d856c16bd042b03d1502cc9edfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Gerenciador de layout que empilha os componentes de um painel verticalmente. </p>
+<p>Posiciona cada filho sequencialmente de cima para baixo respeitando as margens (<code>m_marginTop</code>, <code>m_marginBottom</code>, <code>m_marginLeft</code>, <code>m_marginRight</code>) e o espaçamento vertical (<code>m_spacing</code>). Quando <code>m_autoWidth</code> é <code>true</code>, ajusta a largura de cada componente à largura disponível do painel. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01056">1056</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+</div><h2 class="groupheader">Construtores e Destrutores</h2>
+<a id="aa7b7fd4df8fec513563a9541403ea9a9" name="aa7b7fd4df8fec513563a9541403ea9a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b7fd4df8fec513563a9541403ea9a9">&#9670;&#160;</a></span>VerticalLayout() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">oosui::VerticalLayout::VerticalLayout </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>spacing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">5</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>margin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">10</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrói um layout vertical com espaçamento e margem uniforme nos quatro lados. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spacing</td><td>Espaço vertical entre componentes em pixels (padrão <code>5</code>). </td></tr>
+    <tr><td class="paramname">margin</td><td>Margem aplicada a todos os lados em pixels (padrão <code>10</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00867">867</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01060">m_marginBottom</a>, <a class="el" href="oosui_8hpp_source.html#l01061">m_marginLeft</a>, <a class="el" href="oosui_8hpp_source.html#l01062">m_marginRight</a>, <a class="el" href="oosui_8hpp_source.html#l01059">m_marginTop</a> e <a class="el" href="oosui_8hpp_source.html#l01058">m_spacing</a>.</p>
+
+</div>
+</div>
+<a id="acd705822a0b8e8a022af1f8a18ba7fc0" name="acd705822a0b8e8a022af1f8a18ba7fc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd705822a0b8e8a022af1f8a18ba7fc0">&#9670;&#160;</a></span>VerticalLayout() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">oosui::VerticalLayout::VerticalLayout </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>spacing</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>top</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>bottom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrói um layout vertical com margens individuais para cada lado. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spacing</td><td>Espaço vertical entre componentes em pixels. </td></tr>
+    <tr><td class="paramname">top</td><td>Margem superior em pixels. </td></tr>
+    <tr><td class="paramname">bottom</td><td>Margem inferior em pixels. </td></tr>
+    <tr><td class="paramname">left</td><td>Margem esquerda em pixels. </td></tr>
+    <tr><td class="paramname">right</td><td>Margem direita em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00871">871</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01060">m_marginBottom</a>, <a class="el" href="oosui_8hpp_source.html#l01061">m_marginLeft</a>, <a class="el" href="oosui_8hpp_source.html#l01062">m_marginRight</a>, <a class="el" href="oosui_8hpp_source.html#l01059">m_marginTop</a> e <a class="el" href="oosui_8hpp_source.html#l01058">m_spacing</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentação das funções</h2>
+<a id="acba80403815b9968b99c52a3fccb460d" name="acba80403815b9968b99c52a3fccb460d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acba80403815b9968b99c52a3fccb460d">&#9670;&#160;</a></span>setSpacing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::VerticalLayout::setSpacing </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>spacing</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Define o espaçamento vertical entre componentes. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">spacing</td><td>Valor em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00875">875</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01058">m_spacing</a>.</p>
+
+</div>
+</div>
+<a id="a59e31e3c5ce9a35c9999fee11ba59de8" name="a59e31e3c5ce9a35c9999fee11ba59de8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59e31e3c5ce9a35c9999fee11ba59de8">&#9670;&#160;</a></span>getSpacing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::getSpacing </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o espaçamento vertical atual. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Valor em pixels. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00876">876</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01058">m_spacing</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00369">oosui::Panel::adjustToContent()</a> e <a class="el" href="oosui_8cpp_source.html#l00456">oosui::Window::adjustToContent()</a>.</p>
+
+</div>
+</div>
+<a id="adf133a5f23ca73ac7418f5dc85ab670f" name="adf133a5f23ca73ac7418f5dc85ab670f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf133a5f23ca73ac7418f5dc85ab670f">&#9670;&#160;</a></span>setMargin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::VerticalLayout::setMargin </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>margin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Define uma margem uniforme nos quatro lados do painel. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">margin</td><td>Valor em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00878">878</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01060">m_marginBottom</a>, <a class="el" href="oosui_8hpp_source.html#l01061">m_marginLeft</a>, <a class="el" href="oosui_8hpp_source.html#l01062">m_marginRight</a> e <a class="el" href="oosui_8hpp_source.html#l01059">m_marginTop</a>.</p>
+
+</div>
+</div>
+<a id="a21a0e6e7389c7110333d07b01b1c2abb" name="a21a0e6e7389c7110333d07b01b1c2abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a0e6e7389c7110333d07b01b1c2abb">&#9670;&#160;</a></span>setMargins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::VerticalLayout::setMargins </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>top</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>bottom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Define margens individuais nos quatro lados do painel. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">top</td><td>Margem superior em pixels. </td></tr>
+    <tr><td class="paramname">bottom</td><td>Margem inferior em pixels. </td></tr>
+    <tr><td class="paramname">left</td><td>Margem esquerda em pixels. </td></tr>
+    <tr><td class="paramname">right</td><td>Margem direita em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00882">882</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01060">m_marginBottom</a>, <a class="el" href="oosui_8hpp_source.html#l01061">m_marginLeft</a>, <a class="el" href="oosui_8hpp_source.html#l01062">m_marginRight</a> e <a class="el" href="oosui_8hpp_source.html#l01059">m_marginTop</a>.</p>
+
+</div>
+</div>
+<a id="ac2e96f58f2cc2009214a49f848bbf29a" name="ac2e96f58f2cc2009214a49f848bbf29a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2e96f58f2cc2009214a49f848bbf29a">&#9670;&#160;</a></span>setAutoWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::VerticalLayout::setAutoWidth </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>autoWidth</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ativa ou desativa o ajuste automático de largura dos filhos. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">autoWidth</td><td>Estado desejado. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00889">889</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01063">m_autoWidth</a>.</p>
+
+</div>
+</div>
+<a id="a713ad6a4a728eabe6d677712e6e75b06" name="a713ad6a4a728eabe6d677712e6e75b06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a713ad6a4a728eabe6d677712e6e75b06">&#9670;&#160;</a></span>isAutoWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::VerticalLayout::isAutoWidth </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se o ajuste automático de largura está ativo. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se ativo. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00890">890</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l01063">m_autoWidth</a>.</p>
+
+</div>
+</div>
+<a id="aea0d034f6dd787509299eb3270a28d8c" name="aea0d034f6dd787509299eb3270a28d8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea0d034f6dd787509299eb3270a28d8c">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::VerticalLayout::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classoosui_1_1_panel.html">Panel</a> *</td>          <td class="paramname"><span class="paramname"><em>panel</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Recalcula posição e largura/altura de cada componente presente em <code>panel</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">panel</td><td>Ponteiro para o painel alvo (ignorado se <code>nullptr</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classoosui_1_1_layout.html#ad6f3f957696bdc028ab7e9190b4925d8">oosui::Layout</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00892">892</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00354">oosui::Panel::getComponents()</a>, <a class="el" href="oosui_8cpp_source.html#l00150">oosui::Component::getWidth()</a>, <a class="el" href="oosui_8hpp_source.html#l01063">m_autoWidth</a>, <a class="el" href="oosui_8hpp_source.html#l01061">m_marginLeft</a>, <a class="el" href="oosui_8hpp_source.html#l01062">m_marginRight</a>, <a class="el" href="oosui_8hpp_source.html#l01059">m_marginTop</a> e <a class="el" href="oosui_8hpp_source.html#l01058">m_spacing</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Atributos</h2>
+<a id="ac84787a485d932cd5301f5339ab80af2" name="ac84787a485d932cd5301f5339ab80af2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac84787a485d932cd5301f5339ab80af2">&#9670;&#160;</a></span>m_spacing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::m_spacing = 5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Espaçamento vertical entre componentes adjacentes em pixels (padrão <code>5</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01058">1058</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00871">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00867">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00876">getSpacing()</a>, <a class="el" href="oosui_8cpp_source.html#l00875">setSpacing()</a> e <a class="el" href="oosui_8cpp_source.html#l00892">update()</a>.</p>
+
+</div>
+</div>
+<a id="a0ebe53edbb1616f897f69ffab217c4e4" name="a0ebe53edbb1616f897f69ffab217c4e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ebe53edbb1616f897f69ffab217c4e4">&#9670;&#160;</a></span>m_marginTop</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::m_marginTop = 10</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Margem superior interna do painel em pixels (padrão <code>10</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01059">1059</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00871">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00867">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00878">setMargin()</a>, <a class="el" href="oosui_8cpp_source.html#l00882">setMargins()</a> e <a class="el" href="oosui_8cpp_source.html#l00892">update()</a>.</p>
+
+</div>
+</div>
+<a id="aea441b6611e663e64fc60c7eec0b7c0e" name="aea441b6611e663e64fc60c7eec0b7c0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea441b6611e663e64fc60c7eec0b7c0e">&#9670;&#160;</a></span>m_marginBottom</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::m_marginBottom = 10</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Margem inferior interna do painel em pixels (padrão <code>10</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01060">1060</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00871">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00867">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00878">setMargin()</a> e <a class="el" href="oosui_8cpp_source.html#l00882">setMargins()</a>.</p>
+
+</div>
+</div>
+<a id="acb21004df7ebd02550ad21e0353683ff" name="acb21004df7ebd02550ad21e0353683ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb21004df7ebd02550ad21e0353683ff">&#9670;&#160;</a></span>m_marginLeft</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::m_marginLeft = 10</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Margem esquerda interna do painel em pixels (padrão <code>10</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01061">1061</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00871">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00867">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00878">setMargin()</a>, <a class="el" href="oosui_8cpp_source.html#l00882">setMargins()</a> e <a class="el" href="oosui_8cpp_source.html#l00892">update()</a>.</p>
+
+</div>
+</div>
+<a id="a2864c0d8fe255476bd93b545a41186d9" name="a2864c0d8fe255476bd93b545a41186d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2864c0d8fe255476bd93b545a41186d9">&#9670;&#160;</a></span>m_marginRight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::VerticalLayout::m_marginRight = 10</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Margem direita interna do painel em pixels (padrão <code>10</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01062">1062</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00871">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00867">VerticalLayout()</a>, <a class="el" href="oosui_8cpp_source.html#l00878">setMargin()</a>, <a class="el" href="oosui_8cpp_source.html#l00882">setMargins()</a> e <a class="el" href="oosui_8cpp_source.html#l00892">update()</a>.</p>
+
+</div>
+</div>
+<a id="a5afd8d856c16bd042b03d1502cc9edfd" name="a5afd8d856c16bd042b03d1502cc9edfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5afd8d856c16bd042b03d1502cc9edfd">&#9670;&#160;</a></span>m_autoWidth</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::VerticalLayout::m_autoWidth = true</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se os componentes devem expandir para preencher a largura útil. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l01063">1063</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00890">isAutoWidth()</a>, <a class="el" href="oosui_8cpp_source.html#l00889">setAutoWidth()</a> e <a class="el" href="oosui_8cpp_source.html#l00892">update()</a>.</p>
+
+</div>
+</div>
+<hr/>A documentação para essa classe foi gerada a partir dos seguintes arquivos:<ul>
+<li>libsui/include/<a class="el" href="oosui_8hpp_source.html">oosui.hpp</a></li>
+<li>libsui/src/<a class="el" href="oosui_8cpp_source.html">oosui.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespaceoosui.html">oosui</a></li><li class="navelem"><a class="el" href="classoosui_1_1_vertical_layout.html">VerticalLayout</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

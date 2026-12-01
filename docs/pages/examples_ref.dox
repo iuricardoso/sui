@@ -1,0 +1,23 @@
+/**
+ * @example basic.c
+ * @brief Exemplo em linguagem C demonstrando uma calculadora de soma com `<sui.h>`.
+ *
+ * @details
+ * Demonstra a definição de IDs via `enum`, criação da janela com @ref sui_new,
+ * adição de campos de entrada (@ref sui_valueinput), botão (@ref sui_button),
+ * registro de callback (@ref sui_setcallback), campo de saída somente leitura
+ * (@ref sui_valueoutput), leitura com @ref sui_scanf, escrita com @ref sui_printf,
+ * exibição com @ref sui_show e execução/limpeza com @ref sui_run.
+ */
+
+/**
+ * @example table.cpp
+ * @brief Exemplo em C++ demonstrando o componente `oosui::Table` e contexto de callback.
+ *
+ * @details
+ * Demonstra a criação de `oosui::Window`, registro automático de `oosui::Table`,
+ * `oosui::Button` e `oosui::Label`, manipulação de colunas e linhas (`addColumn`,
+ * `addRow`, `setCellText`, `getRowCount`, `getCellText`), passagem de struct
+ * `AppContext` via `userData` em `Button::setCallback()` e atualização dinâmica de
+ * rótulos ao clicar no botão.
+ */

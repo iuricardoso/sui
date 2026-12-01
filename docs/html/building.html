@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Compilação, Vinculação e Empacotamento</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('building.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Compilação, Vinculação e Empacotamento</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#build_requirements">Requisitos de Plataforma e Bibliotecas Win32</a>
+  </li>
+  <li class="level1">
+    <a href="#build_mingw">Compilação via Linha de Comando (MinGW / GCC)</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md10">Compilando um programa em C (&lt;tt&gt;basic.c&lt;/tt&gt;)</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md11">Compilando um programa em C++ (&lt;tt&gt;table.cpp&lt;/tt&gt;)</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#build_codeblocks">Projeto Code::Blocks (&lt;tt&gt;src/SUI-v0.5.cbp&lt;/tt&gt;)</a>
+  </li>
+  <li class="level1">
+    <a href="#build_manifest">Manifesto de Controles Comuns (&lt;tt&gt;src/app.manifest.xml&lt;/tt&gt; e &lt;tt&gt;src/app.rc&lt;/tt&gt;)</a>
+  </li>
+  <li class="level1">
+    <a href="#build_installer">Empacotamento com Inno Setup (&lt;tt&gt;inosetup/sui_setup.iss&lt;/tt&gt;)</a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2gabri_2_one_drive_2_documentos_2_git_hub_2sui_2docs_2pages_2building"></a></p>
+<p>Esta página documenta todos os requisitos de compilação, arquivos de projeto, recursos do Windows e scripts de instalação incluídos no repositório da <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> v0.5.</p>
+<hr  />
+<h1><a class="anchor" id="build_requirements"></a>
+Requisitos de Plataforma e Bibliotecas Win32</h1>
+<p>A <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> foi desenvolvida exclusivamente para <b>Microsoft Windows</b> (Win32 API com <code>UNICODE</code> habilitado por padrão em <code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code>).</p>
+<p>As seguintes bibliotecas do sistema Windows são necessárias durante a vinculação (<em>linking</em>):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Biblioteca   </th><th class="markdownTableHeadNone">Uso na <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gdiplus</code>   </td><td class="markdownTableBodyNone">Desenho anti-aliased de <code>Button</code> e <code>Label</code> (<code>Gdiplus::Graphics</code>, <code>GDIPlusManager</code>).    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>dwmapi</code>   </td><td class="markdownTableBodyNone">Efeito visual da janela via <code>DwmEnableBlurBehindWindow()</code> em <code>Window::applyDWM()</code>.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>uxtheme</code>   </td><td class="markdownTableBodyNone">Renderização de fundo transparente do tema pai em <code>Label::draw()</code> via <code>DrawThemeParentBackground()</code>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>comctl32</code>   </td><td class="markdownTableBodyNone">Inicialização e uso de controles comuns <code>SysLink</code> (<code>LinkLabel</code>) e <code>WC_LISTVIEWW</code> (<code>Table</code>).    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>shell32</code>   </td><td class="markdownTableBodyNone">Abertura de URLs externas em <code>LinkLabel</code> via <code>ShellExecuteW()</code>.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>gdi32</code>   </td><td class="markdownTableBodyNone">Criação/exclusão de fontes (<code>CreateFontW</code>), pincéis (<code>CreateSolidBrush</code>) e consulta de DPI (<code>GetDeviceCaps(..., LOGPIXELSY)</code>).    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>user32</code>   </td><td class="markdownTableBodyNone">Criação de janelas/controles (<code>CreateWindowExW</code>), loop de mensagens, <code>MessageBoxW</code>, <code>IsDialogMessage</code>, etc.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>kernel32</code>   </td><td class="markdownTableBodyNone"><code>GetModuleHandle</code>, conversões <code>MultiByteToWideChar</code> / <code>WideCharToMultiByte</code>.   </td></tr>
+</table>
+<blockquote class="doxtable">
+<p><b>No MSVC (<code>_MSC_VER</code>):</b> o cabeçalho <code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code> já inclui diretivas <code>#pragma comment(lib, ...)</code> para <code>gdiplus.lib</code>, <code>dwmapi.lib</code>, <code>user32.lib</code>, <code>gdi32.lib</code>, <code>uxtheme.lib</code>, <code>comctl32.lib</code> e <code>shell32.lib</code>. </p>
+</blockquote>
+<hr  />
+<h1><a class="anchor" id="build_mingw"></a>
+Compilação via Linha de Comando (MinGW / GCC)</h1>
+<p>Como <code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code> e <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code> são implementados em C++, a etapa de vinculação deve ser feita com <code>g++</code> (mesmo quando a aplicação do usuário estiver em C, como <code>basic.c</code>).</p>
+<h2><a class="anchor" id="autotoc_md10"></a>
+Compilando um programa em C (<code>basic.c</code>)</h2>
+<div class="fragment"><div class="line">gcc -Wall -c src/samples/basic.c -Isrc/libsui/include -o basic.o</div>
+<div class="line">g++ -Wall -c src/libsui/src/sui.cpp -Isrc/libsui/include -o sui.o</div>
+<div class="line">g++ -Wall -c src/libsui/src/oosui.cpp -Isrc/libsui/include -o oosui.o</div>
+<div class="line">g++ basic.o sui.o oosui.o -o basic.exe -lgdiplus -ldwmapi -lgdi32 -luser32 -luxtheme -lcomctl32 -lshell32</div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md11"></a>
+Compilando um programa em C++ (<code>table.cpp</code>)</h2>
+<div class="fragment"><div class="line">g++ -Wall -c src/samples/table.cpp -Isrc/libsui/include -o table.o</div>
+<div class="line">g++ -Wall -c src/libsui/src/oosui.cpp -Isrc/libsui/include -o oosui.o</div>
+<div class="line">g++ table.o oosui.o -o table.exe -lgdiplus -ldwmapi -lgdi32 -luser32 -luxtheme -lcomctl32 -lshell32</div>
+</div><!-- fragment --><p><em>(Dica: adicione <code>-mwindows</code> na vinculação final se desejar ocultar a janela de console em aplicativos GUI.)</em></p>
+<hr  />
+<h1><a class="anchor" id="build_codeblocks"></a>
+Projeto Code::Blocks (<code>src/SUI-v0.5.cbp</code>)</h1>
+<p>O repositório inclui o arquivo de projeto <code>src/SUI-v0.5.cbp</code> (e <code>src/SUI-v0.5.layout</code>) configurado para o compilador GCC/MinGW:</p>
+<ul>
+<li><b>Diretório de inclusão</b>: <code>libsui/include</code></li>
+<li><b>Opções do compilador</b>: <code>-Wall</code> (<code>-g</code> em Debug; <code>-O2</code> em Release)</li>
+<li><b>Opções/Bibliotecas de link</b>: <code>-lgdiplus -ldwmapi -lgdi32 -luser32 -luxtheme</code> + bibliotecas <code>gdi32</code>, <code>user32</code>, <code>kernel32</code>, <code>comctl32</code> (e <code>-s</code> em Release).</li>
+<li><b>Unidades incluídas</b>:<ul>
+<li><code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">libsui/include/sui.h</a></code></li>
+<li><code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">libsui/include/oosui.hpp</a></code></li>
+<li><code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">libsui/src/sui.cpp</a></code></li>
+<li><code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">libsui/src/oosui.cpp</a></code></li>
+<li><code>samples/table.cpp</code></li>
+<li><code>app.manifest.xml</code> e <code>app.rc</code> (compilados com <code>WINDRES</code>)</li>
+</ul>
+</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="build_manifest"></a>
+Manifesto de Controles Comuns (<code>src/app.manifest.xml</code> e <code>src/app.rc</code>)</h1>
+<p>Para que os controles modernos do Windows (<code>SysLink</code> em <code>LinkLabel</code> e <code>WC_LISTVIEWW</code> v6 em <code>Table</code>, além do visual temático padrão) funcionem corretamente com a versão 6 da <code>ComCtl32.dll</code>, o projeto inclui:</p>
+<ul>
+<li><b><code>src/app.rc</code></b>: declara o recurso de manifesto <code>1 24 "app.manifest.xml"</code>.</li>
+<li><b><code>src/app.manifest.xml</code></b>: solicita dependência explícita para <code>Microsoft.Windows.Common-Controls</code> versão <code>6.0.0.0</code> (<code>publicKeyToken="6595b64144ccf1df"</code>).</li>
+</ul>
+<p>Para compilar o arquivo de recursos no MinGW, utilize <code>windres</code>:</p>
+<div class="fragment"><div class="line">windres src/app.rc -O coff -o app.res</div>
+</div><!-- fragment --><p>E inclua <code>app.res</code> no comando de vinculação do <code>g++</code>.</p>
+<hr  />
+<h1><a class="anchor" id="build_installer"></a>
+Empacotamento com Inno Setup (<code>inosetup/sui_setup.iss</code>)</h1>
+<p>O script <code>inosetup/sui_setup.iss</code> gera o instalador <code>suisetup.exe</code> para distribuir a <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> v0.5 como <b>modelo de projeto (UserTemplate) do Code::Blocks</b>:</p>
+<ul>
+<li><b>Nome / Versão</b>: <code>Simplex User Interface</code> <code>0.5</code></li>
+<li><b>Destino de instalação</b>: <code>{userappdata}\CodeBlocks\UserTemplates\SUI-v0.5</code> (instalação por usuário, <code>PrivilegesRequired=lowest</code>, sem desinstalador)</li>
+<li><b>Idiomas do instalador</b>: Inglês (<code>english</code>) e Português Brasileiro (<code>brazilianportuguese</code>)</li>
+<li><b>Arquivos empacotados</b>: <code>app.manifest.xml</code>, <code>app.rc</code>, <code>main.c</code>, <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code>, <code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code>, <code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code>, <code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code>, <code>SUI-v0.5.cbp</code> e <code>SUI-v0.5.layout</code>. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="index.html">Biblioteca SUI — Simplex User Interface (v0.5)</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

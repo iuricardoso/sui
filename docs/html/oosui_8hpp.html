@@ -1,0 +1,206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Referência do Arquivo libsui/include/oosui.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('oosui_8hpp.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Funções</a>  </div>
+  <div class="headertitle"><div class="title">Referência do Arquivo oosui.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interface orientada a objetos em C++ da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (OOSUI — Object-Oriented <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;windows.h&gt;</code><br />
+<code>#include &lt;dwmapi.h&gt;</code><br />
+<code>#include &lt;gdiplus.h&gt;</code><br />
+<code>#include &lt;uxtheme.h&gt;</code><br />
+<code>#include &lt;commctrl.h&gt;</code><br />
+<code>#include &lt;shellapi.h&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+</div>
+<p><a href="oosui_8hpp_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_g_d_i_plus_manager.html">oosui::GDIPlusManager</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Singleton responsável pelo ciclo de vida do GDI+ e inicialização de Common Controls.  <a href="classoosui_1_1_g_d_i_plus_manager.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html">oosui::Component</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.  <a href="classoosui_1_1_component.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_layout.html">oosui::Layout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface abstrata para estratégias de posicionamento de componentes dentro de um <a class="el" href="classoosui_1_1_panel.html">Panel</a>.  <a href="classoosui_1_1_layout.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_panel.html">oosui::Panel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.  <a href="classoosui_1_1_panel.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_window.html">oosui::Window</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Janela principal top-level da aplicação OOSUI.  <a href="classoosui_1_1_window.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_button.html">oosui::Button</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Botão clicável com renderização customizada via GDI+ (<code>BS_OWNERDRAW</code>).  <a href="classoosui_1_1_button.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_label.html">oosui::Label</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (<code>SS_OWNERDRAW</code>).  <a href="classoosui_1_1_label.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_link_label.html">oosui::LinkLabel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rótulo com hiperlink clicável baseado no controle nativo <code>SysLink</code> do Windows.  <a href="classoosui_1_1_link_label.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_input.html">oosui::Input</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo de entrada de texto composto por um rótulo opcional (<code>STATIC</code>) e uma caixa <code>EDIT</code>.  <a href="classoosui_1_1_input.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_output.html">oosui::Output</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo de saída de dados não editável derivado de <a class="el" href="classoosui_1_1_input.html">Input</a>.  <a href="classoosui_1_1_output.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_vertical_layout.html">oosui::VerticalLayout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gerenciador de layout que empilha os componentes de um painel verticalmente.  <a href="classoosui_1_1_vertical_layout.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_table.html">oosui::Table</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Componente de tabela tabular baseado no controle <code>WC_LISTVIEWW</code> (<code>LVS_REPORT</code>).  <a href="classoosui_1_1_table.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoosui.html">oosui</a></td></tr>
+<tr class="memdesc:namespaceoosui"><td class="mdescLeft">&#160;</td><td class="mdescRight">Namespace principal da camada orientada a objetos da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoosui_1_1utils.html">oosui::utils</a></td></tr>
+<tr class="memdesc:namespaceoosui_1_1utils"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subnamespace com utilitários de conversão de codificação de texto. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a42afab1e7a54f9be0a18a1110ecdcda9" id="r_a42afab1e7a54f9be0a18a1110ecdcda9"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoosui_1_1utils.html#a42afab1e7a54f9be0a18a1110ecdcda9">oosui::utils::to_wstring</a> (const std::string &amp;str)</td></tr>
+<tr class="memdesc:a42afab1e7a54f9be0a18a1110ecdcda9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte uma <code>std::string</code> multibyte para <code>std::wstring</code> (UTF-16).  <br /></td></tr>
+<tr class="separator:a42afab1e7a54f9be0a18a1110ecdcda9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a548ba7b01d9e7d7fe61b61e1d0617fa8" id="r_a548ba7b01d9e7d7fe61b61e1d0617fa8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoosui_1_1utils.html#a548ba7b01d9e7d7fe61b61e1d0617fa8">oosui::utils::to_string</a> (const std::wstring &amp;wstr)</td></tr>
+<tr class="memdesc:a548ba7b01d9e7d7fe61b61e1d0617fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte uma <code>std::wstring</code> (UTF-16) para <code>std::string</code> codificada em UTF-8.  <br /></td></tr>
+<tr class="separator:a548ba7b01d9e7d7fe61b61e1d0617fa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9a4bd82382261ef2de5934179218b53f" id="r_ga9a4bd82382261ef2de5934179218b53f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f">oosui::ShowMessage</a> (HWND hwnd, const std::string &amp;msg, const std::string &amp;title)</td></tr>
+<tr class="memdesc:ga9a4bd82382261ef2de5934179218b53f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe uma caixa de mensagem modal do Windows (<code>MessageBoxW</code>) a partir de strings <code>std::string</code>.  <br /></td></tr>
+<tr class="separator:ga9a4bd82382261ef2de5934179218b53f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3bd491efab94a7e6f99500fd74eca8ab" id="r_ga3bd491efab94a7e6f99500fd74eca8ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__oosui__core.html#ga3bd491efab94a7e6f99500fd74eca8ab">oosui::ShowMessage</a> (HWND hwnd, const std::wstring &amp;msg, const std::wstring &amp;title)</td></tr>
+<tr class="memdesc:ga3bd491efab94a7e6f99500fd74eca8ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe uma caixa de mensagem modal do Windows (<code>MessageBoxW</code>) com strings Unicode (<code>std::wstring</code>).  <br /></td></tr>
+<tr class="separator:ga3bd491efab94a7e6f99500fd74eca8ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Interface orientada a objetos em C++ da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (OOSUI — Object-Oriented <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>). </p>
+<p>Declara o namespace <a class="el" href="namespaceoosui.html">oosui</a> e todos os componentes visuais, gerenciadores de layout, infraestrutura Win32/GDI+/DWM e utilitários de conversão de strings que formam o núcleo da biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>.</p>
+<p>Em compiladores MSVC (<code>_MSC_VER</code>), as diretivas <code>#pragma comment(lib, ...)</code> vinculam automaticamente <code>gdiplus.lib</code>, <code>dwmapi.lib</code>, <code>user32.lib</code>, <code>gdi32.lib</code>, <code>uxtheme.lib</code>, <code>comctl32.lib</code> e <code>shell32.lib</code>. Em MinGW/GCC, essas bibliotecas devem ser informadas via flags de linker (<code>-lgdiplus -ldwmapi -lgdi32 -luser32 -luxtheme -lcomctl32 -lshell32</code>).</p>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a> </dd>
+<dd>
+<a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a> </dd>
+<dd>
+cpp_api_guide </dd></dl>
+
+<p class="definition">Definição no arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_8804fc0c3dacd96780005015e53095dd.html">libsui</a></li><li class="navelem"><a class="el" href="dir_94dc49b3a14586dcad43f9de10acaba0.html">include</a></li><li class="navelem"><a class="el" href="oosui_8hpp.html">oosui.hpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

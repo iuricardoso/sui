@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Biblioteca SUI — Simplex User Interface (v0.5)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('index.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Biblioteca <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> — Simplex User Interface (v0.5) </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Sumário</h3>
+<ul>
+  <li class="level1">
+    <a href="#overview">Visão Geral</a>
+  </li>
+  <li class="level1">
+    <a href="#features">Principais Recursos</a>
+  </li>
+  <li class="level1">
+    <a href="#doc_map">Mapa Completo da Documentação</a>
+  </li>
+  <li class="level1">
+    <a href="#quickstart">Início Rápido</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md41">Exemplo mínimo em C (&lt;tt&gt;sui.h&lt;/tt&gt;)</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md42">Exemplo mínimo em C++ (&lt;tt&gt;oosui.hpp&lt;/tt&gt;)</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
+<h1><a class="anchor" id="overview"></a>
+Visão Geral</h1>
+<p>A <b><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (Simplex User Interface)</b> é uma biblioteca nativa de interface gráfica de usuário (GUI) para <b>Windows</b>, projetada para permitir a criação rápida e direta de janelas, formulários, botões, rótulos, hiperlinks e tabelas tanto em <b>linguagem C</b> quanto em <b>C++</b> — sem dependências externas além das bibliotecas padrão da API Win32.</p>
+<p>A biblioteca é organizada em duas camadas complementares:</p>
+<ol type="1">
+<li><b>Camada C Procedural (<code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code> / <code><a class="el" href="sui_8cpp.html" title="Implementação da ponte (bridge) entre a API C (sui.h) e a camada C++ (oosui.hpp).">sui.cpp</a></code>)</b>: expõe uma API minimalista e opaca (<code><a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code>) inspirada nas funções clássicas da biblioteca padrão <code>stdio.h</code> (<code><a class="el" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf()</a></code>, <code><a class="el" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf()</a></code>), ideal para programas em C puro e ensino de programação.</li>
+<li><b>Camada C++ Orientada a Objetos (<code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code> / <code><a class="el" href="oosui_8cpp.html" title="Implementação do núcleo orientado a objetos OOSUI (Win32, GDI+, DWM e Common Controls).">oosui.cpp</a></code> — <em>Object-Oriented <a class="el" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></em>)</b>: implementa toda a fundação gráfica sobre a API Win32, GDI+, DWM, UxTheme e Common Controls v6 dentro do namespace <code>oosui</code>, com construção automática de hierarquia via pilha de painéis, gerenciador de layout (<code><a class="el" href="classoosui_1_1_vertical_layout.html" title="Gerenciador de layout que empilha os componentes de um painel verticalmente.">oosui::VerticalLayout</a></code>), controles estilizados (<code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code>, <code><a class="el" href="classoosui_1_1_label.html" title="Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).">oosui::Label</a></code>, <code><a class="el" href="classoosui_1_1_link_label.html" title="Rótulo com hiperlink clicável baseado no controle nativo SysLink do Windows.">oosui::LinkLabel</a></code>, <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code>, <code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a></code>, <code><a class="el" href="classoosui_1_1_table.html" title="Componente de tabela tabular baseado no controle WC_LISTVIEWW (LVS_REPORT).">oosui::Table</a></code>) e gerenciamento de ciclo de vida.</li>
+</ol>
+<hr  />
+<h1><a class="anchor" id="features"></a>
+Principais Recursos</h1>
+<ul>
+<li><b>Dupla interface (C e C++)</b>: use a API C simplificada via <code>&lt;<a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a>&gt;</code> ou controle diretamente classes, layouts, fontes e cores via <code>&lt;<a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a>&gt;</code>.</li>
+<li><b>Construção automática de componentes</b>: na camada C++, componentes instanciados entre a criação de um <code><a class="el" href="classoosui_1_1_panel.html" title="Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.">oosui::Panel</a></code>/<code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> e <code>Window::show()</code> (ou <code>Panel::endBuilding()</code>) são registrados automaticamente no painel ativo no topo da pilha.</li>
+<li><b>Layout vertical automático</b>: <code><a class="el" href="classoosui_1_1_vertical_layout.html" title="Gerenciador de layout que empilha os componentes de um painel verticalmente.">oosui::VerticalLayout</a></code> posiciona e dimensiona os componentes verticalmente com espaçamento, margens configuráveis e ajuste automático de largura (<code>autoWidth</code>).</li>
+<li><b>Herança de estilo em cascata</b>: cores de fundo (<code>setBgColor</code>), cores de texto (<code>setTextColor</code>) e fontes (<code>setFont</code>) aplicadas a um <code><a class="el" href="classoosui_1_1_panel.html" title="Contêiner visual capaz de agrupar componentes filhos, propagar estilos e gerenciar layouts.">oosui::Panel</a></code> ou <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> propagam automaticamente aos componentes filhos que não possuem sobrescrita explícita.</li>
+<li><b>Renderização moderna no Windows</b>:<ul>
+<li>Inicialização automática de <b>GDI+</b> e <b>Common Controls</b> (<code>ICC_LINK_CLASS | ICC_LISTVIEW_CLASSES</code>) via <code><a class="el" href="classoosui_1_1_g_d_i_plus_manager.html" title="Singleton responsável pelo ciclo de vida do GDI+ e inicialização de Common Controls.">oosui::GDIPlusManager</a></code>.</li>
+<li>Botões <em>owner-drawn</em> (<code>BS_OWNERDRAW</code>) com desenho anti-aliased em GDI+ e borda de foco azul estilo Windows.</li>
+<li>Rótulos (<code>STATIC</code> com <code>SS_OWNERDRAW</code>) com suporte a fundo transparente (<code>DrawThemeParentBackground</code>) e ClearType.</li>
+<li>Hiperlinks nativos (<code>SysLink</code>) abertos via <code>ShellExecuteW</code> ao clicar ou pressionar Enter.</li>
+<li>Tabelas interativas baseadas em <code>WC_LISTVIEWW</code> (<code>LVS_REPORT</code>) com cabeçalhos de linha/coluna, seleção de linha e cursor lógico de navegação.</li>
+<li>Integração com <b>DWM</b> (<code>DwmEnableBlurBehindWindow</code>).</li>
+</ul>
+</li>
+<li><b>Suporte a Unicode e codificação flexível</b>: funções utilitárias <code><a class="el" href="namespaceoosui_1_1utils.html#a42afab1e7a54f9be0a18a1110ecdcda9" title="Converte uma std::string multibyte para std::wstring (UTF-16).">oosui::utils::to_wstring()</a></code> e <code><a class="el" href="namespaceoosui_1_1utils.html#a548ba7b01d9e7d7fe61b61e1d0617fa8" title="Converte uma std::wstring (UTF-16) para std::string codificada em UTF-8.">oosui::utils::to_string()</a></code> decodificam strings UTF-8 com fallback automático para a página de códigos ANSI do sistema (<code>CP_ACP</code>).</li>
+<li><b>Navegação por teclado</b>: loop de eventos com <code>IsDialogMessage()</code> habilitando navegação por <code>Tab</code> entre controles com <code>WS_TABSTOP</code>.</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="doc_map"></a>
+Mapa Completo da Documentação</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Seção / Página   </th><th class="markdownTableHeadNone">Conteúdo    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="architecture.html">Arquitetura Interna e Ciclo de Vida</a>   </td><td class="markdownTableBodyNone">Arquitetura interna, hierarquia de classes, pilha de painéis, fluxo de mensagens Win32, gerenciamento de memória e codificação.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="c_api_guide.html">Guia Completo da API C (sui.h)</a>   </td><td class="markdownTableBodyNone">Guia completo da API procedural em C (<code><a class="el" href="sui_8h.html" title="Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).">sui.h</a></code>), tipos, callbacks, entrada/saída formatada e ciclo de vida.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="cpp_api_guide.html">Guia Completo da API C++ (OOSUI)</a>   </td><td class="markdownTableBodyNone">Guia completo da API orientada a objetos em C++ (<code><a class="el" href="oosui_8hpp.html" title="Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).">oosui.hpp</a></code>), componentes, layouts, estilos e tabelas.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="building.html">Compilação, Vinculação e Empacotamento</a>   </td><td class="markdownTableBodyNone">Compilação com MinGW/GCC, Code::Blocks (<code>SUI-v0.5.cbp</code>), MSVC, manifesto Win32 (<code>app.manifest.xml</code>) e instalador (<code>sui_setup.iss</code>).    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="examples_guide.html">Exemplos Oficiais Comentados</a>   </td><td class="markdownTableBodyNone">Análise linha a linha dos exemplos oficiais (<code>basic.c</code> e <code>table.cpp</code>).    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Módulos (Topics)</b>   </td><td class="markdownTableBodyNone">Agrupamento por funcionalidade: API C, Núcleo OOSUI, Controles, Layouts e Utilitários.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Classes e Arquivos</b>   </td><td class="markdownTableBodyNone">Referência exaustiva de todas as classes, structs, funções, métodos e membros internos e públicos.   </td></tr>
+</table>
+<hr  />
+<h1><a class="anchor" id="quickstart"></a>
+Início Rápido</h1>
+<h2><a class="anchor" id="autotoc_md41"></a>
+Exemplo mínimo em C (<code>sui.h</code>)</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="sui_8h.html">sui.h</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">enum</span> { ID_ENTRADA, ID_BOTAO, ID_SAIDA };</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ao_clicar(<a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui) {</div>
+<div class="line">    <span class="keywordtype">float</span> valor = 0.0f;</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>(ui, ID_ENTRADA, <span class="stringliteral">&quot;%f&quot;</span>, &amp;valor);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a>(ui, ID_SAIDA, <span class="stringliteral">&quot;%.2f&quot;</span>, valor * 2.0f);</div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">void</span>) {</div>
+<div class="line">    <a class="code hl_typedef" href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui = <a class="code hl_function" href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a>(<span class="stringliteral">&quot;Dobro&quot;</span>);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a>(ui, ID_ENTRADA, <span class="stringliteral">&quot;Digite um número:&quot;</span>);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a>(ui, ID_BOTAO, <span class="stringliteral">&quot;Calcular&quot;</span>);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a>(ui, ID_BOTAO, ao_clicar);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a>(ui, ID_SAIDA, <span class="stringliteral">&quot;Resultado:&quot;</span>);</div>
+<div class="line">    <a class="code hl_function" href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a>(ui);</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>(&amp;ui);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__sui__c__api_html_ga38cb6cb33e359b47adcfc5ed27e7d117"><div class="ttname"><a href="group__sui__c__api.html#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a></div><div class="ttdeci">void sui_valueoutput(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um campo de saída somente leitura à janela.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00080">sui.cpp:80</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga478848434b716e1d1ac77a191b0d47fb"><div class="ttname"><a href="group__sui__c__api.html#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a></div><div class="ttdeci">void sui_setcallback(SUI ui, int id, sui_callback_t cb)</div><div class="ttdoc">Associa uma função de callback ao clique de um botão existente.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00117">sui.cpp:117</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga4f29be6f4e29a0300f95de2c06f610a9"><div class="ttname"><a href="group__sui__c__api.html#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a></div><div class="ttdeci">SUI sui_new(const char *title)</div><div class="ttdoc">Cria e inicializa uma nova janela da interface gráfica SUI.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00065">sui.cpp:65</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga6cff3017e8f45fcea200037e59ea8850"><div class="ttname"><a href="group__sui__c__api.html#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a></div><div class="ttdeci">int sui_run(SUI *ui_ptr)</div><div class="ttdoc">Executa o loop de eventos da janela e libera toda a memória ao fechar.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00219">sui.cpp:219</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_ga95980087ea3a9214210c99ae861ced8c"><div class="ttname"><a href="group__sui__c__api.html#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a></div><div class="ttdeci">int sui_printf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Formata um texto estilo printf e o atribui a um campo de entrada ou saída.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00185">sui.cpp:185</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gaa8df2095e62d39c53c340eb49f85b236"><div class="ttname"><a href="group__sui__c__api.html#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a></div><div class="ttdeci">void sui_button(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um botão clicável à janela.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00087">sui.cpp:87</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gaae6f6ad9f1f551d98c4f04eedc3fd946"><div class="ttname"><a href="group__sui__c__api.html#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a></div><div class="ttdeci">int sui_scanf(SUI ui, int id, const char *format,...)</div><div class="ttdoc">Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00165">sui.cpp:165</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gab883c7decf20b93a0a104614fb54501b"><div class="ttname"><a href="group__sui__c__api.html#gab883c7decf20b93a0a104614fb54501b">SUI</a></div><div class="ttdeci">struct SUI_t * SUI</div><div class="ttdoc">Handle opaco que representa uma instância de interface gráfica SUI (janela principal).</div><div class="ttdef"><b>Definição</b> <a href="sui_8h_source.html#l00042">sui.h:42</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gabb246f6edd57cf2a588416dec50dbc47"><div class="ttname"><a href="group__sui__c__api.html#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a></div><div class="ttdeci">void sui_valueinput(SUI ui, int id, const char *label)</div><div class="ttdoc">Adiciona um campo de entrada de texto/valores editável à janela.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00073">sui.cpp:73</a></div></div>
+<div class="ttc" id="agroup__sui__c__api_html_gabcc1fec1e4f0276534272f5f974cca7e"><div class="ttname"><a href="group__sui__c__api.html#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a></div><div class="ttdeci">void sui_show(SUI ui)</div><div class="ttdoc">Exibe a janela SUI na tela e foca o primeiro controle interativo.</div><div class="ttdef"><b>Definição</b> <a href="sui_8cpp_source.html#l00213">sui.cpp:213</a></div></div>
+<div class="ttc" id="asui_8h_html"><div class="ttname"><a href="sui_8h.html">sui.h</a></div><div class="ttdoc">Interface pública em linguagem C da biblioteca SUI (Simplex User Interface).</div></div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md42"></a>
+Exemplo mínimo em C++ (<code>oosui.hpp</code>)</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="oosui_8hpp.html">oosui.hpp</a>&gt;</span></div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespaceoosui.html">oosui</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> aoClicar(<a class="code hl_class" href="classoosui_1_1_component.html">Component</a>&amp; sender, <span class="keywordtype">void</span>* userData) {</div>
+<div class="line">    <span class="keyword">auto</span>* out = <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="classoosui_1_1_output.html">Output</a>*<span class="keyword">&gt;</span>(userData);</div>
+<div class="line">    out-&gt;<a class="code hl_function" href="classoosui_1_1_input.html#a7682c37944fe5ce8ca9691cca18b991c">setText</a>(<span class="stringliteral">&quot;Olá, OOSUI!&quot;</span>);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_window.html">Window</a> win(<span class="stringliteral">&quot;Minha Janela OOSUI&quot;</span>);</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_output.html">Output</a> saida(<span class="stringliteral">&quot;Mensagem:&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line">    <a class="code hl_class" href="classoosui_1_1_button.html">Button</a> btn(<span class="stringliteral">&quot;Dizer Olá&quot;</span>);</div>
+<div class="line">    btn.setCallback(aoClicar, &amp;saida);</div>
+<div class="line"> </div>
+<div class="line">    win.show();</div>
+<div class="line">    win.runEventLoop();</div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassoosui_1_1_button_html"><div class="ttname"><a href="classoosui_1_1_button.html">oosui::Button</a></div><div class="ttdoc">Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00657">oosui.hpp:657</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_component_html"><div class="ttname"><a href="classoosui_1_1_component.html">oosui::Component</a></div><div class="ttdoc">Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00193">oosui.hpp:193</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_input_html_a7682c37944fe5ce8ca9691cca18b991c"><div class="ttname"><a href="classoosui_1_1_input.html#a7682c37944fe5ce8ca9691cca18b991c">oosui::Input::setText</a></div><div class="ttdeci">void setText(const std::wstring &amp;text)</div><div class="ttdoc">Define o texto atual da caixa de edição (std::wstring).</div><div class="ttdef"><b>Definição</b> <a href="oosui_8cpp_source.html#l00774">oosui.cpp:774</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_output_html"><div class="ttname"><a href="classoosui_1_1_output.html">oosui::Output</a></div><div class="ttdoc">Campo de saída de dados não editável derivado de Input.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l01008">oosui.hpp:1008</a></div></div>
+<div class="ttc" id="aclassoosui_1_1_window_html"><div class="ttname"><a href="classoosui_1_1_window.html">oosui::Window</a></div><div class="ttdoc">Janela principal top-level da aplicação OOSUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00568">oosui.hpp:568</a></div></div>
+<div class="ttc" id="anamespaceoosui_html"><div class="ttname"><a href="namespaceoosui.html">oosui</a></div><div class="ttdoc">Namespace principal da camada orientada a objetos da biblioteca SUI.</div><div class="ttdef"><b>Definição</b> <a href="oosui_8hpp_source.html#l00078">oosui.hpp:78</a></div></div>
+<div class="ttc" id="aoosui_8hpp_html"><div class="ttname"><a href="oosui_8hpp.html">oosui.hpp</a></div><div class="ttdoc">Interface orientada a objetos em C++ da biblioteca SUI (OOSUI — Object-Oriented SUI).</div></div>
+</div><!-- fragment --> </div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

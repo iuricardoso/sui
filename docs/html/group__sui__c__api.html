@@ -1,0 +1,792 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: API C (sui.h)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('group__sui__c__api.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#typedef-members">Definições de Tipos</a>  </div>
+  <div class="headertitle"><div class="title">API C (sui.h)</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interface procedural simplificada para criação de GUIs em linguagem C.  
+<a href="#details">Mais...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:gab883c7decf20b93a0a104614fb54501b" id="r_gab883c7decf20b93a0a104614fb54501b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct_s_u_i__t.html">SUI_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td></tr>
+<tr class="memdesc:gab883c7decf20b93a0a104614fb54501b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle opaco que representa uma instância de interface gráfica <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (janela principal).  <br /></td></tr>
+<tr class="separator:gab883c7decf20b93a0a104614fb54501b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6820ad1dd15d0eef85c718c0806f9268" id="r_ga6820ad1dd15d0eef85c718c0806f9268"><td class="memItemLeft" align="right" valign="top">typedef int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a>) (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui)</td></tr>
+<tr class="memdesc:ga6820ad1dd15d0eef85c718c0806f9268"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de ponteiro de função para callbacks de clique de botão na API C.  <br /></td></tr>
+<tr class="separator:ga6820ad1dd15d0eef85c718c0806f9268"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Criação e Ciclo de Vida</h2></td></tr>
+<tr class="memitem:ga4f29be6f4e29a0300f95de2c06f610a9" id="r_ga4f29be6f4e29a0300f95de2c06f610a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a> (const char *title)</td></tr>
+<tr class="memdesc:ga4f29be6f4e29a0300f95de2c06f610a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria e inicializa uma nova janela da interface gráfica <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>.  <br /></td></tr>
+<tr class="separator:ga4f29be6f4e29a0300f95de2c06f610a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabcc1fec1e4f0276534272f5f974cca7e" id="r_gabcc1fec1e4f0276534272f5f974cca7e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui)</td></tr>
+<tr class="memdesc:gabcc1fec1e4f0276534272f5f974cca7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe a janela <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> na tela e foca o primeiro controle interativo.  <br /></td></tr>
+<tr class="separator:gabcc1fec1e4f0276534272f5f974cca7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6cff3017e8f45fcea200037e59ea8850" id="r_ga6cff3017e8f45fcea200037e59ea8850"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> *ui_ptr)</td></tr>
+<tr class="memdesc:ga6cff3017e8f45fcea200037e59ea8850"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa o loop de eventos da janela e libera toda a memória ao fechar.  <br /></td></tr>
+<tr class="separator:ga6cff3017e8f45fcea200037e59ea8850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Adição de Controles</h2></td></tr>
+<tr class="memitem:gabb246f6edd57cf2a588416dec50dbc47" id="r_gabb246f6edd57cf2a588416dec50dbc47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, const char *label)</td></tr>
+<tr class="memdesc:gabb246f6edd57cf2a588416dec50dbc47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona um campo de entrada de texto/valores editável à janela.  <br /></td></tr>
+<tr class="separator:gabb246f6edd57cf2a588416dec50dbc47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga38cb6cb33e359b47adcfc5ed27e7d117" id="r_ga38cb6cb33e359b47adcfc5ed27e7d117"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, const char *label)</td></tr>
+<tr class="memdesc:ga38cb6cb33e359b47adcfc5ed27e7d117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona um campo de saída somente leitura à janela.  <br /></td></tr>
+<tr class="separator:ga38cb6cb33e359b47adcfc5ed27e7d117"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa8df2095e62d39c53c340eb49f85b236" id="r_gaa8df2095e62d39c53c340eb49f85b236"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, const char *label)</td></tr>
+<tr class="memdesc:gaa8df2095e62d39c53c340eb49f85b236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona um botão clicável à janela.  <br /></td></tr>
+<tr class="separator:gaa8df2095e62d39c53c340eb49f85b236"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Eventos, Callbacks e Alertas</h2></td></tr>
+<tr class="memitem:ga478848434b716e1d1ac77a191b0d47fb" id="r_ga478848434b716e1d1ac77a191b0d47fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, <a class="el" href="#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a> cb)</td></tr>
+<tr class="memdesc:ga478848434b716e1d1ac77a191b0d47fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Associa uma função de callback ao clique de um botão existente.  <br /></td></tr>
+<tr class="separator:ga478848434b716e1d1ac77a191b0d47fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab62c48b73c7fe4e75e09c9a048fc58c9" id="r_gab62c48b73c7fe4e75e09c9a048fc58c9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab62c48b73c7fe4e75e09c9a048fc58c9">sui_get_id</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui)</td></tr>
+<tr class="memdesc:gab62c48b73c7fe4e75e09c9a048fc58c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recupera o identificador (<code>id</code>) do último botão cujo callback foi disparado.  <br /></td></tr>
+<tr class="separator:gab62c48b73c7fe4e75e09c9a048fc58c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga02f2f7163637ef85e7dc9ab4b85316a4" id="r_ga02f2f7163637ef85e7dc9ab4b85316a4"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga02f2f7163637ef85e7dc9ab4b85316a4">sui_get_userdata</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui)</td></tr>
+<tr class="memdesc:ga02f2f7163637ef85e7dc9ab4b85316a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recupera o ponteiro de dado de usuário associado ao último callback disparado.  <br /></td></tr>
+<tr class="separator:ga02f2f7163637ef85e7dc9ab4b85316a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3f3c02c5a25ef6df9a850155bd4c3d2d" id="r_ga3f3c02c5a25ef6df9a850155bd4c3d2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3f3c02c5a25ef6df9a850155bd4c3d2d">sui_alert</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, const char *format,...)</td></tr>
+<tr class="memdesc:ga3f3c02c5a25ef6df9a850155bd4c3d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exibe uma caixa de diálogo modal de alerta com formatação estilo <code>printf</code>.  <br /></td></tr>
+<tr class="separator:ga3f3c02c5a25ef6df9a850155bd4c3d2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Leitura e Escrita Formatada (estilo stdio)</h2></td></tr>
+<tr class="memitem:gaae6f6ad9f1f551d98c4f04eedc3fd946" id="r_gaae6f6ad9f1f551d98c4f04eedc3fd946"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, const char *format,...)</td></tr>
+<tr class="memdesc:gaae6f6ad9f1f551d98c4f04eedc3fd946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê e converte o texto atual de um campo de entrada ou saída usando formato <code>scanf</code>.  <br /></td></tr>
+<tr class="separator:gaae6f6ad9f1f551d98c4f04eedc3fd946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga95980087ea3a9214210c99ae861ced8c" id="r_ga95980087ea3a9214210c99ae861ced8c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a> (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui, int id, const char *format,...)</td></tr>
+<tr class="memdesc:ga95980087ea3a9214210c99ae861ced8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formata um texto estilo <code>printf</code> e o atribui a um campo de entrada ou saída.  <br /></td></tr>
+<tr class="separator:ga95980087ea3a9214210c99ae861ced8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<p>Interface procedural simplificada para criação de GUIs em linguagem C. </p>
+<h2 class="groupheader">Definições dos tipos</h2>
+<a id="gab883c7decf20b93a0a104614fb54501b" name="gab883c7decf20b93a0a104614fb54501b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab883c7decf20b93a0a104614fb54501b">&#9670;&#160;</a></span>SUI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct_s_u_i__t.html">SUI_t</a>* <a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Handle opaco que representa uma instância de interface gráfica <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (janela principal). </p>
+<p>Aponta para a estrutura interna <a class="el" href="struct_s_u_i__t.html">SUI_t</a>, que encapsula a janela (<code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>), o mapa de componentes indexados por ID, os contextos de callbacks dos botões e o estado retido do último botão acionado.</p>
+<p>É criado por <a class="el" href="#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a> e deve ser obrigatoriamente liberado ao término da execução por meio de <a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>. </p>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8h_source.html#l00042">42</a> do arquivo <a class="el" href="sui_8h_source.html">sui.h</a>.</p>
+
+</div>
+</div>
+<a id="ga6820ad1dd15d0eef85c718c0806f9268" name="ga6820ad1dd15d0eef85c718c0806f9268"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6820ad1dd15d0eef85c718c0806f9268">&#9670;&#160;</a></span>sui_callback_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int(* sui_callback_t) (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> ui)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Tipo de ponteiro de função para callbacks de clique de botão na API C. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle da interface gráfica (<a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a>) que contém o botão clicado. Dentro do callback, é possível consultar o ID do botão com <a class="el" href="#gab62c48b73c7fe4e75e09c9a048fc58c9">sui_get_id</a> e interagir com outros campos usando <a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>, <a class="el" href="#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a> e <a class="el" href="#ga3f3c02c5a25ef6df9a850155bd4c3d2d">sui_alert</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Valor inteiro de status retornado pelo callback do usuário (convencionalmente <code>0</code>).</dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback</a> </dd>
+<dd>
+<a class="el" href="#gab62c48b73c7fe4e75e09c9a048fc58c9" title="Recupera o identificador (id) do último botão cujo callback foi disparado.">sui_get_id</a> </dd>
+<dd>
+<a class="el" href="#ga02f2f7163637ef85e7dc9ab4b85316a4" title="Recupera o ponteiro de dado de usuário associado ao último callback disparado.">sui_get_userdata</a> </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8h_source.html#l00057">57</a> do arquivo <a class="el" href="sui_8h_source.html">sui.h</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Funções</h2>
+<a id="ga4f29be6f4e29a0300f95de2c06f610a9" name="ga4f29be6f4e29a0300f95de2c06f610a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4f29be6f4e29a0300f95de2c06f610a9">&#9670;&#160;</a></span>sui_new()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> sui_new </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>title</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Cria e inicializa uma nova janela da interface gráfica <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </p>
+<p>Aloca dinamicamente uma estrutura <a class="el" href="struct_s_u_i__t.html">SUI_t</a> e cria uma janela <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> com o título fornecido e dimensões padrão (<code>x = 100</code>, <code>y = 100</code>, <code>width = 360</code>, <code>height = 300</code>). Inicializa <code>last_id</code> como <code>-1</code> e <code>last_userdata</code> como <code>nullptr</code>.</p>
+<p>A janela não é exibida imediatamente; adicione os componentes desejados e chame <a class="el" href="#gabcc1fec1e4f0276534272f5f974cca7e">sui_show</a> seguido de <a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">title</td><td>Título da janela em string terminada em nulo (UTF-8 ou ANSI do sistema). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Handle <a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> recém-criado para uso nas demais funções da API.</dd></dl>
+<dl class="section note"><dt>Observação</dt><dd>A memória alocada por esta função é liberada ao encerrar <a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#gabcc1fec1e4f0276534272f5f974cca7e" title="Exibe a janela SUI na tela e foca o primeiro controle interativo.">sui_show</a> </dd>
+<dd>
+<a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850" title="Executa o loop de eventos da janela e libera toda a memória ao fechar.">sui_run</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a2">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00065">65</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00057">SUI_t::last_id</a>, <a class="el" href="sui_8cpp_source.html#l00058">SUI_t::last_userdata</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="gabcc1fec1e4f0276534272f5f974cca7e" name="gabcc1fec1e4f0276534272f5f974cca7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabcc1fec1e4f0276534272f5f974cca7e">&#9670;&#160;</a></span>sui_show()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_show </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Exibe a janela <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> na tela e foca o primeiro controle interativo. </p>
+<p>Invoca <code><a class="el" href="classoosui_1_1_window.html#a94fea39c3735dab0df0c76d680d1bad0" title="Finaliza o modo de construção, cria o HWND (se necessário), exibe a janela e foca o primeiro controle...">oosui::Window::show()</a></code>, que finaliza a construção automática do painel, cria os <code>HWND</code>s da janela e de todos os controles registrados, ajusta a altura da janela ao conteúdo, torna a janela visível (<code>SW_SHOW</code>) e coloca o foco no primeiro controle com <code>WS_TABSTOP</code>.</p>
+<p>Se <code>ui</code> ou sua janela interna for nula, a chamada é ignorada com segurança.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> criado por <a class="el" href="#ga4f29be6f4e29a0300f95de2c06f610a9">sui_new</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga4f29be6f4e29a0300f95de2c06f610a9" title="Cria e inicializa uma nova janela da interface gráfica SUI.">sui_new</a> </dd>
+<dd>
+<a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850" title="Executa o loop de eventos da janela e libera toda a memória ao fechar.">sui_run</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a7">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00213">213</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00438">oosui::Window::show()</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="ga6cff3017e8f45fcea200037e59ea8850" name="ga6cff3017e8f45fcea200037e59ea8850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cff3017e8f45fcea200037e59ea8850">&#9670;&#160;</a></span>sui_run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int sui_run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a> *</td>          <td class="paramname"><span class="paramname"><em>ui_ptr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Executa o loop de eventos da janela e libera toda a memória ao fechar. </p>
+<p>Bloqueia a thread atual executando <code><a class="el" href="classoosui_1_1_window.html#a95d1640504019c4aa6dd69b57872bcf0" title="Executa o loop principal de eventos Win32 até o fechamento da janela.">oosui::Window::runEventLoop()</a></code> até que o usuário feche a janela (<code>WM_DESTROY</code> / <code>PostQuitMessage(0)</code>).</p>
+<p>Após o encerramento do loop de mensagens, esta função libera automaticamente:</p><ul>
+<li>Todos os componentes (<code><a class="el" href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI.">oosui::Component</a>*</code>) registrados em <code>ui-&gt;components</code>;</li>
+<li>Todos os contextos de botão (<code>ButtonContext*</code>) em <code>ui-&gt;btn_contexts</code>;</li>
+<li>A instância <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a>*</code> (<code>ui-&gt;window</code>);</li>
+<li>A própria estrutura <code><a class="el" href="struct_s_u_i__t.html" title="Definição interna do tipo opaco SUI_t (referenciado como SUI).">SUI_t</a></code>.</li>
+</ul>
+<p>Por fim, atribui <code>nullptr</code> (<code>NULL</code>) a <code>*ui_ptr</code> para evitar ponteiros pendentes (<em>dangling pointers</em>).</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui_ptr</td><td>Ponteiro para a variável <code><a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> que guarda o handle da janela. Não deve ser <code>NULL</code> nem apontar para <code>NULL</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>0</code> em caso de execução e liberação bem-sucedidas, ou <code>-1</code> se <code>ui_ptr</code> ou <code>*ui_ptr</code> for nulo.</dd></dl>
+<dl class="section warning"><dt>Aviso</dt><dd>Não utilize o handle <code><a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a></code> nem tente acessá-lo após o retorno de <a class="el" href="#ga6cff3017e8f45fcea200037e59ea8850">sui_run</a>. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga4f29be6f4e29a0300f95de2c06f610a9" title="Cria e inicializa uma nova janela da interface gráfica SUI.">sui_new</a> </dd>
+<dd>
+<a class="el" href="#gabcc1fec1e4f0276534272f5f974cca7e" title="Exibe a janela SUI na tela e foca o primeiro controle interativo.">sui_show</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a8">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00219">219</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00055">SUI_t::btn_contexts</a>, <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a>, <a class="el" href="oosui_8cpp_source.html#l00446">oosui::Window::runEventLoop()</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="gabb246f6edd57cf2a588416dec50dbc47" name="gabb246f6edd57cf2a588416dec50dbc47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabb246f6edd57cf2a588416dec50dbc47">&#9670;&#160;</a></span>sui_valueinput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_valueinput </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>label</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Adiciona um campo de entrada de texto/valores editável à janela. </p>
+<p>Instancia um componente <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code> com o rótulo informado, armazena-o no mapa interno de <code>ui</code> sob a chave <code>id</code> e o registra na <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code> associada.</p>
+<p>O valor digitado pelo usuário pode ser lido com <a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a> ou alterado programaticamente com <a class="el" href="#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a>.</p>
+<p>Se <code>ui</code> for <code>NULL</code>, a função retorna sem efeito.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador inteiro único do campo de entrada na interface. </td></tr>
+    <tr><td class="paramname">label</td><td>Rótulo exibido acima da caixa de texto (string terminada em nulo). Se for vazio (<code>""</code>), nenhum rótulo é criado.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Observação</dt><dd>Caso <code>id</code> já exista no mapa, o ponteiro armazenado para <code>id</code> será sobrescrito, embora o componente anterior permaneça na lista da janela. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput</a> </dd>
+<dd>
+<a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf</a> </dd>
+<dd>
+<a class="el" href="#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a3">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00073">73</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="ga38cb6cb33e359b47adcfc5ed27e7d117" name="ga38cb6cb33e359b47adcfc5ed27e7d117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga38cb6cb33e359b47adcfc5ed27e7d117">&#9670;&#160;</a></span>sui_valueoutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_valueoutput </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>label</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Adiciona um campo de saída somente leitura à janela. </p>
+<p>Instancia um componente <code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a></code> (subclasse de <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code> configurada como somente leitura via <code>EM_SETREADONLY</code>), registra-o no mapa de <code>ui</code> sob a chave <code>id</code> e o adiciona à <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>.</p>
+<p>O conteúdo exibido pode ser atualizado com <a class="el" href="#ga95980087ea3a9214210c99ae861ced8c">sui_printf</a> e também lido com <a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946">sui_scanf</a>.</p>
+<p>Se <code>ui</code> for <code>NULL</code>, a função retorna sem efeito.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador inteiro único do campo de saída na interface. </td></tr>
+    <tr><td class="paramname">label</td><td>Rótulo exibido acima do campo somente leitura.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput</a> </dd>
+<dd>
+<a class="el" href="#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf</a> </dd>
+<dd>
+<a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a6">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00080">80</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="gaa8df2095e62d39c53c340eb49f85b236" name="gaa8df2095e62d39c53c340eb49f85b236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa8df2095e62d39c53c340eb49f85b236">&#9670;&#160;</a></span>sui_button()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_button </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>label</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Adiciona um botão clicável à janela. </p>
+<p>Instancia um componente <code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code> com o texto fornecido, associa-o ao identificador <code>id</code> no mapa de componentes de <code>ui</code> e o adiciona à <code><a class="el" href="classoosui_1_1_window.html" title="Janela principal top-level da aplicação OOSUI.">oosui::Window</a></code>.</p>
+<p>Para responder a cliques do usuário, registre uma função callback após criar o botão utilizando <a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a>.</p>
+<p>Se <code>ui</code> for <code>NULL</code>, a função retorna sem efeito.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador inteiro único do botão na interface. </td></tr>
+    <tr><td class="paramname">label</td><td>Texto exibido no centro do botão.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a4">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00087">87</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="ga478848434b716e1d1ac77a191b0d47fb" name="ga478848434b716e1d1ac77a191b0d47fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga478848434b716e1d1ac77a191b0d47fb">&#9670;&#160;</a></span>sui_setcallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_setcallback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Associa uma função de callback ao clique de um botão existente. </p>
+<p>Localiza o componente identificado por <code>id</code> no mapa de <code>ui</code> e verifica por meio de <code>dynamic_cast&lt;<a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a>*&gt;</code> se trata-se de um botão. Em caso positivo, aloca um <code><a class="el" href="struct_button_context.html" title="Contexto interno usado para repassar cliques de oosui::Button para callbacks em C.">ButtonContext</a></code> interno e registra <a class="el" href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">internal_btn_cb</a> no botão.</p>
+<p>Quando o botão for clicado, o estado <code>last_id</code> de <code>ui</code> é atualizado com <code>id</code>, <code>last_userdata</code> é atualizado com <code>user_data</code> do contexto (atualmente <code>nullptr</code>) e a função <code>cb(ui)</code> é invocada.</p>
+<p>Se <code>ui</code> for <code>NULL</code> ou <code>id</code> não corresponder a um <code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">oosui::Button</a></code>, nenhuma ação é tomada.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador do botão previamente criado com <a class="el" href="#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a>. </td></tr>
+    <tr><td class="paramname">cb</td><td>Ponteiro para a função callback com assinatura <a class="el" href="#ga6820ad1dd15d0eef85c718c0806f9268">sui_callback_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Observação</dt><dd>Deve ser chamada <b>após</b> <a class="el" href="#gaa8df2095e62d39c53c340eb49f85b236">sui_button</a> para o mesmo <code>id</code>. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#gaa8df2095e62d39c53c340eb49f85b236" title="Adiciona um botão clicável à janela.">sui_button</a> </dd>
+<dd>
+<a class="el" href="#gab62c48b73c7fe4e75e09c9a048fc58c9" title="Recupera o identificador (id) do último botão cujo callback foi disparado.">sui_get_id</a> </dd>
+<dd>
+<a class="el" href="#ga02f2f7163637ef85e7dc9ab4b85316a4" title="Recupera o ponteiro de dado de usuário associado ao último callback disparado.">sui_get_userdata</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a5">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00117">117</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00055">SUI_t::btn_contexts</a>, <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a>, <a class="el" href="sui_8cpp_source.html#l00105">internal_btn_cb()</a> e <a class="el" href="oosui_8cpp_source.html#l00522">oosui::Button::setCallback()</a>.</p>
+
+</div>
+</div>
+<a id="gab62c48b73c7fe4e75e09c9a048fc58c9" name="gab62c48b73c7fe4e75e09c9a048fc58c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab62c48b73c7fe4e75e09c9a048fc58c9">&#9670;&#160;</a></span>sui_get_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int sui_get_id </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Recupera o identificador (<code>id</code>) do último botão cujo callback foi disparado. </p>
+<p>Permite que uma única função de callback identifique qual botão originou o evento quando múltiplos botões compartilham o mesmo handler.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>O <code>id</code> do último botão acionado, ou <code>-1</code> se <code>ui</code> for <code>NULL</code> ou se nenhum callback de botão tiver sido disparado até o momento.</dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback</a> </dd>
+<dd>
+<a class="el" href="#ga02f2f7163637ef85e7dc9ab4b85316a4" title="Recupera o ponteiro de dado de usuário associado ao último callback disparado.">sui_get_userdata</a> </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00131">131</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00057">SUI_t::last_id</a>.</p>
+
+</div>
+</div>
+<a id="ga02f2f7163637ef85e7dc9ab4b85316a4" name="ga02f2f7163637ef85e7dc9ab4b85316a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02f2f7163637ef85e7dc9ab4b85316a4">&#9670;&#160;</a></span>sui_get_userdata()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * sui_get_userdata </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Recupera o ponteiro de dado de usuário associado ao último callback disparado. </p>
+<p>Retorna o campo <code>last_userdata</code> retido na estrutura <a class="el" href="struct_s_u_i__t.html">SUI_t</a> durante a última execução de <a class="el" href="group__sui__c__internal.html#ga9be5d80d48e350488a7a3a62356e7338">internal_btn_cb</a>.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Ponteiro <code>void*</code> armazenado para o último callback disparado, ou <code>NULL</code> (<code>nullptr</code>) se <code>ui</code> for <code>NULL</code> ou se nenhum dado de usuário tiver sido associado.</dd></dl>
+<dl class="section note"><dt>Observação</dt><dd>Na versão 0.5, <a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb">sui_setcallback</a> não recebe um parâmetro de dado de usuário e inicializa <code>user_data</code> internamente como <code>nullptr</code>; portanto, esta função retorna <code>NULL</code> a menos que esse campo seja preenchido internamente. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga478848434b716e1d1ac77a191b0d47fb" title="Associa uma função de callback ao clique de um botão existente.">sui_setcallback</a> </dd>
+<dd>
+<a class="el" href="#gab62c48b73c7fe4e75e09c9a048fc58c9" title="Recupera o identificador (id) do último botão cujo callback foi disparado.">sui_get_id</a> </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00136">136</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00058">SUI_t::last_userdata</a>.</p>
+
+</div>
+</div>
+<a id="ga3f3c02c5a25ef6df9a850155bd4c3d2d" name="ga3f3c02c5a25ef6df9a850155bd4c3d2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3f3c02c5a25ef6df9a850155bd4c3d2d">&#9670;&#160;</a></span>sui_alert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sui_alert </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Exibe uma caixa de diálogo modal de alerta com formatação estilo <code>printf</code>. </p>
+<p>Formata a mensagem usando <code>vsnprintf</code> com os argumentos variádicos fornecidos e chama <code><a class="el" href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f" title="Exibe uma caixa de mensagem modal do Windows (MessageBoxW) a partir de strings std::string.">oosui::ShowMessage()</a></code> utilizando o título fixo <code>"Alerta"</code>. Se <code>ui</code> e sua janela forem válidos, a caixa de mensagem é modal em relação ao <code>HWND</code> da janela principal; caso contrário, utiliza <code>NULL</code> como janela pai.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a> (pode ser <code>NULL</code>, usando <code>NULL</code> como janela pai). </td></tr>
+    <tr><td class="paramname">format</td><td>String de formato compatível com <code>printf</code>. </td></tr>
+    <tr><td class="paramname">...</td><td>Argumentos variádicos correspondentes aos especificadores em <code>format</code>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="group__oosui__core.html#ga9a4bd82382261ef2de5934179218b53f" title="Exibe uma caixa de mensagem modal do Windows (MessageBoxW) a partir de strings std::string.">oosui::ShowMessage</a> </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00141">141</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00146">oosui::Component::getHWND()</a>, <a class="el" href="oosui_8cpp_source.html#l00042">oosui::ShowMessage()</a> e <a class="el" href="sui_8cpp_source.html#l00053">SUI_t::window</a>.</p>
+
+</div>
+</div>
+<a id="gaae6f6ad9f1f551d98c4f04eedc3fd946" name="gaae6f6ad9f1f551d98c4f04eedc3fd946"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae6f6ad9f1f551d98c4f04eedc3fd946">&#9670;&#160;</a></span>sui_scanf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int sui_scanf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Lê e converte o texto atual de um campo de entrada ou saída usando formato <code>scanf</code>. </p>
+<p>Recupera o componente associado a <code>id</code> e realiza <code>dynamic_cast&lt;<a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a>*&gt;</code>. Como <code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a></code> herda publicamente de <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a></code>, a leitura funciona tanto para campos criados com <a class="el" href="#gabb246f6edd57cf2a588416dec50dbc47">sui_valueinput</a> quanto com <a class="el" href="#ga38cb6cb33e359b47adcfc5ed27e7d117">sui_valueoutput</a>.</p>
+<p>Em seguida obtém o texto atual em UTF-8 via <code>input-&gt;getText()</code> e aplica <code>vsscanf()</code> com a string <code>format</code> e os ponteiros passados em <code>...</code>.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador do componente (<code>Input</code> ou <code>Output</code>) a ser lido. </td></tr>
+    <tr><td class="paramname">format</td><td>String de formato compatível com <code>scanf</code>/<code>sscanf</code>. </td></tr>
+    <tr><td class="paramname">...</td><td>Ponteiros de destino onde os valores convertidos serão gravados. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Número de itens de entrada atribuídos com sucesso (retorno de <code>vsscanf</code>), ou <code>0</code> se <code>ui</code> for <code>NULL</code> ou <code>id</code> não corresponder a um <code>Input</code>/<code>Output</code>.</dd></dl>
+<dl class="section warning"><dt>Aviso</dt><dd>Garanta que os tipos dos ponteiros passados correspondam exatamente aos especificadores em <code>format</code> e que buffers de strings possuam tamanho suficiente. </dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#ga95980087ea3a9214210c99ae861ced8c" title="Formata um texto estilo printf e o atribui a um campo de entrada ou saída.">sui_printf</a> </dd>
+<dd>
+<a class="el" href="#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput</a> </dd>
+<dd>
+<a class="el" href="#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a0">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00165">165</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a> e <a class="el" href="oosui_8cpp_source.html#l00795">oosui::Input::getText()</a>.</p>
+
+</div>
+</div>
+<a id="ga95980087ea3a9214210c99ae861ced8c" name="ga95980087ea3a9214210c99ae861ced8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95980087ea3a9214210c99ae861ced8c">&#9670;&#160;</a></span>sui_printf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int sui_printf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gab883c7decf20b93a0a104614fb54501b">SUI</a></td>          <td class="paramname"><span class="paramname"><em>ui</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;<a class="el" href="sui_8h.html">libsui/include/sui.h</a>&gt;</code></p>
+
+<p>Formata um texto estilo <code>printf</code> e o atribui a um campo de entrada ou saída. </p>
+<p>Localiza o componente <code>id</code> e verifica se é um <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">oosui::Input</a>*</code> (incluindo <code><a class="el" href="classoosui_1_1_output.html" title="Campo de saída de dados não editável derivado de Input.">oosui::Output</a>*</code>). Calcula o tamanho exato necessário com <code>vsnprintf(nullptr, 0, ...)</code>, formata a string em um buffer temporário dinâmico e atualiza o texto do controle via <code>input-&gt;setText()</code>.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ui</td><td>Handle válido da interface <a class="el" href="#gab883c7decf20b93a0a104614fb54501b" title="Handle opaco que representa uma instância de interface gráfica SUI (janela principal).">SUI</a>. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador do componente (<code>Input</code> ou <code>Output</code>) a ser atualizado. </td></tr>
+    <tr><td class="paramname">format</td><td>String de formato compatível com <code>printf</code>. </td></tr>
+    <tr><td class="paramname">...</td><td>Argumentos variádicos correspondentes aos especificadores em <code>format</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Quantidade de caracteres escritos (excluindo o terminador nulo), ou <code>0</code> se <code>ui</code> for <code>NULL</code> ou se <code>id</code> não corresponder a um <code>Input</code>/<code>Output</code>. Caso <code>vsnprintf</code> retorne erro negativo, retorna esse código negativo sem alterar o texto.</dd></dl>
+<dl class="section see"><dt>Veja também</dt><dd><a class="el" href="#gaae6f6ad9f1f551d98c4f04eedc3fd946" title="Lê e converte o texto atual de um campo de entrada ou saída usando formato scanf.">sui_scanf</a> </dd>
+<dd>
+<a class="el" href="#gabb246f6edd57cf2a588416dec50dbc47" title="Adiciona um campo de entrada de texto/valores editável à janela.">sui_valueinput</a> </dd>
+<dd>
+<a class="el" href="#ga38cb6cb33e359b47adcfc5ed27e7d117" title="Adiciona um campo de saída somente leitura à janela.">sui_valueoutput</a> </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="basic_8c-example.html#a1">basic.c</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="sui_8cpp_source.html#l00185">185</a> do arquivo <a class="el" href="sui_8cpp_source.html">sui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="sui_8cpp_source.html#l00054">SUI_t::components</a> e <a class="el" href="oosui_8cpp_source.html#l00774">oosui::Input::setText()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

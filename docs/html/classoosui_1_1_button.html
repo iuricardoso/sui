@@ -1,0 +1,2052 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SUI — Simplex User Interface: Referência da Classe oosui::Button</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SUI — Simplex User Interface<span id="projectnumber">&#160;0.5</span>
+   </div>
+   <div id="projectbrief">Biblioteca de interface gráfica simples para C e C++ no Windows (Win32 / GDI+)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('classoosui_1_1_button.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Tipos Públicos</a> &#124;
+<a href="#pub-methods">Membros Públicos</a> &#124;
+<a href="#pro-attribs">Atributos Protegidos</a> &#124;
+<a href="#pri-attribs">Atributos Privados</a> &#124;
+<a href="classoosui_1_1_button-members.html">Lista de todos os Membros</a>  </div>
+  <div class="headertitle"><div class="title">Referência da Classe oosui::Button<div class="ingroups"><a class="el" href="group__oosui__controls.html">Controles Visuais (OOSUI)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Botão clicável com renderização customizada via GDI+ (<code>BS_OWNERDRAW</code>).  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>&gt;</code></p>
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
+  <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Diagrama de hierarquia da classe oosui::Button:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+ <div class="center">
+  <img src="classoosui_1_1_button.png" usemap="#oosui::Button_map" alt=""/>
+  <map id="oosui::Button_map" name="oosui::Button_map">
+<area href="classoosui_1_1_component.html" title="Classe base abstrata de todos os componentes visuais da biblioteca OOSUI." alt="oosui::Component" shape="rect" coords="0,0,111,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Tipos Públicos</h2></td></tr>
+<tr class="memitem:a281d13a7a7e115287ecc4d4f4a3e65c7" id="r_a281d13a7a7e115287ecc4d4f4a3e65c7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a> = void(*)(<a class="el" href="classoosui_1_1_component.html">Component</a>&amp; sender, void* userData)</td></tr>
+<tr class="memdesc:a281d13a7a7e115287ecc4d4f4a3e65c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo do callback disparado ao clicar no botão.  <br /></td></tr>
+<tr class="separator:a281d13a7a7e115287ecc4d4f4a3e65c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Membros Públicos</h2></td></tr>
+<tr class="memitem:afee107ccfd152fe4dadf71249f617c7c" id="r_afee107ccfd152fe4dadf71249f617c7c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afee107ccfd152fe4dadf71249f617c7c">Button</a> (const std::wstring &amp;label, int x=0, int y=0, int width=0, int height=35)</td></tr>
+<tr class="memdesc:afee107ccfd152fe4dadf71249f617c7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói um botão com rótulo em <code>std::wstring</code>.  <br /></td></tr>
+<tr class="separator:afee107ccfd152fe4dadf71249f617c7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7259beb70b4779addc85d3a6495937b" id="r_aa7259beb70b4779addc85d3a6495937b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7259beb70b4779addc85d3a6495937b">Button</a> (const std::string &amp;label, int x=0, int y=0, int width=0, int height=35)</td></tr>
+<tr class="memdesc:aa7259beb70b4779addc85d3a6495937b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói um botão com rótulo em <code>std::string</code> (UTF-8 ou ANSI).  <br /></td></tr>
+<tr class="separator:aa7259beb70b4779addc85d3a6495937b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a415fae268bb82f755ae184baccf2f28e" id="r_a415fae268bb82f755ae184baccf2f28e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a415fae268bb82f755ae184baccf2f28e">setLabel</a> (const std::wstring &amp;label)</td></tr>
+<tr class="memdesc:a415fae268bb82f755ae184baccf2f28e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza o texto exibido no botão (<code>std::wstring</code>).  <br /></td></tr>
+<tr class="separator:a415fae268bb82f755ae184baccf2f28e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b9b60b7a7a896c1b825b92dd8a6cd00" id="r_a2b9b60b7a7a896c1b825b92dd8a6cd00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b9b60b7a7a896c1b825b92dd8a6cd00">setLabel</a> (const std::string &amp;label)</td></tr>
+<tr class="memdesc:a2b9b60b7a7a896c1b825b92dd8a6cd00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza o texto exibido no botão (<code>std::string</code>).  <br /></td></tr>
+<tr class="separator:a2b9b60b7a7a896c1b825b92dd8a6cd00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c4d9b0d636c8068590f4ba6cabb6ef5" id="r_a9c4d9b0d636c8068590f4ba6cabb6ef5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c4d9b0d636c8068590f4ba6cabb6ef5">setCallback</a> (<a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a> cb, void *userData)</td></tr>
+<tr class="memdesc:a9c4d9b0d636c8068590f4ba6cabb6ef5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra a função callback executada quando o botão é clicado.  <br /></td></tr>
+<tr class="separator:a9c4d9b0d636c8068590f4ba6cabb6ef5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9ac00ccd223f9a4fc70074d3c5ac8da" id="r_ac9ac00ccd223f9a4fc70074d3c5ac8da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9ac00ccd223f9a4fc70074d3c5ac8da">triggerClick</a> () override</td></tr>
+<tr class="memdesc:ac9ac00ccd223f9a4fc70074d3c5ac8da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoca o callback registrado caso <code>m_callback</code> seja não nulo.  <br /></td></tr>
+<tr class="separator:ac9ac00ccd223f9a4fc70074d3c5ac8da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bf464ed3450e66a332e17b3452e0a0c" id="r_a2bf464ed3450e66a332e17b3452e0a0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bf464ed3450e66a332e17b3452e0a0c">create</a> (HWND parentHwnd, int id) override</td></tr>
+<tr class="memdesc:a2bf464ed3450e66a332e17b3452e0a0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria o controle Win32 <code>BUTTON</code> com estilos <code>WS_VISIBLE | WS_CHILD | BS_OWNERDRAW | WS_TABSTOP</code>.  <br /></td></tr>
+<tr class="separator:a2bf464ed3450e66a332e17b3452e0a0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a883f5dae9ff4ed8c9cb751d086da5687" id="r_a883f5dae9ff4ed8c9cb751d086da5687"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a883f5dae9ff4ed8c9cb751d086da5687">draw</a> (LPDRAWITEMSTRUCT dis) override</td></tr>
+<tr class="memdesc:a883f5dae9ff4ed8c9cb751d086da5687"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desenha o botão via GDI+ (fundo, borda de foco e texto centralizado com atalho <code>&amp;</code>).  <br /></td></tr>
+<tr class="separator:a883f5dae9ff4ed8c9cb751d086da5687"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a956e69be3ffa4489f9df09065c63f4ee" id="r_a956e69be3ffa4489f9df09065c63f4ee"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a956e69be3ffa4489f9df09065c63f4ee">updateFont</a> ()</td></tr>
+<tr class="memdesc:a956e69be3ffa4489f9df09065c63f4ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza os recursos nativos de fonte (<code>HFONT</code>) e métricas dependentes da fonte.  <br /></td></tr>
+<tr class="separator:a956e69be3ffa4489f9df09065c63f4ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac592cd2b970795b3b367d5788a835b71" id="r_ac592cd2b970795b3b367d5788a835b71"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#ac592cd2b970795b3b367d5788a835b71">focus</a> ()</td></tr>
+<tr class="memdesc:ac592cd2b970795b3b367d5788a835b71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concede o foco de teclado ao componente (<code>SetFocus(m_hwnd)</code>).  <br /></td></tr>
+<tr class="separator:ac592cd2b970795b3b367d5788a835b71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ad9acfc9803986097f8e1e46bd32ff8" id="r_a4ad9acfc9803986097f8e1e46bd32ff8"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a4ad9acfc9803986097f8e1e46bd32ff8">setPosition</a> (int x, int y)</td></tr>
+<tr class="memdesc:a4ad9acfc9803986097f8e1e46bd32ff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move o componente para as coordenadas especificadas.  <br /></td></tr>
+<tr class="separator:a4ad9acfc9803986097f8e1e46bd32ff8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7523ad3fe9a386ced957821076128707" id="r_a7523ad3fe9a386ced957821076128707"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a7523ad3fe9a386ced957821076128707">setSize</a> (int width, int height)</td></tr>
+<tr class="memdesc:a7523ad3fe9a386ced957821076128707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redimensiona o componente.  <br /></td></tr>
+<tr class="separator:a7523ad3fe9a386ced957821076128707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f3782162a77cbb68fa03de4342f66b9" id="r_a8f3782162a77cbb68fa03de4342f66b9"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a8f3782162a77cbb68fa03de4342f66b9">setBgColor</a> (COLORREF color, bool explicitOverride=true)</td></tr>
+<tr class="memdesc:a8f3782162a77cbb68fa03de4342f66b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a cor de fundo do componente e recria <code>m_bgBrush</code>.  <br /></td></tr>
+<tr class="separator:a8f3782162a77cbb68fa03de4342f66b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09d3a0bd602d4275113487b0d15f6c19" id="r_a09d3a0bd602d4275113487b0d15f6c19"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a09d3a0bd602d4275113487b0d15f6c19">setTextColor</a> (COLORREF color, bool explicitOverride=true)</td></tr>
+<tr class="memdesc:a09d3a0bd602d4275113487b0d15f6c19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define a cor do texto do componente.  <br /></td></tr>
+<tr class="separator:a09d3a0bd602d4275113487b0d15f6c19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae853cda32e154bd34dd4b443af15ccda" id="r_ae853cda32e154bd34dd4b443af15ccda"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#ae853cda32e154bd34dd4b443af15ccda">setFont</a> (const std::wstring &amp;family, float size, int style=Gdiplus::FontStyleRegular, bool explicitOverride=true)</td></tr>
+<tr class="memdesc:ae853cda32e154bd34dd4b443af15ccda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura a fonte do componente utilizando nome de família em <code>std::wstring</code>.  <br /></td></tr>
+<tr class="separator:ae853cda32e154bd34dd4b443af15ccda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0489f0a3ae71adaf7ee80ed2be92afff" id="r_a0489f0a3ae71adaf7ee80ed2be92afff"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a0489f0a3ae71adaf7ee80ed2be92afff">setFont</a> (const std::string &amp;family, float size, int style=Gdiplus::FontStyleRegular, bool explicitOverride=true)</td></tr>
+<tr class="memdesc:a0489f0a3ae71adaf7ee80ed2be92afff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobrecarga de <a class="el" href="classoosui_1_1_component.html#ae853cda32e154bd34dd4b443af15ccda" title="Configura a fonte do componente utilizando nome de família em std::wstring.">setFont()</a> que aceita família tipográfica em <code>std::string</code>.  <br /></td></tr>
+<tr class="separator:a0489f0a3ae71adaf7ee80ed2be92afff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aa770db9c774ed10694cba117c94055" id="r_a0aa770db9c774ed10694cba117c94055"><td class="memItemLeft" align="right" valign="top">virtual HBRUSH&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a0aa770db9c774ed10694cba117c94055">onCtlColor</a> (HDC hdc, HWND hCtl, UINT msg, HBRUSH parentBrush)</td></tr>
+<tr class="memdesc:a0aa770db9c774ed10694cba117c94055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manipulador chamado pelo painel pai durante <code>WM_CTLCOLORSTATIC</code> e <code>WM_CTLCOLOREDIT</code>.  <br /></td></tr>
+<tr class="separator:a0aa770db9c774ed10694cba117c94055"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a907513e05f9181c257a16c0c04cb9bae" id="r_a907513e05f9181c257a16c0c04cb9bae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a907513e05f9181c257a16c0c04cb9bae">hasCustomBgColor</a> () const</td></tr>
+<tr class="memdesc:a907513e05f9181c257a16c0c04cb9bae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a cor de fundo foi customizada explicitamente.  <br /></td></tr>
+<tr class="separator:a907513e05f9181c257a16c0c04cb9bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fe62a60188d5395f9e3e437db35e450" id="r_a6fe62a60188d5395f9e3e437db35e450"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a6fe62a60188d5395f9e3e437db35e450">hasCustomTextColor</a> () const</td></tr>
+<tr class="memdesc:a6fe62a60188d5395f9e3e437db35e450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a cor do texto foi customizada explicitamente.  <br /></td></tr>
+<tr class="separator:a6fe62a60188d5395f9e3e437db35e450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66e767159d36b09be1cf3a88643ca091" id="r_a66e767159d36b09be1cf3a88643ca091"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a66e767159d36b09be1cf3a88643ca091">hasCustomFont</a> () const</td></tr>
+<tr class="memdesc:a66e767159d36b09be1cf3a88643ca091"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a fonte foi customizada explicitamente.  <br /></td></tr>
+<tr class="separator:a66e767159d36b09be1cf3a88643ca091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a707cb85471f456ce67938fc8b0fb1ca7" id="r_a707cb85471f456ce67938fc8b0fb1ca7"><td class="memItemLeft" align="right" valign="top">COLORREF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a707cb85471f456ce67938fc8b0fb1ca7">getBgColor</a> () const</td></tr>
+<tr class="memdesc:a707cb85471f456ce67938fc8b0fb1ca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a cor de fundo atual (<code>m_bgColor</code>).  <br /></td></tr>
+<tr class="separator:a707cb85471f456ce67938fc8b0fb1ca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af42798d16b5366e41bf7a5edfb620941" id="r_af42798d16b5366e41bf7a5edfb620941"><td class="memItemLeft" align="right" valign="top">COLORREF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#af42798d16b5366e41bf7a5edfb620941">getTextColor</a> () const</td></tr>
+<tr class="memdesc:af42798d16b5366e41bf7a5edfb620941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a cor de texto atual (<code>m_textColor</code>).  <br /></td></tr>
+<tr class="separator:af42798d16b5366e41bf7a5edfb620941"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40c9031f8a8913ecb672403d1ef17350" id="r_a40c9031f8a8913ecb672403d1ef17350"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a40c9031f8a8913ecb672403d1ef17350">getFontFamily</a> () const</td></tr>
+<tr class="memdesc:a40c9031f8a8913ecb672403d1ef17350"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o nome da família da fonte atual.  <br /></td></tr>
+<tr class="separator:a40c9031f8a8913ecb672403d1ef17350"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06639286abbbedc5c3ac9f6dc93a5d36" id="r_a06639286abbbedc5c3ac9f6dc93a5d36"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a06639286abbbedc5c3ac9f6dc93a5d36">getFontSize</a> () const</td></tr>
+<tr class="memdesc:a06639286abbbedc5c3ac9f6dc93a5d36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o tamanho da fonte em pontos.  <br /></td></tr>
+<tr class="separator:a06639286abbbedc5c3ac9f6dc93a5d36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8ef75720479482a3c9da4c7c55f6371" id="r_ad8ef75720479482a3c9da4c7c55f6371"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#ad8ef75720479482a3c9da4c7c55f6371">getFontStyle</a> () const</td></tr>
+<tr class="memdesc:ad8ef75720479482a3c9da4c7c55f6371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna as flags de estilo da fonte (<code>Gdiplus::FontStyle</code>).  <br /></td></tr>
+<tr class="separator:ad8ef75720479482a3c9da4c7c55f6371"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a505663e95b8d633ba3338df67f4c43ff" id="r_a505663e95b8d633ba3338df67f4c43ff"><td class="memItemLeft" align="right" valign="top">HBRUSH&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a505663e95b8d633ba3338df67f4c43ff">getBgBrush</a> () const</td></tr>
+<tr class="memdesc:a505663e95b8d633ba3338df67f4c43ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o pincel de fundo (<code>HBRUSH</code>) atual.  <br /></td></tr>
+<tr class="separator:a505663e95b8d633ba3338df67f4c43ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b7f9b3a59903e496b35b1fa06c1f35d" id="r_a5b7f9b3a59903e496b35b1fa06c1f35d"><td class="memItemLeft" align="right" valign="top">HWND&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a5b7f9b3a59903e496b35b1fa06c1f35d">getHWND</a> () const</td></tr>
+<tr class="memdesc:a5b7f9b3a59903e496b35b1fa06c1f35d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o handle nativo <code>HWND</code> do componente (<code>nullptr</code> se ainda não criado).  <br /></td></tr>
+<tr class="separator:a5b7f9b3a59903e496b35b1fa06c1f35d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2148eab0955fe94645e7090bf358df10" id="r_a2148eab0955fe94645e7090bf358df10"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a2148eab0955fe94645e7090bf358df10">getX</a> () const</td></tr>
+<tr class="memdesc:a2148eab0955fe94645e7090bf358df10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a coordenada horizontal X em pixels.  <br /></td></tr>
+<tr class="separator:a2148eab0955fe94645e7090bf358df10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65a2edcda4a95ae98921e36421ca73bd" id="r_a65a2edcda4a95ae98921e36421ca73bd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a65a2edcda4a95ae98921e36421ca73bd">getY</a> () const</td></tr>
+<tr class="memdesc:a65a2edcda4a95ae98921e36421ca73bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a coordenada vertical Y em pixels.  <br /></td></tr>
+<tr class="separator:a65a2edcda4a95ae98921e36421ca73bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37f0f7b8b6462d016ef9f9eb862bbbaf" id="r_a37f0f7b8b6462d016ef9f9eb862bbbaf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a37f0f7b8b6462d016ef9f9eb862bbbaf">getWidth</a> () const</td></tr>
+<tr class="memdesc:a37f0f7b8b6462d016ef9f9eb862bbbaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a largura do componente em pixels.  <br /></td></tr>
+<tr class="separator:a37f0f7b8b6462d016ef9f9eb862bbbaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b497f838b02a3bd7f29ac0c59e2199f" id="r_a0b497f838b02a3bd7f29ac0c59e2199f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a0b497f838b02a3bd7f29ac0c59e2199f">getHeight</a> () const</td></tr>
+<tr class="memdesc:a0b497f838b02a3bd7f29ac0c59e2199f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a altura do componente em pixels.  <br /></td></tr>
+<tr class="separator:a0b497f838b02a3bd7f29ac0c59e2199f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59c3c5259101650d1aaafde785bce9ef" id="r_a59c3c5259101650d1aaafde785bce9ef"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a59c3c5259101650d1aaafde785bce9ef">handlesHWND</a> (HWND hwnd) const</td></tr>
+<tr class="memdesc:a59c3c5259101650d1aaafde785bce9ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se um determinado <code>HWND</code> pertence a este componente.  <br /></td></tr>
+<tr class="separator:a59c3c5259101650d1aaafde785bce9ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Atributos Protegidos</h2></td></tr>
+<tr class="memitem:aaee95d3d0d3573a047e6fa03b7f366f4" id="r_aaee95d3d0d3573a047e6fa03b7f366f4"><td class="memItemLeft" align="right" valign="top">HWND&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#aaee95d3d0d3573a047e6fa03b7f366f4">m_hwnd</a> = nullptr</td></tr>
+<tr class="memdesc:aaee95d3d0d3573a047e6fa03b7f366f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle nativo da janela/controle Win32 associado (<code>nullptr</code> antes de <a class="el" href="classoosui_1_1_component.html#abd5f23c110cb929d5ac99fda8df81452" title="Cria o(s) controle(s) Win32 subjacente(s) dentro da janela pai.">create()</a>).  <br /></td></tr>
+<tr class="separator:aaee95d3d0d3573a047e6fa03b7f366f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ab85d51b6944701f6dcaaa34dce1da9" id="r_a7ab85d51b6944701f6dcaaa34dce1da9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a7ab85d51b6944701f6dcaaa34dce1da9">m_x</a></td></tr>
+<tr class="memdesc:a7ab85d51b6944701f6dcaaa34dce1da9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordenada horizontal (em pixels) relativa ao contêiner pai.  <br /></td></tr>
+<tr class="separator:a7ab85d51b6944701f6dcaaa34dce1da9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a561dd3f0b2b9ec4348d12329f7d9fdbf" id="r_a561dd3f0b2b9ec4348d12329f7d9fdbf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a561dd3f0b2b9ec4348d12329f7d9fdbf">m_y</a></td></tr>
+<tr class="memdesc:a561dd3f0b2b9ec4348d12329f7d9fdbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordenada vertical (em pixels) relativa ao contêiner pai.  <br /></td></tr>
+<tr class="separator:a561dd3f0b2b9ec4348d12329f7d9fdbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f97ba5662e35f05c542e676e23cab69" id="r_a0f97ba5662e35f05c542e676e23cab69"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a0f97ba5662e35f05c542e676e23cab69">m_width</a></td></tr>
+<tr class="memdesc:a0f97ba5662e35f05c542e676e23cab69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largura do componente em pixels.  <br /></td></tr>
+<tr class="separator:a0f97ba5662e35f05c542e676e23cab69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cfb1b2e8f7742be1ae3e1bf45c4dd4d" id="r_a4cfb1b2e8f7742be1ae3e1bf45c4dd4d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a4cfb1b2e8f7742be1ae3e1bf45c4dd4d">m_height</a></td></tr>
+<tr class="memdesc:a4cfb1b2e8f7742be1ae3e1bf45c4dd4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Altura do componente em pixels.  <br /></td></tr>
+<tr class="separator:a4cfb1b2e8f7742be1ae3e1bf45c4dd4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbd8652709b0f5e758fa34799a780b6e" id="r_adbd8652709b0f5e758fa34799a780b6e"><td class="memItemLeft" align="right" valign="top">COLORREF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#adbd8652709b0f5e758fa34799a780b6e">m_bgColor</a> = RGB(240, 240, 240)</td></tr>
+<tr class="memdesc:adbd8652709b0f5e758fa34799a780b6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cor de fundo padrão (<code>RGB(240, 240, 240)</code>).  <br /></td></tr>
+<tr class="separator:adbd8652709b0f5e758fa34799a780b6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16858b247ab5d8b49dc0285f8d3fdf2d" id="r_a16858b247ab5d8b49dc0285f8d3fdf2d"><td class="memItemLeft" align="right" valign="top">COLORREF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a16858b247ab5d8b49dc0285f8d3fdf2d">m_textColor</a> = RGB(0, 0, 0)</td></tr>
+<tr class="memdesc:a16858b247ab5d8b49dc0285f8d3fdf2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cor de texto padrão (<code>RGB(0, 0, 0)</code>).  <br /></td></tr>
+<tr class="separator:a16858b247ab5d8b49dc0285f8d3fdf2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0787d4f0d9eac7038169d9b0cf809cae" id="r_a0787d4f0d9eac7038169d9b0cf809cae"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a0787d4f0d9eac7038169d9b0cf809cae">m_text</a></td></tr>
+<tr class="memdesc:a0787d4f0d9eac7038169d9b0cf809cae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texto ou título principal associado ao componente.  <br /></td></tr>
+<tr class="separator:a0787d4f0d9eac7038169d9b0cf809cae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e4edd666c5ac12d9fab3c4feccf5d26" id="r_a7e4edd666c5ac12d9fab3c4feccf5d26"><td class="memItemLeft" align="right" valign="top">HBRUSH&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a7e4edd666c5ac12d9fab3c4feccf5d26">m_bgBrush</a> = nullptr</td></tr>
+<tr class="memdesc:a7e4edd666c5ac12d9fab3c4feccf5d26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pincel sólido Win32 correspondente a <code>m_bgColor</code>.  <br /></td></tr>
+<tr class="separator:a7e4edd666c5ac12d9fab3c4feccf5d26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a199966d50266ea3c02bb67dcbced299f" id="r_a199966d50266ea3c02bb67dcbced299f"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a199966d50266ea3c02bb67dcbced299f">m_fontFamily</a> = L&quot;Segoe UI&quot;</td></tr>
+<tr class="memdesc:a199966d50266ea3c02bb67dcbced299f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Família da fonte utilizada (padrão <code>L"Segoe UI"</code>).  <br /></td></tr>
+<tr class="separator:a199966d50266ea3c02bb67dcbced299f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f8c2e7bc0a9b4322d23c25de96c0b73" id="r_a1f8c2e7bc0a9b4322d23c25de96c0b73"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a1f8c2e7bc0a9b4322d23c25de96c0b73">m_fontSize</a> = 12.0f</td></tr>
+<tr class="memdesc:a1f8c2e7bc0a9b4322d23c25de96c0b73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamanho da fonte em pontos (padrão <code>12.0f</code>).  <br /></td></tr>
+<tr class="separator:a1f8c2e7bc0a9b4322d23c25de96c0b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a482360f784f77b71509fadc329037845" id="r_a482360f784f77b71509fadc329037845"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a482360f784f77b71509fadc329037845">m_fontStyle</a> = Gdiplus::FontStyleRegular</td></tr>
+<tr class="memdesc:a482360f784f77b71509fadc329037845"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estilo da fonte GDI+ (padrão <code>Gdiplus::FontStyleRegular</code>).  <br /></td></tr>
+<tr class="separator:a482360f784f77b71509fadc329037845"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7181267ea8998a2d9f6448c2815ac95" id="r_ae7181267ea8998a2d9f6448c2815ac95"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#ae7181267ea8998a2d9f6448c2815ac95">m_hasCustomBgColor</a> = false</td></tr>
+<tr class="memdesc:ae7181267ea8998a2d9f6448c2815ac95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a cor de fundo foi definida explicitamente pelo usuário.  <br /></td></tr>
+<tr class="separator:ae7181267ea8998a2d9f6448c2815ac95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87aa33dd249095b993f28c73fbc9f706" id="r_a87aa33dd249095b993f28c73fbc9f706"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a87aa33dd249095b993f28c73fbc9f706">m_hasCustomTextColor</a> = false</td></tr>
+<tr class="memdesc:a87aa33dd249095b993f28c73fbc9f706"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a cor do texto foi definida explicitamente pelo usuário.  <br /></td></tr>
+<tr class="separator:a87aa33dd249095b993f28c73fbc9f706"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a699e2ac8f7e81d8212f0e47623daf7b0" id="r_a699e2ac8f7e81d8212f0e47623daf7b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoosui_1_1_component.html#a699e2ac8f7e81d8212f0e47623daf7b0">m_hasCustomFont</a> = false</td></tr>
+<tr class="memdesc:a699e2ac8f7e81d8212f0e47623daf7b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a fonte foi definida explicitamente pelo usuário.  <br /></td></tr>
+<tr class="separator:a699e2ac8f7e81d8212f0e47623daf7b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Atributos Privados</h2></td></tr>
+<tr class="memitem:a93a4605a5bafa2fb2718dfee4881a726" id="r_a93a4605a5bafa2fb2718dfee4881a726"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93a4605a5bafa2fb2718dfee4881a726">m_callback</a> = nullptr</td></tr>
+<tr class="memdesc:a93a4605a5bafa2fb2718dfee4881a726"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ponteiro para a função callback registrada pelo usuário.  <br /></td></tr>
+<tr class="separator:a93a4605a5bafa2fb2718dfee4881a726"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ade29ad332b467aca72aea295410b34" id="r_a4ade29ad332b467aca72aea295410b34"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ade29ad332b467aca72aea295410b34">m_userData</a> = nullptr</td></tr>
+<tr class="memdesc:a4ade29ad332b467aca72aea295410b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ponteiro de contexto repassado ao callback no clique.  <br /></td></tr>
+<tr class="separator:a4ade29ad332b467aca72aea295410b34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Botão clicável com renderização customizada via GDI+ (<code>BS_OWNERDRAW</code>). </p>
+<p>Possui altura padrão de <code>35</code> pixels e cor de fundo inicial <code>RGB(225, 225, 225)</code>. Quando pressionado (<code>ODS_SELECTED</code>), é desenhado em <code>RGB(180, 180, 180)</code>; quando focado (<code>ODS_FOCUS</code>), exibe borda azul <code>RGB(0, 120, 215)</code> de <code>2.0f</code> px. </p>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="table_8cpp-example.html#_a7">table.cpp</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00657">657</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+</div><h2 class="groupheader">Documentação das definições de tipos</h2>
+<a id="a281d13a7a7e115287ecc4d4f4a3e65c7" name="a281d13a7a7e115287ecc4d4f4a3e65c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a281d13a7a7e115287ecc4d4f4a3e65c7">&#9670;&#160;</a></span>ClickCallback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">oosui::Button::ClickCallback</a> = void(*)(<a class="el" href="classoosui_1_1_component.html">Component</a>&amp; sender, void* userData)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo do callback disparado ao clicar no botão. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sender</td><td>Referência para o componente (<code><a class="el" href="classoosui_1_1_button.html" title="Botão clicável com renderização customizada via GDI+ (BS_OWNERDRAW).">Button</a></code>) clicado. </td></tr>
+    <tr><td class="paramname">userData</td><td>Ponteiro arbitrário fornecido em <a class="el" href="#a9c4d9b0d636c8068590f4ba6cabb6ef5" title="Registra a função callback executada quando o botão é clicado.">setCallback()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00664">664</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Construtores e Destrutores</h2>
+<a id="afee107ccfd152fe4dadf71249f617c7c" name="afee107ccfd152fe4dadf71249f617c7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afee107ccfd152fe4dadf71249f617c7c">&#9670;&#160;</a></span>Button() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">oosui::Button::Button </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;</td>          <td class="paramname"><span class="paramname"><em>label</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span><span class="paramdefsep"> = </span><span class="paramdefval">35</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrói um botão com rótulo em <code>std::wstring</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Texto do botão. </td></tr>
+    <tr><td class="paramname">x</td><td>Coordenada X em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">width</td><td>Largura em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">height</td><td>Altura em pixels (padrão <code>35</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00506">506</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00073">oosui::Component::Component()</a>, <a class="el" href="oosui_8hpp_source.html#l00200">oosui::Component::m_bgColor</a> e <a class="el" href="oosui_8hpp_source.html#l00202">oosui::Component::m_text</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00512">Button()</a>.</p>
+
+</div>
+</div>
+<a id="aa7259beb70b4779addc85d3a6495937b" name="aa7259beb70b4779addc85d3a6495937b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7259beb70b4779addc85d3a6495937b">&#9670;&#160;</a></span>Button() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">oosui::Button::Button </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>label</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span><span class="paramdefsep"> = </span><span class="paramdefval">35</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrói um botão com rótulo em <code>std::string</code> (UTF-8 ou ANSI). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Texto do botão. </td></tr>
+    <tr><td class="paramname">x</td><td>Coordenada X em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">width</td><td>Largura em pixels (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">height</td><td>Altura em pixels (padrão <code>35</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00512">512</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00506">Button()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentação das funções</h2>
+<a id="a415fae268bb82f755ae184baccf2f28e" name="a415fae268bb82f755ae184baccf2f28e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a415fae268bb82f755ae184baccf2f28e">&#9670;&#160;</a></span>setLabel() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::setLabel </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualiza o texto exibido no botão (<code>std::wstring</code>). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Novo texto do botão. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00515">515</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00195">oosui::Component::m_hwnd</a> e <a class="el" href="oosui_8hpp_source.html#l00202">oosui::Component::m_text</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00520">setLabel()</a>.</p>
+
+</div>
+</div>
+<a id="a2b9b60b7a7a896c1b825b92dd8a6cd00" name="a2b9b60b7a7a896c1b825b92dd8a6cd00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b9b60b7a7a896c1b825b92dd8a6cd00">&#9670;&#160;</a></span>setLabel() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::setLabel </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualiza o texto exibido no botão (<code>std::string</code>). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Novo texto do botão (UTF-8 ou ANSI). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00520">520</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00515">setLabel()</a> e <a class="el" href="oosui_8cpp_source.html#l00019">oosui::utils::to_wstring()</a>.</p>
+
+</div>
+</div>
+<a id="a9c4d9b0d636c8068590f4ba6cabb6ef5" name="a9c4d9b0d636c8068590f4ba6cabb6ef5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c4d9b0d636c8068590f4ba6cabb6ef5">&#9670;&#160;</a></span>setCallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::setCallback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>userData</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra a função callback executada quando o botão é clicado. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cb</td><td>Ponteiro de função <a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a>. </td></tr>
+    <tr><td class="paramname">userData</td><td>Ponteiro de contexto do usuário repassado ao callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00522">522</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00667">m_callback</a> e <a class="el" href="oosui_8hpp_source.html#l00668">m_userData</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="sui_8cpp_source.html#l00117">sui_setcallback()</a>.</p>
+
+</div>
+</div>
+<a id="ac9ac00ccd223f9a4fc70074d3c5ac8da" name="ac9ac00ccd223f9a4fc70074d3c5ac8da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9ac00ccd223f9a4fc70074d3c5ac8da">&#9670;&#160;</a></span>triggerClick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::triggerClick </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Invoca o callback registrado caso <code>m_callback</code> seja não nulo. </p>
+
+<p>Reimplementa <a class="el" href="classoosui_1_1_component.html#aeeab46ce9c0ea8812b266da474c4291e">oosui::Component</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00524">524</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00667">m_callback</a> e <a class="el" href="oosui_8hpp_source.html#l00668">m_userData</a>.</p>
+
+</div>
+</div>
+<a id="a2bf464ed3450e66a332e17b3452e0a0c" name="a2bf464ed3450e66a332e17b3452e0a0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bf464ed3450e66a332e17b3452e0a0c">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::create </td>
+          <td>(</td>
+          <td class="paramtype">HWND</td>          <td class="paramname"><span class="paramname"><em>parentHwnd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cria o controle Win32 <code>BUTTON</code> com estilos <code>WS_VISIBLE | WS_CHILD | BS_OWNERDRAW | WS_TABSTOP</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parentHwnd</td><td>Handle do painel/janela pai. </td></tr>
+    <tr><td class="paramname">id</td><td>Identificador do controle filho. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classoosui_1_1_component.html#abd5f23c110cb929d5ac99fda8df81452">oosui::Component</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00526">526</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00199">oosui::Component::m_height</a>, <a class="el" href="oosui_8hpp_source.html#l00195">oosui::Component::m_hwnd</a>, <a class="el" href="oosui_8hpp_source.html#l00202">oosui::Component::m_text</a>, <a class="el" href="oosui_8hpp_source.html#l00198">oosui::Component::m_width</a>, <a class="el" href="oosui_8hpp_source.html#l00196">oosui::Component::m_x</a> e <a class="el" href="oosui_8hpp_source.html#l00197">oosui::Component::m_y</a>.</p>
+
+</div>
+</div>
+<a id="a883f5dae9ff4ed8c9cb751d086da5687" name="a883f5dae9ff4ed8c9cb751d086da5687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883f5dae9ff4ed8c9cb751d086da5687">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Button::draw </td>
+          <td>(</td>
+          <td class="paramtype">LPDRAWITEMSTRUCT</td>          <td class="paramname"><span class="paramname"><em>dis</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Desenha o botão via GDI+ (fundo, borda de foco e texto centralizado com atalho <code>&amp;</code>). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dis</td><td>Estrutura <code>DRAWITEMSTRUCT</code> recebida em <code>WM_DRAWITEM</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementa <a class="el" href="classoosui_1_1_component.html#a4d44011638edb327df977d7ceace4fd9">oosui::Component</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00533">533</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00065">oosui::GDIPlusManager::getInstance()</a>, <a class="el" href="oosui_8hpp_source.html#l00200">oosui::Component::m_bgColor</a>, <a class="el" href="oosui_8hpp_source.html#l00205">oosui::Component::m_fontFamily</a>, <a class="el" href="oosui_8hpp_source.html#l00206">oosui::Component::m_fontSize</a>, <a class="el" href="oosui_8hpp_source.html#l00207">oosui::Component::m_fontStyle</a>, <a class="el" href="oosui_8hpp_source.html#l00202">oosui::Component::m_text</a> e <a class="el" href="oosui_8hpp_source.html#l00201">oosui::Component::m_textColor</a>.</p>
+
+</div>
+</div>
+<a id="a956e69be3ffa4489f9df09065c63f4ee" name="a956e69be3ffa4489f9df09065c63f4ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a956e69be3ffa4489f9df09065c63f4ee">&#9670;&#160;</a></span>updateFont()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::updateFont </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atualiza os recursos nativos de fonte (<code>HFONT</code>) e métricas dependentes da fonte. </p>
+<p>Implementação padrão vazia na classe base; sobrescrita por <code><a class="el" href="classoosui_1_1_label.html" title="Rótulo de texto estático com desenho GDI+ ClearType e suporte a transparência (SS_OWNERDRAW).">Label</a></code> e <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">Input</a></code>. </p>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#a4b31484bd8613c9a405389e233342e53">oosui::Input</a> e <a class="el" href="classoosui_1_1_label.html#a0b48cf308b3ef436ed93ceed91ae5e28">oosui::Label</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00087">87</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>.</p>
+
+</div>
+</div>
+<a id="ac592cd2b970795b3b367d5788a835b71" name="ac592cd2b970795b3b367d5788a835b71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac592cd2b970795b3b367d5788a835b71">&#9670;&#160;</a></span>focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::focus </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Concede o foco de teclado ao componente (<code>SetFocus(m_hwnd)</code>). </p>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_panel.html#adcde6cced53af0c3db7369af79840db8">oosui::Panel</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00089">89</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00288">oosui::Panel::focus()</a>.</p>
+
+</div>
+</div>
+<a id="a4ad9acfc9803986097f8e1e46bd32ff8" name="a4ad9acfc9803986097f8e1e46bd32ff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad9acfc9803986097f8e1e46bd32ff8">&#9670;&#160;</a></span>setPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setPosition </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move o componente para as coordenadas especificadas. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Nova coordenada X em pixels. </td></tr>
+    <tr><td class="paramname">y</td><td>Nova coordenada Y em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#a8f6e2b81f52ece8fd6bed5621a7258da">oosui::Input</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00093">93</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a>, <a class="el" href="oosui_8hpp_source.html#l00196">m_x</a> e <a class="el" href="oosui_8hpp_source.html#l00197">m_y</a>.</p>
+
+</div>
+</div>
+<a id="a7523ad3fe9a386ced957821076128707" name="a7523ad3fe9a386ced957821076128707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7523ad3fe9a386ced957821076128707">&#9670;&#160;</a></span>setSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setSize </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Redimensiona o componente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>Nova largura em pixels. </td></tr>
+    <tr><td class="paramname">height</td><td>Nova altura em pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#ab620120b8c85e7a9a73ebf8c96eec344">oosui::Input</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00098">98</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00199">m_height</a>, <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a> e <a class="el" href="oosui_8hpp_source.html#l00198">m_width</a>.</p>
+
+</div>
+</div>
+<a id="a8f3782162a77cbb68fa03de4342f66b9" name="a8f3782162a77cbb68fa03de4342f66b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f3782162a77cbb68fa03de4342f66b9">&#9670;&#160;</a></span>setBgColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setBgColor </td>
+          <td>(</td>
+          <td class="paramtype">COLORREF</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>explicitOverride</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Define a cor de fundo do componente e recria <code>m_bgBrush</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">color</td><td>Nova cor <code>COLORREF</code> (ex.: <code>RGB(255, 255, 255)</code>). </td></tr>
+    <tr><td class="paramname">explicitOverride</td><td>Se <code>true</code>, marca <code>m_hasCustomBgColor = true</code> para impedir sobrescrita automática pelo painel pai. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#ac736b0fb78d0aa9a1cc8b0b60b973fe1">oosui::Input</a> e <a class="el" href="classoosui_1_1_panel.html#a720a583a92228ff53f0c871143de7501">oosui::Panel</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00103">103</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00203">m_bgBrush</a>, <a class="el" href="oosui_8hpp_source.html#l00200">m_bgColor</a>, <a class="el" href="oosui_8hpp_source.html#l00209">m_hasCustomBgColor</a> e <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a> e <a class="el" href="oosui_8cpp_source.html#l00311">oosui::Panel::setBgColor()</a>.</p>
+
+</div>
+</div>
+<a id="a09d3a0bd602d4275113487b0d15f6c19" name="a09d3a0bd602d4275113487b0d15f6c19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09d3a0bd602d4275113487b0d15f6c19">&#9670;&#160;</a></span>setTextColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setTextColor </td>
+          <td>(</td>
+          <td class="paramtype">COLORREF</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>explicitOverride</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Define a cor do texto do componente. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">color</td><td>Nova cor <code>COLORREF</code>. </td></tr>
+    <tr><td class="paramname">explicitOverride</td><td>Se <code>true</code>, marca <code>m_hasCustomTextColor = true</code> para impedir sobrescrita automática pelo painel pai. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#a4d94d389c20f585baaf84c01262ef401">oosui::Input</a> e <a class="el" href="classoosui_1_1_panel.html#ad459f252e8c3a05ba2015710de13cb07">oosui::Panel</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00111">111</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00210">m_hasCustomTextColor</a>, <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a> e <a class="el" href="oosui_8hpp_source.html#l00201">m_textColor</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a> e <a class="el" href="oosui_8cpp_source.html#l00318">oosui::Panel::setTextColor()</a>.</p>
+
+</div>
+</div>
+<a id="ae853cda32e154bd34dd4b443af15ccda" name="ae853cda32e154bd34dd4b443af15ccda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae853cda32e154bd34dd4b443af15ccda">&#9670;&#160;</a></span>setFont() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setFont </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;</td>          <td class="paramname"><span class="paramname"><em>family</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>style</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Gdiplus::FontStyleRegular</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>explicitOverride</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configura a fonte do componente utilizando nome de família em <code>std::wstring</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>Nome da família tipográfica (ex.: <code>L"Segoe UI"</code>). </td></tr>
+    <tr><td class="paramname">size</td><td>Tamanho da fonte em pontos. </td></tr>
+    <tr><td class="paramname">style</td><td>Combinação de flags <code>Gdiplus::FontStyle</code> (padrão <code>Gdiplus::FontStyleRegular</code>). </td></tr>
+    <tr><td class="paramname">explicitOverride</td><td>Se <code>true</code>, marca <code>m_hasCustomFont = true</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_panel.html#a664b88b450c3bd067c73f8cd51245e40">oosui::Panel</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00117">117</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00205">m_fontFamily</a>, <a class="el" href="oosui_8hpp_source.html#l00206">m_fontSize</a>, <a class="el" href="oosui_8hpp_source.html#l00207">m_fontStyle</a>, <a class="el" href="oosui_8hpp_source.html#l00211">m_hasCustomFont</a>, <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a> e <a class="el" href="oosui_8cpp_source.html#l00087">updateFont()</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00126">setFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00325">oosui::Panel::setFont()</a>.</p>
+
+</div>
+</div>
+<a id="a0489f0a3ae71adaf7ee80ed2be92afff" name="a0489f0a3ae71adaf7ee80ed2be92afff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0489f0a3ae71adaf7ee80ed2be92afff">&#9670;&#160;</a></span>setFont() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void oosui::Component::setFont </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>family</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>style</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Gdiplus::FontStyleRegular</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>explicitOverride</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sobrecarga de <a class="el" href="classoosui_1_1_component.html#ae853cda32e154bd34dd4b443af15ccda" title="Configura a fonte do componente utilizando nome de família em std::wstring.">setFont()</a> que aceita família tipográfica em <code>std::string</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>Nome da família tipográfica (UTF-8 ou ANSI). </td></tr>
+    <tr><td class="paramname">size</td><td>Tamanho da fonte em pontos. </td></tr>
+    <tr><td class="paramname">style</td><td>Combinação de flags <code>Gdiplus::FontStyle</code> (padrão <code>Gdiplus::FontStyleRegular</code>). </td></tr>
+    <tr><td class="paramname">explicitOverride</td><td>Se <code>true</code>, marca <code>m_hasCustomFont = true</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_panel.html#ab70d2460c6151ded383a1716b6842727">oosui::Panel</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00126">126</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00019">oosui::utils::to_wstring()</a>.</p>
+
+</div>
+</div>
+<a id="a0aa770db9c774ed10694cba117c94055" name="a0aa770db9c774ed10694cba117c94055"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aa770db9c774ed10694cba117c94055">&#9670;&#160;</a></span>onCtlColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HBRUSH oosui::Component::onCtlColor </td>
+          <td>(</td>
+          <td class="paramtype">HDC</td>          <td class="paramname"><span class="paramname"><em>hdc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">HWND</td>          <td class="paramname"><span class="paramname"><em>hCtl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UINT</td>          <td class="paramname"><span class="paramname"><em>msg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">HBRUSH</td>          <td class="paramname"><span class="paramname"><em>parentBrush</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Manipulador chamado pelo painel pai durante <code>WM_CTLCOLORSTATIC</code> e <code>WM_CTLCOLOREDIT</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hdc</td><td>Contexto de dispositivo do controle. </td></tr>
+    <tr><td class="paramname">hCtl</td><td>Handle <code>HWND</code> do controle sendo pintado. </td></tr>
+    <tr><td class="paramname">msg</td><td>Código da mensagem (<code>WM_CTLCOLORSTATIC</code> ou <code>WM_CTLCOLOREDIT</code>). </td></tr>
+    <tr><td class="paramname">parentBrush</td><td>Pincel de fundo do painel pai. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Pincel (<code>HBRUSH</code>) a ser usado pelo Windows para preencher o fundo do controle. </dd></dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#ab36a3ac87c27026166fcb22e2e8b3054">oosui::Input</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00130">130</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00203">m_bgBrush</a>, <a class="el" href="oosui_8hpp_source.html#l00200">m_bgColor</a> e <a class="el" href="oosui_8hpp_source.html#l00201">m_textColor</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00752">oosui::Input::onCtlColor()</a>.</p>
+
+</div>
+</div>
+<a id="a907513e05f9181c257a16c0c04cb9bae" name="a907513e05f9181c257a16c0c04cb9bae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907513e05f9181c257a16c0c04cb9bae">&#9670;&#160;</a></span>hasCustomBgColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::hasCustomBgColor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a cor de fundo foi customizada explicitamente. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se customizada. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00136">136</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00209">m_hasCustomBgColor</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>.</p>
+
+</div>
+</div>
+<a id="a6fe62a60188d5395f9e3e437db35e450" name="a6fe62a60188d5395f9e3e437db35e450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fe62a60188d5395f9e3e437db35e450">&#9670;&#160;</a></span>hasCustomTextColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::hasCustomTextColor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a cor do texto foi customizada explicitamente. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se customizada. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00137">137</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00210">m_hasCustomTextColor</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>.</p>
+
+</div>
+</div>
+<a id="a66e767159d36b09be1cf3a88643ca091" name="a66e767159d36b09be1cf3a88643ca091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e767159d36b09be1cf3a88643ca091">&#9670;&#160;</a></span>hasCustomFont()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::hasCustomFont </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a fonte foi customizada explicitamente. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se customizada. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00138">138</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00211">m_hasCustomFont</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>.</p>
+
+</div>
+</div>
+<a id="a707cb85471f456ce67938fc8b0fb1ca7" name="a707cb85471f456ce67938fc8b0fb1ca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a707cb85471f456ce67938fc8b0fb1ca7">&#9670;&#160;</a></span>getBgColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">COLORREF oosui::Component::getBgColor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a cor de fundo atual (<code>m_bgColor</code>). </p>
+<dl class="section return"><dt>Retorna</dt><dd>Valor <code>COLORREF</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00140">140</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00200">m_bgColor</a>.</p>
+
+</div>
+</div>
+<a id="af42798d16b5366e41bf7a5edfb620941" name="af42798d16b5366e41bf7a5edfb620941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af42798d16b5366e41bf7a5edfb620941">&#9670;&#160;</a></span>getTextColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">COLORREF oosui::Component::getTextColor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a cor de texto atual (<code>m_textColor</code>). </p>
+<dl class="section return"><dt>Retorna</dt><dd>Valor <code>COLORREF</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00141">141</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00201">m_textColor</a>.</p>
+
+</div>
+</div>
+<a id="a40c9031f8a8913ecb672403d1ef17350" name="a40c9031f8a8913ecb672403d1ef17350"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40c9031f8a8913ecb672403d1ef17350">&#9670;&#160;</a></span>getFontFamily()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::wstring oosui::Component::getFontFamily </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o nome da família da fonte atual. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>std::wstring</code> da família. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00142">142</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00205">m_fontFamily</a>.</p>
+
+</div>
+</div>
+<a id="a06639286abbbedc5c3ac9f6dc93a5d36" name="a06639286abbbedc5c3ac9f6dc93a5d36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06639286abbbedc5c3ac9f6dc93a5d36">&#9670;&#160;</a></span>getFontSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float oosui::Component::getFontSize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o tamanho da fonte em pontos. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Tamanho em <code>float</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00143">143</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00206">m_fontSize</a>.</p>
+
+</div>
+</div>
+<a id="ad8ef75720479482a3c9da4c7c55f6371" name="ad8ef75720479482a3c9da4c7c55f6371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8ef75720479482a3c9da4c7c55f6371">&#9670;&#160;</a></span>getFontStyle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::getFontStyle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna as flags de estilo da fonte (<code>Gdiplus::FontStyle</code>). </p>
+<dl class="section return"><dt>Retorna</dt><dd>Estilo inteiro. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00144">144</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00207">m_fontStyle</a>.</p>
+
+</div>
+</div>
+<a id="a505663e95b8d633ba3338df67f4c43ff" name="a505663e95b8d633ba3338df67f4c43ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a505663e95b8d633ba3338df67f4c43ff">&#9670;&#160;</a></span>getBgBrush()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HBRUSH oosui::Component::getBgBrush </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o pincel de fundo (<code>HBRUSH</code>) atual. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Handle <code>HBRUSH</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00145">145</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00203">m_bgBrush</a>.</p>
+
+</div>
+</div>
+<a id="a5b7f9b3a59903e496b35b1fa06c1f35d" name="a5b7f9b3a59903e496b35b1fa06c1f35d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b7f9b3a59903e496b35b1fa06c1f35d">&#9670;&#160;</a></span>getHWND()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HWND oosui::Component::getHWND </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o handle nativo <code>HWND</code> do componente (<code>nullptr</code> se ainda não criado). </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>HWND</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00146">146</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="sui_8cpp_source.html#l00141">sui_alert()</a>.</p>
+
+</div>
+</div>
+<a id="a2148eab0955fe94645e7090bf358df10" name="a2148eab0955fe94645e7090bf358df10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2148eab0955fe94645e7090bf358df10">&#9670;&#160;</a></span>getX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::getX </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a coordenada horizontal X em pixels. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Posição X. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00148">148</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00196">m_x</a>.</p>
+
+</div>
+</div>
+<a id="a65a2edcda4a95ae98921e36421ca73bd" name="a65a2edcda4a95ae98921e36421ca73bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a2edcda4a95ae98921e36421ca73bd">&#9670;&#160;</a></span>getY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::getY </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a coordenada vertical Y em pixels. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Posição Y. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00149">149</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00197">m_y</a>.</p>
+
+</div>
+</div>
+<a id="a37f0f7b8b6462d016ef9f9eb862bbbaf" name="a37f0f7b8b6462d016ef9f9eb862bbbaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37f0f7b8b6462d016ef9f9eb862bbbaf">&#9670;&#160;</a></span>getWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::getWidth </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a largura do componente em pixels. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Largura. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00150">150</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00198">m_width</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00892">oosui::VerticalLayout::update()</a>.</p>
+
+</div>
+</div>
+<a id="a0b497f838b02a3bd7f29ac0c59e2199f" name="a0b497f838b02a3bd7f29ac0c59e2199f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b497f838b02a3bd7f29ac0c59e2199f">&#9670;&#160;</a></span>getHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::getHeight </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a altura do componente em pixels. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Altura. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00151">151</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00199">m_height</a>.</p>
+
+</div>
+</div>
+<a id="a59c3c5259101650d1aaafde785bce9ef" name="a59c3c5259101650d1aaafde785bce9ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59c3c5259101650d1aaafde785bce9ef">&#9670;&#160;</a></span>handlesHWND()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::handlesHWND </td>
+          <td>(</td>
+          <td class="paramtype">HWND</td>          <td class="paramname"><span class="paramname"><em>hwnd</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica se um determinado <code>HWND</code> pertence a este componente. </p>
+<p>Útil para componentes compostos (como <code><a class="el" href="classoosui_1_1_input.html" title="Campo de entrada de texto composto por um rótulo opcional (STATIC) e uma caixa EDIT.">Input</a></code>, que possui <code>m_hwnd</code> e <code>m_labelHwnd</code>). </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hwnd</td><td>Handle Win32 consultado. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se <code>hwnd</code> pertence ao componente; <code>false</code> caso contrário. </dd></dl>
+
+<p>Reimplementado por <a class="el" href="classoosui_1_1_input.html#a5d455d77fa88f1cd9437277ff8fe8854">oosui::Input</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8cpp_source.html#l00153">153</a> do arquivo <a class="el" href="oosui_8cpp_source.html">oosui.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="oosui_8hpp_source.html#l00195">m_hwnd</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Atributos</h2>
+<a id="a93a4605a5bafa2fb2718dfee4881a726" name="a93a4605a5bafa2fb2718dfee4881a726"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a4605a5bafa2fb2718dfee4881a726">&#9670;&#160;</a></span>m_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a281d13a7a7e115287ecc4d4f4a3e65c7">ClickCallback</a> oosui::Button::m_callback = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ponteiro para a função callback registrada pelo usuário. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00667">667</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00522">setCallback()</a> e <a class="el" href="oosui_8cpp_source.html#l00524">triggerClick()</a>.</p>
+
+</div>
+</div>
+<a id="a4ade29ad332b467aca72aea295410b34" name="a4ade29ad332b467aca72aea295410b34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ade29ad332b467aca72aea295410b34">&#9670;&#160;</a></span>m_userData</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* oosui::Button::m_userData = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ponteiro de contexto repassado ao callback no clique. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00668">668</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00522">setCallback()</a> e <a class="el" href="oosui_8cpp_source.html#l00524">triggerClick()</a>.</p>
+
+</div>
+</div>
+<a id="aaee95d3d0d3573a047e6fa03b7f366f4" name="aaee95d3d0d3573a047e6fa03b7f366f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaee95d3d0d3573a047e6fa03b7f366f4">&#9670;&#160;</a></span>m_hwnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HWND oosui::Component::m_hwnd = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handle nativo da janela/controle Win32 associado (<code>nullptr</code> antes de <a class="el" href="#a2bf464ed3450e66a332e17b3452e0a0c" title="Cria o controle Win32 BUTTON com estilos WS_VISIBLE | WS_CHILD | BS_OWNERDRAW | WS_TABSTOP.">create()</a>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00195">195</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00082">~Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00927">oosui::Table::addColumn()</a>, <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00957">oosui::Table::addRow()</a>, <a class="el" href="oosui_8cpp_source.html#l00369">oosui::Panel::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00456">oosui::Window::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00417">oosui::Window::applyDWM()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00853">oosui::Output::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00395">oosui::Panel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l01095">oosui::Table::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00089">focus()</a>, <a class="el" href="oosui_8cpp_source.html#l00278">oosui::Panel::focusFirstComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00146">getHWND()</a>, <a class="el" href="oosui_8cpp_source.html#l00781">oosui::Input::getTextW()</a>, <a class="el" href="oosui_8cpp_source.html#l00153">handlesHWND()</a>, <a class="el" href="oosui_8cpp_source.html#l00727">oosui::Input::handlesHWND()</a>, <a class="el" href="oosui_8cpp_source.html#l00435">oosui::Window::maximize()</a>, <a class="el" href="oosui_8cpp_source.html#l00436">oosui::Window::minimize()</a>, <a class="el" href="oosui_8cpp_source.html#l00752">oosui::Input::onCtlColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00943">oosui::Table::removeColumn()</a>, <a class="el" href="oosui_8cpp_source.html#l00970">oosui::Table::removeRow()</a>, <a class="el" href="oosui_8cpp_source.html#l00446">oosui::Window::runEventLoop()</a>, <a class="el" href="oosui_8cpp_source.html#l01030">oosui::Table::selectRow()</a>, <a class="el" href="oosui_8cpp_source.html#l00614">oosui::Label::setAlignment()</a>, <a class="el" href="oosui_8cpp_source.html#l00103">setBgColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00731">oosui::Input::setBgColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00982">oosui::Table::setCellText()</a>, <a class="el" href="oosui_8cpp_source.html#l01004">oosui::Table::setColumnHeader()</a>, <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>, <a class="el" href="oosui_8cpp_source.html#l00515">oosui::Button::setLabel()</a>, <a class="el" href="oosui_8cpp_source.html#l00093">setPosition()</a>, <a class="el" href="oosui_8cpp_source.html#l00797">oosui::Input::setPosition()</a>, <a class="el" href="oosui_8cpp_source.html#l00860">oosui::Output::setReadOnly()</a>, <a class="el" href="oosui_8cpp_source.html#l01017">oosui::Table::setRowHeader()</a>, <a class="el" href="oosui_8cpp_source.html#l00098">setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00810">oosui::Input::setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00774">oosui::Input::setText()</a>, <a class="el" href="oosui_8cpp_source.html#l00604">oosui::Label::setText()</a>, <a class="el" href="oosui_8cpp_source.html#l00111">setTextColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00742">oosui::Input::setTextColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00428">oosui::Window::setTitle()</a>, <a class="el" href="oosui_8cpp_source.html#l00619">oosui::Label::setTransparent()</a>, <a class="el" href="oosui_8cpp_source.html#l00438">oosui::Window::show()</a>, <a class="el" href="oosui_8cpp_source.html#l00177">oosui::Panel::StaticWndProc()</a>, <a class="el" href="oosui_8cpp_source.html#l01067">oosui::Table::syncColumnToView()</a>, <a class="el" href="oosui_8cpp_source.html#l01081">oosui::Table::syncRowToView()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a>, <a class="el" href="oosui_8cpp_source.html#l00570">oosui::Label::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00192">oosui::Panel::WndProc()</a>.</p>
+
+</div>
+</div>
+<a id="a7ab85d51b6944701f6dcaaa34dce1da9" name="a7ab85d51b6944701f6dcaaa34dce1da9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ab85d51b6944701f6dcaaa34dce1da9">&#9670;&#160;</a></span>m_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::m_x</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coordenada horizontal (em pixels) relativa ao contêiner pai. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00196">196</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00395">oosui::Panel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l01095">oosui::Table::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00148">getX()</a>, <a class="el" href="oosui_8cpp_source.html#l00093">setPosition()</a> e <a class="el" href="oosui_8cpp_source.html#l00797">oosui::Input::setPosition()</a>.</p>
+
+</div>
+</div>
+<a id="a561dd3f0b2b9ec4348d12329f7d9fdbf" name="a561dd3f0b2b9ec4348d12329f7d9fdbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a561dd3f0b2b9ec4348d12329f7d9fdbf">&#9670;&#160;</a></span>m_y</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::m_y</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coordenada vertical (em pixels) relativa ao contêiner pai. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00197">197</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00395">oosui::Panel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l01095">oosui::Table::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00149">getY()</a>, <a class="el" href="oosui_8cpp_source.html#l00093">setPosition()</a> e <a class="el" href="oosui_8cpp_source.html#l00797">oosui::Input::setPosition()</a>.</p>
+
+</div>
+</div>
+<a id="a0f97ba5662e35f05c542e676e23cab69" name="a0f97ba5662e35f05c542e676e23cab69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f97ba5662e35f05c542e676e23cab69">&#9670;&#160;</a></span>m_width</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::m_width</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Largura do componente em pixels. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00198">198</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00369">oosui::Panel::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00456">oosui::Window::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00395">oosui::Panel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l01095">oosui::Table::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00150">getWidth()</a>, <a class="el" href="oosui_8cpp_source.html#l00098">setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00810">oosui::Input::setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00192">oosui::Panel::WndProc()</a>.</p>
+
+</div>
+</div>
+<a id="a4cfb1b2e8f7742be1ae3e1bf45c4dd4d" name="a4cfb1b2e8f7742be1ae3e1bf45c4dd4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cfb1b2e8f7742be1ae3e1bf45c4dd4d">&#9670;&#160;</a></span>m_height</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::m_height</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Altura do componente em pixels. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00199">199</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00369">oosui::Panel::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00456">oosui::Window::adjustToContent()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00395">oosui::Panel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l01095">oosui::Table::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00151">getHeight()</a>, <a class="el" href="oosui_8cpp_source.html#l00098">setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00810">oosui::Input::setSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00192">oosui::Panel::WndProc()</a>.</p>
+
+</div>
+</div>
+<a id="adbd8652709b0f5e758fa34799a780b6e" name="adbd8652709b0f5e758fa34799a780b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbd8652709b0f5e758fa34799a780b6e">&#9670;&#160;</a></span>m_bgColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">COLORREF oosui::Component::m_bgColor = RGB(240, 240, 240)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cor de fundo padrão (<code>RGB(240, 240, 240)</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00200">200</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00506">oosui::Button::Button()</a>, <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00140">getBgColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00130">onCtlColor()</a> e <a class="el" href="oosui_8cpp_source.html#l00103">setBgColor()</a>.</p>
+
+</div>
+</div>
+<a id="a16858b247ab5d8b49dc0285f8d3fdf2d" name="a16858b247ab5d8b49dc0285f8d3fdf2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16858b247ab5d8b49dc0285f8d3fdf2d">&#9670;&#160;</a></span>m_textColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">COLORREF oosui::Component::m_textColor = RGB(0, 0, 0)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cor de texto padrão (<code>RGB(0, 0, 0)</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00201">201</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00141">getTextColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00130">onCtlColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00752">oosui::Input::onCtlColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00111">setTextColor()</a> e <a class="el" href="oosui_8cpp_source.html#l00742">oosui::Input::setTextColor()</a>.</p>
+
+</div>
+</div>
+<a id="a0787d4f0d9eac7038169d9b0cf809cae" name="a0787d4f0d9eac7038169d9b0cf809cae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0787d4f0d9eac7038169d9b0cf809cae">&#9670;&#160;</a></span>m_text</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::wstring oosui::Component::m_text</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Texto ou título principal associado ao componente. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00202">202</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00506">oosui::Button::Button()</a>, <a class="el" href="oosui_8cpp_source.html#l00713">oosui::Input::Input()</a>, <a class="el" href="oosui_8cpp_source.html#l00592">oosui::Label::Label()</a>, <a class="el" href="oosui_8cpp_source.html#l00419">oosui::Window::Window()</a>, <a class="el" href="oosui_8cpp_source.html#l00526">oosui::Button::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00823">oosui::Input::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00624">oosui::Label::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00673">oosui::LinkLabel::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00491">oosui::Window::create()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00781">oosui::Input::getTextW()</a>, <a class="el" href="oosui_8cpp_source.html#l00515">oosui::Button::setLabel()</a>, <a class="el" href="oosui_8cpp_source.html#l00774">oosui::Input::setText()</a>, <a class="el" href="oosui_8cpp_source.html#l00604">oosui::Label::setText()</a> e <a class="el" href="oosui_8cpp_source.html#l00428">oosui::Window::setTitle()</a>.</p>
+
+</div>
+</div>
+<a id="a7e4edd666c5ac12d9fab3c4feccf5d26" name="a7e4edd666c5ac12d9fab3c4feccf5d26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e4edd666c5ac12d9fab3c4feccf5d26">&#9670;&#160;</a></span>m_bgBrush</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HBRUSH oosui::Component::m_bgBrush = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pincel sólido Win32 correspondente a <code>m_bgColor</code>. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00203">203</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00073">Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00082">~Component()</a>, <a class="el" href="oosui_8cpp_source.html#l00145">getBgBrush()</a>, <a class="el" href="oosui_8cpp_source.html#l00130">onCtlColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00103">setBgColor()</a> e <a class="el" href="oosui_8cpp_source.html#l00192">oosui::Panel::WndProc()</a>.</p>
+
+</div>
+</div>
+<a id="a199966d50266ea3c02bb67dcbced299f" name="a199966d50266ea3c02bb67dcbced299f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a199966d50266ea3c02bb67dcbced299f">&#9670;&#160;</a></span>m_fontFamily</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::wstring oosui::Component::m_fontFamily = L&quot;Segoe UI&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Família da fonte utilizada (padrão <code>L"Segoe UI"</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00205">205</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00142">getFontFamily()</a>, <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00570">oosui::Label::updateFont()</a>.</p>
+
+</div>
+</div>
+<a id="a1f8c2e7bc0a9b4322d23c25de96c0b73" name="a1f8c2e7bc0a9b4322d23c25de96c0b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f8c2e7bc0a9b4322d23c25de96c0b73">&#9670;&#160;</a></span>m_fontSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float oosui::Component::m_fontSize = 12.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tamanho da fonte em pontos (padrão <code>12.0f</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00206">206</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00143">getFontSize()</a>, <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00570">oosui::Label::updateFont()</a>.</p>
+
+</div>
+</div>
+<a id="a482360f784f77b71509fadc329037845" name="a482360f784f77b71509fadc329037845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a482360f784f77b71509fadc329037845">&#9670;&#160;</a></span>m_fontStyle</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int oosui::Component::m_fontStyle = Gdiplus::FontStyleRegular</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Estilo da fonte GDI+ (padrão <code>Gdiplus::FontStyleRegular</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00207">207</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00356">oosui::Panel::addComponent()</a>, <a class="el" href="oosui_8cpp_source.html#l00533">oosui::Button::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00635">oosui::Label::draw()</a>, <a class="el" href="oosui_8cpp_source.html#l00144">getFontStyle()</a>, <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>, <a class="el" href="oosui_8cpp_source.html#l00688">oosui::Input::updateFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00570">oosui::Label::updateFont()</a>.</p>
+
+</div>
+</div>
+<a id="ae7181267ea8998a2d9f6448c2815ac95" name="ae7181267ea8998a2d9f6448c2815ac95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7181267ea8998a2d9f6448c2815ac95">&#9670;&#160;</a></span>m_hasCustomBgColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::m_hasCustomBgColor = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a cor de fundo foi definida explicitamente pelo usuário. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00209">209</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00136">hasCustomBgColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00103">setBgColor()</a> e <a class="el" href="oosui_8cpp_source.html#l00731">oosui::Input::setBgColor()</a>.</p>
+
+</div>
+</div>
+<a id="a87aa33dd249095b993f28c73fbc9f706" name="a87aa33dd249095b993f28c73fbc9f706"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87aa33dd249095b993f28c73fbc9f706">&#9670;&#160;</a></span>m_hasCustomTextColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::m_hasCustomTextColor = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a cor do texto foi definida explicitamente pelo usuário. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00210">210</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00137">hasCustomTextColor()</a>, <a class="el" href="oosui_8cpp_source.html#l00111">setTextColor()</a> e <a class="el" href="oosui_8cpp_source.html#l00742">oosui::Input::setTextColor()</a>.</p>
+
+</div>
+</div>
+<a id="a699e2ac8f7e81d8212f0e47623daf7b0" name="a699e2ac8f7e81d8212f0e47623daf7b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a699e2ac8f7e81d8212f0e47623daf7b0">&#9670;&#160;</a></span>m_hasCustomFont</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool oosui::Component::m_hasCustomFont = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica se a fonte foi definida explicitamente pelo usuário. </p>
+
+<p class="definition">Definição na linha <a class="el" href="oosui_8hpp_source.html#l00211">211</a> do arquivo <a class="el" href="oosui_8hpp_source.html">oosui.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="oosui_8cpp_source.html#l00138">hasCustomFont()</a> e <a class="el" href="oosui_8cpp_source.html#l00117">setFont()</a>.</p>
+
+</div>
+</div>
+<hr/>A documentação para essa classe foi gerada a partir dos seguintes arquivos:<ul>
+<li>libsui/include/<a class="el" href="oosui_8hpp_source.html">oosui.hpp</a></li>
+<li>libsui/src/<a class="el" href="oosui_8cpp_source.html">oosui.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespaceoosui.html">oosui</a></li><li class="navelem"><a class="el" href="classoosui_1_1_button.html">Button</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

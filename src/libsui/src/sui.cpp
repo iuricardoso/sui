@@ -1,3 +1,16 @@
+/**
+ * @file sui.cpp
+ * @brief Implementação da ponte (bridge) entre a API C (@ref sui.h) e a camada C++ (@ref oosui.hpp).
+ *
+ * @details
+ * Este arquivo define a representação concreta do tipo opaco @ref SUI_t, a estrutura
+ * auxiliar @ref ButtonContext e o adaptador de callback @ref internal_btn_cb, além
+ * de implementar todas as funções `extern "C"` declaradas em @ref sui.h.
+ *
+ * @see sui.h
+ * @see oosui.hpp
+ */
+
 #include "sui.h"
 #include "oosui.hpp"
 
@@ -7,24 +20,45 @@
 #include <cstdio>
 #include <cstdarg>
 
-/* Estrutura para repassar o callback do bot�o de C++ para C */
+/**
+ * @defgroup sui_c_internal Ponte Interna C -> C++ (sui.cpp)
+ * @brief Estruturas e funções internas que conectam a API C à camada orientada a objetos OOSUI.
+ * @{
+ */
+
+/**
+ * @brief Contexto interno usado para repassar cliques de `oosui::Button` para callbacks em C.
+ *
+ * @details
+ * Como `oosui::Button::ClickCallback` recebe `(Component& sender, void* userData)` e
+ * @ref sui_callback_t recebe apenas `(SUI ui)`, um ponteiro para `ButtonContext` é
+ * passado como `userData` ao botão C++ para recuperar o `SUI`, o `id` e o callback C.
+ */
 struct ButtonContext {
-    SUI ui;
-    int id;
-    sui_callback_t cb;
-    void* user_data; // Armazena o dado de usu�rio passado no registro
+    SUI ui;              ///< Ponteiro para a instância SUI proprietária do botão.
+    int id;              ///< Identificador inteiro do botão registrado pelo usuário.
+    sui_callback_t cb;   ///< Ponteiro para a função callback em C registrada via sui_setcallback().
+    void* user_data;     ///< Dado de usuário associado ao contexto no registro (inicializado como `nullptr` na v0.5).
 };
 
-/* Defini��o interna do tipo opaco SUI_t */
+/**
+ * @brief Definição interna do tipo opaco @ref SUI_t (referenciado como @ref SUI).
+ *
+ * @details
+ * Armazena a janela principal C++, o mapeamento de IDs para componentes, a lista de
+ * contextos de botão para liberação segura ao encerrar e o estado retido do último
+ * callback disparado.
+ */
 struct SUI_t {
-    oosui::Window* window;
-    std::map<int, oosui::Component*> components;
-    std::vector<ButtonContext*> btn_contexts;
+    oosui::Window* window;                       ///< Ponteiro para a janela principal OOSUI gerenciada pela instância SUI.
+    std::map<int, oosui::Component*> components; ///< Mapa que associa IDs inteiros aos componentes Input, Output e Button criados.
+    std::vector<ButtonContext*> btn_contexts;    ///< Lista de contextos de callback alocados para liberação em sui_run().
 
-    // Estado retido do �ltimo callback disparado
-    int last_id;
-    void* last_userdata;
+    int last_id;                                 ///< ID do último botão cujo callback foi disparado (`-1` inicialmente).
+    void* last_userdata;                         ///< Ponteiro `user_data` do último callback disparado (`nullptr` inicialmente).
 };
+
+/** @} */ // fim do grupo sui_c_internal
 
 extern "C" {
 
@@ -57,11 +91,21 @@ void sui_button(SUI ui, int id, const char* label) {
     ui->window->addComponent(btn);
 }
 
-/* Callback interno C++ que aciona o callback em C do usu�rio */
+/**
+ * @ingroup sui_c_internal
+ * @brief Callback adaptador interno C++ que aciona o callback em C do usuário.
+ *
+ * @details
+ * Converte `userData` para `ButtonContext*`, atualiza `last_id` e `last_userdata`
+ * na estrutura @ref SUI_t e invoca `ctx->cb(ctx->ui)`.
+ *
+ * @param sender Referência ao botão (`oosui::Button`) que originou o evento (não utilizado diretamente).
+ * @param userData Ponteiro para o `ButtonContext` associado ao botão clicado.
+ */
 static void internal_btn_cb(oosui::Component& sender, void* userData) {
     ButtonContext* ctx = static_cast<ButtonContext*>(userData);
     if (ctx && ctx->cb) {
-        // Atualiza o estado da estrutura SUI com as propriedades do bot�o que ativou o evento
+        // Atualiza o estado da estrutura SUI com as propriedades do botão que ativou o evento
         ctx->ui->last_id = ctx->id;
         ctx->ui->last_userdata = ctx->user_data;
 
@@ -77,7 +121,7 @@ void sui_setcallback(SUI ui, int id, sui_callback_t cb) {
     oosui::Button* btn = dynamic_cast<oosui::Button*>(comp);
 
     if (btn) {
-        // Agora armazenamos o ponteiro "data" dentro do contexto do bot�o
+        // Agora armazenamos o ponteiro "data" dentro do contexto do botão
         ButtonContext* ctx = new ButtonContext{ui, id, cb, nullptr};
         ui->btn_contexts.push_back(ctx);
         btn->setCallback(internal_btn_cb, ctx);
@@ -98,7 +142,7 @@ void sui_alert(SUI ui, const char* format, ...) {
     va_list args;
     va_start(args, format);
 
-    // Calcula o tamanho necess�rio do buffer
+    // Calcula o tamanho necessário do buffer
     va_list args_copy;
     va_copy(args_copy, args);
     int len = vsnprintf(nullptr, 0, format, args_copy);
@@ -108,10 +152,10 @@ void sui_alert(SUI ui, const char* format, ...) {
         std::vector<char> buffer(len + 1);
         vsnprintf(buffer.data(), len + 1, format, args);
 
-        // Obt�m o HWND da janela principal se a UI for v�lida, sen�o usa NULL
+        // Obtém o HWND da janela principal se a UI for válida, senão usa NULL
         HWND hwnd = (ui && ui->window) ? ui->window->getHWND() : NULL;
 
-        // Chama a fun��o da oosui, utilizando "Alerta" como t�tulo padr�o
+        // Chama a função da oosui, utilizando "Alerta" como título padrão
         oosui::ShowMessage(hwnd, std::string(buffer.data()), "Alerta");
     }
 
@@ -148,7 +192,7 @@ int sui_printf(SUI ui, int id, const char* format, ...) {
         va_list args;
         va_start(args, format);
 
-        // Calcula o tamanho necess�rio do buffer
+        // Calcula o tamanho necessário do buffer
         va_list args_copy;
         va_copy(args_copy, args);
         int len = vsnprintf(nullptr, 0, format, args_copy);
@@ -180,7 +224,7 @@ int sui_run(SUI* ui_ptr) {
         ui->window->runEventLoop();
     }
 
-    // Libera��es de mem�ria ao fechar a janela
+    // Liberações de memória ao fechar a janela
     for (auto const& [id, comp] : ui->components) {
         delete comp;
     }
