@@ -1,0 +1,1621 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>suiTable — Tabelas OO para SUI: Referência da Classe suiTable::ComplexTable</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">suiTable — Tabelas OO para SUI<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Componente orientado a objetos de tabela (AbstractTable, TextTable, ComplexTable, TableColumn)</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Busca" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('classsui_table_1_1_complex_table.html',''); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Membros Públicos</a> &#124;
+<a href="#pro-methods">Membros protegidos</a> &#124;
+<a href="#pro-attribs">Atributos Protegidos</a> &#124;
+<a href="#pri-attribs">Atributos Privados</a> &#124;
+<a href="classsui_table_1_1_complex_table-members.html">Lista de todos os Membros</a>  </div>
+  <div class="headertitle"><div class="title">Referência da Classe suiTable::ComplexTable<div class="ingroups"><a class="el" href="group__suitable__lib.html">Biblioteca suiTable (SUI C++ OO)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tabela avançada cujas colunas são objetos <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> com metadados e validação.  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de hierarquia da classe suiTable::ComplexTable:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classsui_table_1_1_complex_table.png" usemap="#suiTable::ComplexTable_map" alt=""/>
+  <map id="suiTable::ComplexTable_map" name="suiTable::ComplexTable_map">
+<area href="classsui_table_1_1_abstract_table.html" title="Classe base abstrata de tabela integrada diretamente ao oosui::Table da SUI." alt="suiTable::AbstractTable" shape="rect" coords="0,56,144,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Membros Públicos</h2></td></tr>
+<tr class="memitem:af504a03e69f3e7eae867a48fa4baa411" id="r_af504a03e69f3e7eae867a48fa4baa411"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af504a03e69f3e7eae867a48fa4baa411">ComplexTable</a> (int x=0, int y=0, int width=300, int height=120)</td></tr>
+<tr class="memdesc:af504a03e69f3e7eae867a48fa4baa411"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrói uma tabela complexa com dimensões padrão compatíveis com a SUI.  <br /></td></tr>
+<tr class="separator:af504a03e69f3e7eae867a48fa4baa411"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bc1006c14ad37f32bee76e62d6c9820" id="r_a1bc1006c14ad37f32bee76e62d6c9820"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bc1006c14ad37f32bee76e62d6c9820">~ComplexTable</a> ()=default</td></tr>
+<tr class="memdesc:a1bc1006c14ad37f32bee76e62d6c9820"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destrutor virtual padrão.  <br /></td></tr>
+<tr class="separator:a1bc1006c14ad37f32bee76e62d6c9820"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab372f16d13ec566cd4e84aece8838f58" id="r_ab372f16d13ec566cd4e84aece8838f58"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab372f16d13ec566cd4e84aece8838f58">addColumn</a> () override</td></tr>
+<tr class="memdesc:ab372f16d13ec566cd4e84aece8838f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona uma coluna <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> padrão ao final da tabela.  <br /></td></tr>
+<tr class="separator:ab372f16d13ec566cd4e84aece8838f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dcfdbca4f8f7d6d7d57d702c8d92736" id="r_a8dcfdbca4f8f7d6d7d57d702c8d92736"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dcfdbca4f8f7d6d7d57d702c8d92736">addColumn</a> (const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;col)</td></tr>
+<tr class="memdesc:a8dcfdbca4f8f7d6d7d57d702c8d92736"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobrecarga específica: anexa um objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> configurado.  <br /></td></tr>
+<tr class="separator:a8dcfdbca4f8f7d6d7d57d702c8d92736"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a906e16eb37cce16d7e3a7a178656171c" id="r_a906e16eb37cce16d7e3a7a178656171c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a906e16eb37cce16d7e3a7a178656171c">insertColumn</a> (int i) override</td></tr>
+<tr class="memdesc:a906e16eb37cce16d7e3a7a178656171c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere uma coluna <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> padrão na posição <code>i</code>.  <br /></td></tr>
+<tr class="separator:a906e16eb37cce16d7e3a7a178656171c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8a461d455ce31c000e68014b20701d7" id="r_ac8a461d455ce31c000e68014b20701d7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8a461d455ce31c000e68014b20701d7">insertColumn</a> (const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;col, int index=0)</td></tr>
+<tr class="memdesc:ac8a461d455ce31c000e68014b20701d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobrecarga específica: insere um objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> na tabela.  <br /></td></tr>
+<tr class="separator:ac8a461d455ce31c000e68014b20701d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13c8745e17e06a46e77feb5bbd6f621d" id="r_a13c8745e17e06a46e77feb5bbd6f621d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13c8745e17e06a46e77feb5bbd6f621d">removeColumn</a> (int i) override</td></tr>
+<tr class="memdesc:a13c8745e17e06a46e77feb5bbd6f621d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a coluna localizada no índice <code>i</code>.  <br /></td></tr>
+<tr class="separator:a13c8745e17e06a46e77feb5bbd6f621d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a111691f0a60ae6bc38a15b00c0380fb3" id="r_a111691f0a60ae6bc38a15b00c0380fb3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a111691f0a60ae6bc38a15b00c0380fb3">removeColumn</a> (const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;col)</td></tr>
+<tr class="memdesc:a111691f0a60ae6bc38a15b00c0380fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobrecarga específica: localiza e remove a coluna correspondente ao objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a>.  <br /></td></tr>
+<tr class="separator:a111691f0a60ae6bc38a15b00c0380fb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7c3339ed7868e9b4864e6b395d7632c" id="r_ad7c3339ed7868e9b4864e6b395d7632c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7c3339ed7868e9b4864e6b395d7632c">edit</a> (int row, int col, const std::string &amp;value) override</td></tr>
+<tr class="memdesc:ad7c3339ed7868e9b4864e6b395d7632c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e formata <code>value</code> usando o objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> correspondente antes de gravar.  <br /></td></tr>
+<tr class="separator:ad7c3339ed7868e9b4864e6b395d7632c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a730097288041def21d0311a538227737" id="r_a730097288041def21d0311a538227737"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a730097288041def21d0311a538227737">load</a> (const std::string &amp;csv, char delimiter='\0') override</td></tr>
+<tr class="memdesc:a730097288041def21d0311a538227737"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrega CSV garantindo criação de colunas <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> e formatação dos valores válidos.  <br /></td></tr>
+<tr class="separator:a730097288041def21d0311a538227737"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b308e5bca0d5c82736e0febd16e88e1" id="r_a4b308e5bca0d5c82736e0febd16e88e1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b308e5bca0d5c82736e0febd16e88e1">getColumnCount</a> () const override</td></tr>
+<tr class="memdesc:a4b308e5bca0d5c82736e0febd16e88e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade de colunas.  <br /></td></tr>
+<tr class="separator:a4b308e5bca0d5c82736e0febd16e88e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7e9a7989b6513150a6b5761083b7869" id="r_ae7e9a7989b6513150a6b5761083b7869"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7e9a7989b6513150a6b5761083b7869">getColumnTitle</a> (int col) const override</td></tr>
+<tr class="memdesc:ae7e9a7989b6513150a6b5761083b7869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o título da coluna <code>col</code>.  <br /></td></tr>
+<tr class="separator:ae7e9a7989b6513150a6b5761083b7869"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ad086cf1e05e4c0fae516bb85af935c" id="r_a2ad086cf1e05e4c0fae516bb85af935c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ad086cf1e05e4c0fae516bb85af935c">getTableType</a> () const override</td></tr>
+<tr class="memdesc:a2ad086cf1e05e4c0fae516bb85af935c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna <code>"ComplexTable"</code>.  <br /></td></tr>
+<tr class="separator:a2ad086cf1e05e4c0fae516bb85af935c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadb8dd91d8ebeff69e0b9782f1810132" id="r_aadb8dd91d8ebeff69e0b9782f1810132"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadb8dd91d8ebeff69e0b9782f1810132">getColumn</a> (int col) const</td></tr>
+<tr class="memdesc:aadb8dd91d8ebeff69e0b9782f1810132"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acesso constante ao objeto <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> de índice <code>col</code>.  <br /></td></tr>
+<tr class="separator:aadb8dd91d8ebeff69e0b9782f1810132"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3477456fa4e6e3192b5e21ec8d6526f6" id="r_a3477456fa4e6e3192b5e21ec8d6526f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3477456fa4e6e3192b5e21ec8d6526f6">getColumn</a> (int col)</td></tr>
+<tr class="memdesc:a3477456fa4e6e3192b5e21ec8d6526f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acesso mutável ao objeto <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> de índice <code>col</code>.  <br /></td></tr>
+<tr class="separator:a3477456fa4e6e3192b5e21ec8d6526f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf6d84de11dd646c02e2671a956456fb" id="r_aaf6d84de11dd646c02e2671a956456fb"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf6d84de11dd646c02e2671a956456fb">edit</a> (int row, int col)</td></tr>
+<tr class="memdesc:aaf6d84de11dd646c02e2671a956456fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abre uma janela simples da própria SUI para editar interativamente a célula <code>(row, col)</code>.  <br /></td></tr>
+<tr class="separator:aaf6d84de11dd646c02e2671a956456fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Controle de Estado e Edição</div></td></tr>
+<tr class="memitem:aa90854283d7648da7420aaf4d69f3bd8" id="r_aa90854283d7648da7420aaf4d69f3bd8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#aa90854283d7648da7420aaf4d69f3bd8">getReadOnly</a> () const</td></tr>
+<tr class="memdesc:aa90854283d7648da7420aaf4d69f3bd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna <code>true</code> se a tabela estiver bloqueada apenas para leitura.  <br /></td></tr>
+<tr class="separator:aa90854283d7648da7420aaf4d69f3bd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40fcf625d345a5b84234b5e1276ea490" id="r_a40fcf625d345a5b84234b5e1276ea490"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a40fcf625d345a5b84234b5e1276ea490">setReadOnly</a> (bool readOnly)</td></tr>
+<tr class="memdesc:a40fcf625d345a5b84234b5e1276ea490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bloqueia (<code>true</code>) ou libera (<code>false</code>) a edição de células da tabela.  <br /></td></tr>
+<tr class="separator:a40fcf625d345a5b84234b5e1276ea490"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ae15b3cf97b4e518d24e67f55613d8d" id="r_a5ae15b3cf97b4e518d24e67f55613d8d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a5ae15b3cf97b4e518d24e67f55613d8d">selectLine</a> (int i)</td></tr>
+<tr class="memdesc:a5ae15b3cf97b4e518d24e67f55613d8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seleciona e destaca visualmente a linha <code>i</code> na interface gráfica SUI.  <br /></td></tr>
+<tr class="separator:a5ae15b3cf97b4e518d24e67f55613d8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae72f147d714a7a701af5e7e9f3465a7" id="r_aae72f147d714a7a701af5e7e9f3465a7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#aae72f147d714a7a701af5e7e9f3465a7">getSelectedLine</a> () const</td></tr>
+<tr class="memdesc:aae72f147d714a7a701af5e7e9f3465a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o índice da última linha selecionada (<code>-1</code> se nenhuma).  <br /></td></tr>
+<tr class="separator:aae72f147d714a7a701af5e7e9f3465a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Manipulação de Linhas</div></td></tr>
+<tr class="memitem:a40f7cf4dead8f5a35d0f793d140b3f28" id="r_a40f7cf4dead8f5a35d0f793d140b3f28"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a40f7cf4dead8f5a35d0f793d140b3f28">addLine</a> ()</td></tr>
+<tr class="memdesc:a40f7cf4dead8f5a35d0f793d140b3f28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adiciona uma nova linha vazia ao final da tabela.  <br /></td></tr>
+<tr class="separator:a40f7cf4dead8f5a35d0f793d140b3f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4f7e4ec4498918ec28618113dd9d60e" id="r_af4f7e4ec4498918ec28618113dd9d60e"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#af4f7e4ec4498918ec28618113dd9d60e">insertLine</a> (int i)</td></tr>
+<tr class="memdesc:af4f7e4ec4498918ec28618113dd9d60e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insere uma nova linha vazia na posição <code>i</code>, deslocando as seguintes para baixo.  <br /></td></tr>
+<tr class="separator:af4f7e4ec4498918ec28618113dd9d60e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1533c025b5d381c35966e8e043f752e5" id="r_a1533c025b5d381c35966e8e043f752e5"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a1533c025b5d381c35966e8e043f752e5">removeLine</a> (int i)</td></tr>
+<tr class="memdesc:a1533c025b5d381c35966e8e043f752e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a linha de índice <code>i</code> e reorganiza os índices restantes.  <br /></td></tr>
+<tr class="separator:a1533c025b5d381c35966e8e043f752e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Serialização e Persistência CSV</div></td></tr>
+<tr class="memitem:a45f8c962b4260f66c5d3dfc8b14dbaaa" id="r_a45f8c962b4260f66c5d3dfc8b14dbaaa"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a45f8c962b4260f66c5d3dfc8b14dbaaa">convertToString</a> (char delimiter=',', bool includeHeaders=false) const</td></tr>
+<tr class="memdesc:a45f8c962b4260f66c5d3dfc8b14dbaaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exporta todas as células atuais da tabela como uma string CSV.  <br /></td></tr>
+<tr class="separator:a45f8c962b4260f66c5d3dfc8b14dbaaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Consultas e Integração com SUI</div></td></tr>
+<tr class="memitem:a7de13a0a7bc8226a46d4f227bdae62dd" id="r_a7de13a0a7bc8226a46d4f227bdae62dd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a7de13a0a7bc8226a46d4f227bdae62dd">getLineCount</a> () const</td></tr>
+<tr class="memdesc:a7de13a0a7bc8226a46d4f227bdae62dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a quantidade atual de linhas.  <br /></td></tr>
+<tr class="separator:a7de13a0a7bc8226a46d4f227bdae62dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c53768cfaf191a64398878e48621032" id="r_a1c53768cfaf191a64398878e48621032"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a1c53768cfaf191a64398878e48621032">getCellValue</a> (int row, int col) const</td></tr>
+<tr class="memdesc:a1c53768cfaf191a64398878e48621032"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o conteúdo textual da célula <code>(row, col)</code>.  <br /></td></tr>
+<tr class="separator:a1c53768cfaf191a64398878e48621032"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1617df936294e5181d56451632cae5e8" id="r_a1617df936294e5181d56451632cae5e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a1617df936294e5181d56451632cae5e8">create</a> (HWND parentHwnd, int id) override</td></tr>
+<tr class="memdesc:a1617df936294e5181d56451632cae5e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria o <code>oosui::Table</code> subjacente dentro do painel/janela SUI pai.  <br /></td></tr>
+<tr class="separator:a1617df936294e5181d56451632cae5e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcd68233cecaea8abab8ddd6350f1962" id="r_afcd68233cecaea8abab8ddd6350f1962"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#afcd68233cecaea8abab8ddd6350f1962">setPosition</a> (int x, int y) override</td></tr>
+<tr class="memdesc:afcd68233cecaea8abab8ddd6350f1962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reposiciona o componente e o <code>oosui::Table</code> interno.  <br /></td></tr>
+<tr class="separator:afcd68233cecaea8abab8ddd6350f1962"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7d44877383fd8450d08874ea4336e7f" id="r_af7d44877383fd8450d08874ea4336e7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#af7d44877383fd8450d08874ea4336e7f">setSize</a> (int width, int height) override</td></tr>
+<tr class="memdesc:af7d44877383fd8450d08874ea4336e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redimensiona o componente e o <code>oosui::Table</code> interno.  <br /></td></tr>
+<tr class="separator:af7d44877383fd8450d08874ea4336e7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Membros protegidos</h2></td></tr>
+<tr class="memitem:ab22d154fb94eae81a003fba9811cd62f" id="r_ab22d154fb94eae81a003fba9811cd62f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab22d154fb94eae81a003fba9811cd62f">canEditCell</a> (int row, int col) const override</td></tr>
+<tr class="memdesc:ab22d154fb94eae81a003fba9811cd62f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica bloqueio global e bloqueio individual de <code>m_columns[col]</code>.  <br /></td></tr>
+<tr class="separator:ab22d154fb94eae81a003fba9811cd62f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6628148b3034d2bacc0b4a7405591d20" id="r_a6628148b3034d2bacc0b4a7405591d20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a6628148b3034d2bacc0b4a7405591d20">syncCellToView</a> (int row, int col)</td></tr>
+<tr class="memdesc:a6628148b3034d2bacc0b4a7405591d20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sincroniza uma célula específica com o <code>oosui::Table</code> interno.  <br /></td></tr>
+<tr class="separator:a6628148b3034d2bacc0b4a7405591d20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf84b0eab9b4f78ffd3e6c44852ef2e8" id="r_adf84b0eab9b4f78ffd3e6c44852ef2e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#adf84b0eab9b4f78ffd3e6c44852ef2e8">syncAllToView</a> ()</td></tr>
+<tr class="memdesc:adf84b0eab9b4f78ffd3e6c44852ef2e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstrói cabeçalhos, linhas e células no <code>oosui::Table</code> interno.  <br /></td></tr>
+<tr class="separator:adf84b0eab9b4f78ffd3e6c44852ef2e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Atributos Protegidos</h2></td></tr>
+<tr class="memitem:aa4687c948e9b32b0fac8e2b0e574f541" id="r_aa4687c948e9b32b0fac8e2b0e574f541"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#aa4687c948e9b32b0fac8e2b0e574f541">m_readOnly</a> = false</td></tr>
+<tr class="memdesc:aa4687c948e9b32b0fac8e2b0e574f541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estado global de permissão de escrita (<code>true</code> = somente leitura).  <br /></td></tr>
+<tr class="separator:aa4687c948e9b32b0fac8e2b0e574f541"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a948a41855789b09330c0cf11668603c4" id="r_a948a41855789b09330c0cf11668603c4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a948a41855789b09330c0cf11668603c4">m_selectedLine</a> = -1</td></tr>
+<tr class="memdesc:a948a41855789b09330c0cf11668603c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Índice da linha selecionada (<code>-1</code> se nenhuma).  <br /></td></tr>
+<tr class="separator:a948a41855789b09330c0cf11668603c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a759d9fafb7545ba1bb9ed2735776791a" id="r_a759d9fafb7545ba1bb9ed2735776791a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a759d9fafb7545ba1bb9ed2735776791a">m_cells</a></td></tr>
+<tr class="memdesc:a759d9fafb7545ba1bb9ed2735776791a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matriz lógica das células (<code>linhas</code> x <code>colunas</code>).  <br /></td></tr>
+<tr class="separator:a759d9fafb7545ba1bb9ed2735776791a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a5cc540a9e033af7ac8d66bcce63a30" id="r_a9a5cc540a9e033af7ac8d66bcce63a30"><td class="memItemLeft" align="right" valign="top">oosui::Table *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsui_table_1_1_abstract_table.html#a9a5cc540a9e033af7ac8d66bcce63a30">m_view</a> = nullptr</td></tr>
+<tr class="memdesc:a9a5cc540a9e033af7ac8d66bcce63a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Componente <code>oosui::Table</code> da SUI responsável pela visualização.  <br /></td></tr>
+<tr class="separator:a9a5cc540a9e033af7ac8d66bcce63a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Atributos Privados</h2></td></tr>
+<tr class="memitem:a9ca3e6e196493615d22557ce72636de4" id="r_a9ca3e6e196493615d22557ce72636de4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ca3e6e196493615d22557ce72636de4">m_columns</a></td></tr>
+<tr class="memdesc:a9ca3e6e196493615d22557ce72636de4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colunas encapsuladas como objetos <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code>.  <br /></td></tr>
+<tr class="separator:a9ca3e6e196493615d22557ce72636de4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Tabela avançada cujas colunas são objetos <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> com metadados e validação. </p>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="suitable_demo_8cpp-example.html#_a5">suitable_demo.cpp</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00387">387</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+</div><h2 class="groupheader">Construtores e Destrutores</h2>
+<a id="af504a03e69f3e7eae867a48fa4baa411" name="af504a03e69f3e7eae867a48fa4baa411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af504a03e69f3e7eae867a48fa4baa411">&#9670;&#160;</a></span>ComplexTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">suiTable::ComplexTable::ComplexTable </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span><span class="paramdefsep"> = </span><span class="paramdefval">300</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span><span class="paramdefsep"> = </span><span class="paramdefval">120</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrói uma tabela complexa com dimensões padrão compatíveis com a SUI. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Posição X (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">y</td><td>Posição Y (padrão <code>0</code>). </td></tr>
+    <tr><td class="paramname">width</td><td>Largura (padrão <code>300</code>). </td></tr>
+    <tr><td class="paramname">height</td><td>Altura (padrão <code>120</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00585">585</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00316">suiTable::AbstractTable::AbstractTable()</a>.</p>
+
+</div>
+</div>
+<a id="a1bc1006c14ad37f32bee76e62d6c9820" name="a1bc1006c14ad37f32bee76e62d6c9820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bc1006c14ad37f32bee76e62d6c9820">&#9670;&#160;</a></span>~ComplexTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual suiTable::ComplexTable::~ComplexTable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destrutor virtual padrão. </p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00367">suiTable::AbstractTable::edit()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentação das funções</h2>
+<a id="ab372f16d13ec566cd4e84aece8838f58" name="ab372f16d13ec566cd4e84aece8838f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab372f16d13ec566cd4e84aece8838f58">&#9670;&#160;</a></span>addColumn() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::addColumn </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adiciona uma coluna <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> padrão ao final da tabela. </p>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#ab2d9b08b090ceca24cb334bc8a136e4f">suiTable::AbstractTable</a>.</p>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="suitable_demo_8cpp-example.html#a9">suitable_demo.cpp</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00594">594</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00594">addColumn()</a> e <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00594">addColumn()</a> e <a class="el" href="suitable_8cpp_source.html#l00666">load()</a>.</p>
+
+</div>
+</div>
+<a id="a8dcfdbca4f8f7d6d7d57d702c8d92736" name="a8dcfdbca4f8f7d6d7d57d702c8d92736"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dcfdbca4f8f7d6d7d57d702c8d92736">&#9670;&#160;</a></span>addColumn() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::addColumn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sobrecarga específica: anexa um objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> configurado. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Objeto coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00598">598</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00602">insertColumn()</a> e <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+</div>
+</div>
+<a id="a40f7cf4dead8f5a35d0f793d140b3f28" name="a40f7cf4dead8f5a35d0f793d140b3f28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40f7cf4dead8f5a35d0f793d140b3f28">&#9670;&#160;</a></span>addLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::addLine </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adiciona uma nova linha vazia ao final da tabela. </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00395">395</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a> e <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>.</p>
+
+</div>
+</div>
+<a id="ab22d154fb94eae81a003fba9811cd62f" name="ab22d154fb94eae81a003fba9811cd62f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22d154fb94eae81a003fba9811cd62f">&#9670;&#160;</a></span>canEditCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool suiTable::ComplexTable::canEditCell </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica bloqueio global e bloqueio individual de <code>m_columns[col]</code>. </p>
+
+<p>Reimplementa <a class="el" href="classsui_table_1_1_abstract_table.html#a5d3e7c014c4b9fff95bf27642b90587c">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00588">588</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00325">suiTable::AbstractTable::canEditCell()</a> e <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00653">edit()</a>.</p>
+
+</div>
+</div>
+<a id="a45f8c962b4260f66c5d3dfc8b14dbaaa" name="a45f8c962b4260f66c5d3dfc8b14dbaaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45f8c962b4260f66c5d3dfc8b14dbaaa">&#9670;&#160;</a></span>convertToString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string suiTable::AbstractTable::convertToString </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>delimiter</em></span><span class="paramdefsep"> = </span><span class="paramdefval">','</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>includeHeaders</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Exporta todas as células atuais da tabela como uma string CSV. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">delimiter</td><td>Separador de campos (vírgula por padrão). </td></tr>
+    <tr><td class="paramname">includeHeaders</td><td>Se <code>true</code>, inclui uma linha inicial com os títulos das colunas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Conteúdo formatado em CSV. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00460">460</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">getColumnCount()</a>, <a class="el" href="classsui_table_1_1_abstract_table.html#a87965a88bf94a2932c82b7f583ab8cb4">getColumnTitle()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a> e <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>.</p>
+
+</div>
+</div>
+<a id="a1617df936294e5181d56451632cae5e8" name="a1617df936294e5181d56451632cae5e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1617df936294e5181d56451632cae5e8">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::create </td>
+          <td>(</td>
+          <td class="paramtype">HWND</td>          <td class="paramname"><span class="paramname"><em>parentHwnd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cria o <code>oosui::Table</code> subjacente dentro do painel/janela SUI pai. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parentHwnd</td><td>Pai Win32.</td></tr>
+    <tr><td class="paramname">id</td><td>ID do controle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00493">493</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a>.</p>
+
+</div>
+</div>
+<a id="aaf6d84de11dd646c02e2671a956456fb" name="aaf6d84de11dd646c02e2671a956456fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf6d84de11dd646c02e2671a956456fb">&#9670;&#160;</a></span>edit() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool suiTable::AbstractTable::edit </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Abre uma janela simples da própria SUI para editar interativamente a célula <code>(row, col)</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Índice da linha. </td></tr>
+    <tr><td class="paramname">col</td><td>Índice da coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a edição foi confirmada e aplicada; <code>false</code> se bloqueada, cancelada ou inválida. </dd></dl>
+
+<p>Reimplementa <a class="el" href="classsui_table_1_1_abstract_table.html#aaf6d84de11dd646c02e2671a956456fb">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00225">225</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad7c3339ed7868e9b4864e6b395d7632c" name="ad7c3339ed7868e9b4864e6b395d7632c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7c3339ed7868e9b4864e6b395d7632c">&#9670;&#160;</a></span>edit() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool suiTable::ComplexTable::edit </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Valida e formata <code>value</code> usando o objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> correspondente antes de gravar. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Linha. </td></tr>
+    <tr><td class="paramname">col</td><td>Coluna. </td></tr>
+    <tr><td class="paramname">value</td><td>Texto candidato. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se válido e gravado; <code>false</code> caso contrário. </dd></dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#ab34944a1a8320c7f0c49e482d37005ec">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00653">653</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00588">canEditCell()</a>, <a class="el" href="suitable_8cpp_source.html#l00281">suiTable::TableColumn::format()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">suiTable::AbstractTable::m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>, <a class="el" href="suitable_8cpp_source.html#l00329">suiTable::AbstractTable::syncCellToView()</a> e <a class="el" href="suitable_8cpp_source.html#l00249">suiTable::TableColumn::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a1c53768cfaf191a64398878e48621032" name="a1c53768cfaf191a64398878e48621032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c53768cfaf191a64398878e48621032">&#9670;&#160;</a></span>getCellValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string suiTable::AbstractTable::getCellValue </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o conteúdo textual da célula <code>(row, col)</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Linha.</td></tr>
+    <tr><td class="paramname">col</td><td>Coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Texto da célula. </dd></dl>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="suitable_demo_8cpp-example.html#a3">suitable_demo.cpp</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00486">486</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">getColumnCount()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a> e <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>.</p>
+
+</div>
+</div>
+<a id="a3477456fa4e6e3192b5e21ec8d6526f6" name="a3477456fa4e6e3192b5e21ec8d6526f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3477456fa4e6e3192b5e21ec8d6526f6">&#9670;&#160;</a></span>getColumn() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp; suiTable::ComplexTable::getColumn </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Acesso mutável ao objeto <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> de índice <code>col</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Índice. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Referência mutável. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00714">714</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+</div>
+</div>
+<a id="aadb8dd91d8ebeff69e0b9782f1810132" name="aadb8dd91d8ebeff69e0b9782f1810132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadb8dd91d8ebeff69e0b9782f1810132">&#9670;&#160;</a></span>getColumn() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp; suiTable::ComplexTable::getColumn </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Acesso constante ao objeto <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> de índice <code>col</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Índice. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Referência constante. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00710">710</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+</div>
+</div>
+<a id="a4b308e5bca0d5c82736e0febd16e88e1" name="a4b308e5bca0d5c82736e0febd16e88e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b308e5bca0d5c82736e0febd16e88e1">&#9670;&#160;</a></span>getColumnCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int suiTable::ComplexTable::getColumnCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade de colunas. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Número de colunas. </dd></dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00697">697</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+</div>
+</div>
+<a id="ae7e9a7989b6513150a6b5761083b7869" name="ae7e9a7989b6513150a6b5761083b7869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7e9a7989b6513150a6b5761083b7869">&#9670;&#160;</a></span>getColumnTitle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string suiTable::ComplexTable::getColumnTitle </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o título da coluna <code>col</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Índice da coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Título. </dd></dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#a87965a88bf94a2932c82b7f583ab8cb4">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00701">701</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+</div>
+</div>
+<a id="a7de13a0a7bc8226a46d4f227bdae62dd" name="a7de13a0a7bc8226a46d4f227bdae62dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7de13a0a7bc8226a46d4f227bdae62dd">&#9670;&#160;</a></span>getLineCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int suiTable::AbstractTable::getLineCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna a quantidade atual de linhas. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Número de linhas. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00484">484</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00395">addLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00325">canEditCell()</a>, <a class="el" href="suitable_8cpp_source.html#l00460">convertToString()</a>, <a class="el" href="suitable_8cpp_source.html#l00486">getCellValue()</a>, <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00415">removeLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00382">selectLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a> e <a class="el" href="suitable_8cpp_source.html#l00329">syncCellToView()</a>.</p>
+
+</div>
+</div>
+<a id="aa90854283d7648da7420aaf4d69f3bd8" name="aa90854283d7648da7420aaf4d69f3bd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa90854283d7648da7420aaf4d69f3bd8">&#9670;&#160;</a></span>getReadOnly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool suiTable::AbstractTable::getReadOnly </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna <code>true</code> se a tabela estiver bloqueada apenas para leitura. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Estado <code>readOnly</code>. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00363">363</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00175">m_readOnly</a>.</p>
+
+</div>
+</div>
+<a id="aae72f147d714a7a701af5e7e9f3465a7" name="aae72f147d714a7a701af5e7e9f3465a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae72f147d714a7a701af5e7e9f3465a7">&#9670;&#160;</a></span>getSelectedLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int suiTable::AbstractTable::getSelectedLine </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o índice da última linha selecionada (<code>-1</code> se nenhuma). </p>
+<dl class="section return"><dt>Retorna</dt><dd>Índice da linha. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00393">393</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00176">m_selectedLine</a>.</p>
+
+</div>
+</div>
+<a id="a2ad086cf1e05e4c0fae516bb85af935c" name="a2ad086cf1e05e4c0fae516bb85af935c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ad086cf1e05e4c0fae516bb85af935c">&#9670;&#160;</a></span>getTableType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string suiTable::ComplexTable::getTableType </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna <code>"ComplexTable"</code>. </p>
+<dl class="section return"><dt>Retorna</dt><dd>Nome do tipo concreto. </dd></dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#a0aac04c0ac0cad9d1c8a6e6b9865d9d5">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00706">706</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac8a461d455ce31c000e68014b20701d7" name="ac8a461d455ce31c000e68014b20701d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a461d455ce31c000e68014b20701d7">&#9670;&#160;</a></span>insertColumn() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::insertColumn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>col</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sobrecarga específica: insere um objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a> na tabela. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Objeto coluna.</td></tr>
+    <tr><td class="paramname">index</td><td>Índice (padrão <code>0</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00606">606</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00177">suiTable::AbstractTable::m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>, <a class="el" href="suitable_8hpp_source.html#l00178">suiTable::AbstractTable::m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">suiTable::AbstractTable::syncAllToView()</a>.</p>
+
+</div>
+</div>
+<a id="a906e16eb37cce16d7e3a7a178656171c" name="a906e16eb37cce16d7e3a7a178656171c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a906e16eb37cce16d7e3a7a178656171c">&#9670;&#160;</a></span>insertColumn() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::insertColumn </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Insere uma coluna <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> padrão na posição <code>i</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice de inserção. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#a6d2cab1971640c44941655c4e13f1202">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00602">602</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00602">insertColumn()</a> e <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00598">addColumn()</a> e <a class="el" href="suitable_8cpp_source.html#l00602">insertColumn()</a>.</p>
+
+</div>
+</div>
+<a id="af4f7e4ec4498918ec28618113dd9d60e" name="af4f7e4ec4498918ec28618113dd9d60e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4f7e4ec4498918ec28618113dd9d60e">&#9670;&#160;</a></span>insertLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::insertLine </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Insere uma nova linha vazia na posição <code>i</code>, deslocando as seguintes para baixo. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice de inserção. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00399">399</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">getColumnCount()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00176">m_selectedLine</a>, <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00395">addLine()</a>.</p>
+
+</div>
+</div>
+<a id="a730097288041def21d0311a538227737" name="a730097288041def21d0311a538227737"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a730097288041def21d0311a538227737">&#9670;&#160;</a></span>load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::load </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>csv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>delimiter</em></span><span class="paramdefsep"> = </span><span class="paramdefval">'\0'</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Carrega CSV garantindo criação de colunas <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code> e formatação dos valores válidos. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">csv</td><td>Texto CSV.</td></tr>
+    <tr><td class="paramname">delimiter</td><td>Separador. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplementa <a class="el" href="classsui_table_1_1_abstract_table.html#a541803ed84117e4d23d98c8e7bfefb59">suiTable::AbstractTable</a>.</p>
+<dl class="section examples"><dt>Exemplos</dt><dd><a class="el" href="suitable_demo_8cpp-example.html#a10">suitable_demo.cpp</a>.</dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00666">666</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00594">addColumn()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">suiTable::AbstractTable::m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>, <a class="el" href="suitable_8hpp_source.html#l00176">suiTable::AbstractTable::m_selectedLine</a>, <a class="el" href="suitable_8hpp_source.html#l00178">suiTable::AbstractTable::m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">suiTable::AbstractTable::syncAllToView()</a>.</p>
+
+</div>
+</div>
+<a id="a111691f0a60ae6bc38a15b00c0380fb3" name="a111691f0a60ae6bc38a15b00c0380fb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a111691f0a60ae6bc38a15b00c0380fb3">&#9670;&#160;</a></span>removeColumn() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::removeColumn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sobrecarga específica: localiza e remove a coluna correspondente ao objeto <a class="el" href="classsui_table_1_1_table_column.html">suiTable::TableColumn</a>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">col</td><td>Referência à coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00638">638</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00217">suiTable::TableColumn::getTitle()</a>, <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a> e <a class="el" href="suitable_8cpp_source.html#l00622">removeColumn()</a>.</p>
+
+</div>
+</div>
+<a id="a13c8745e17e06a46e77feb5bbd6f621d" name="a13c8745e17e06a46e77feb5bbd6f621d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13c8745e17e06a46e77feb5bbd6f621d">&#9670;&#160;</a></span>removeColumn() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::ComplexTable::removeColumn </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove a coluna localizada no índice <code>i</code>. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice da coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classsui_table_1_1_abstract_table.html#aa4f926de83fb754af9630be1f44e71f0">suiTable::AbstractTable</a>.</p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00622">622</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00177">suiTable::AbstractTable::m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00389">m_columns</a>, <a class="el" href="suitable_8hpp_source.html#l00178">suiTable::AbstractTable::m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">suiTable::AbstractTable::syncAllToView()</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00638">removeColumn()</a>.</p>
+
+</div>
+</div>
+<a id="a1533c025b5d381c35966e8e043f752e5" name="a1533c025b5d381c35966e8e043f752e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1533c025b5d381c35966e8e043f752e5">&#9670;&#160;</a></span>removeLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::removeLine </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove a linha de índice <code>i</code> e reorganiza os índices restantes. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice da linha. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00415">415</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00176">m_selectedLine</a>, <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a> e <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a>.</p>
+
+</div>
+</div>
+<a id="a5ae15b3cf97b4e518d24e67f55613d8d" name="a5ae15b3cf97b4e518d24e67f55613d8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ae15b3cf97b4e518d24e67f55613d8d">&#9670;&#160;</a></span>selectLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::selectLine </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seleciona e destaca visualmente a linha <code>i</code> na interface gráfica SUI. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice da linha (<code>0..<a class="el" href="classsui_table_1_1_abstract_table.html#a7de13a0a7bc8226a46d4f227bdae62dd" title="Retorna a quantidade atual de linhas.">getLineCount()</a>-1</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00382">382</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8hpp_source.html#l00176">m_selectedLine</a> e <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a>.</p>
+
+</div>
+</div>
+<a id="afcd68233cecaea8abab8ddd6350f1962" name="afcd68233cecaea8abab8ddd6350f1962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcd68233cecaea8abab8ddd6350f1962">&#9670;&#160;</a></span>setPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::setPosition </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reposiciona o componente e o <code>oosui::Table</code> interno. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Posição X.</td></tr>
+    <tr><td class="paramname">y</td><td>Posição Y. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00502">502</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a>.</p>
+
+</div>
+</div>
+<a id="a40fcf625d345a5b84234b5e1276ea490" name="a40fcf625d345a5b84234b5e1276ea490"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40fcf625d345a5b84234b5e1276ea490">&#9670;&#160;</a></span>setReadOnly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::setReadOnly </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>readOnly</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bloqueia (<code>true</code>) ou libera (<code>false</code>) a edição de células da tabela. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">readOnly</td><td>Novo estado. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00365">365</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00175">m_readOnly</a>.</p>
+
+</div>
+</div>
+<a id="af7d44877383fd8450d08874ea4336e7f" name="af7d44877383fd8450d08874ea4336e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7d44877383fd8450d08874ea4336e7f">&#9670;&#160;</a></span>setSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::setSize </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Redimensiona o componente e o <code>oosui::Table</code> interno. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>Largura.</td></tr>
+    <tr><td class="paramname">height</td><td>Altura. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00508">508</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a>.</p>
+
+</div>
+</div>
+<a id="adf84b0eab9b4f78ffd3e6c44852ef2e8" name="adf84b0eab9b4f78ffd3e6c44852ef2e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf84b0eab9b4f78ffd3e6c44852ef2e8">&#9670;&#160;</a></span>syncAllToView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::syncAllToView </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reconstrói cabeçalhos, linhas e células no <code>oosui::Table</code> interno. </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00335">335</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">getColumnCount()</a>, <a class="el" href="classsui_table_1_1_abstract_table.html#a87965a88bf94a2932c82b7f583ab8cb4">getColumnTitle()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a>, <a class="el" href="suitable_8hpp_source.html#l00176">m_selectedLine</a> e <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00521">suiTable::TextTable::addColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00493">create()</a>, <a class="el" href="suitable_8cpp_source.html#l00606">suiTable::ComplexTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00531">suiTable::TextTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00432">load()</a>, <a class="el" href="suitable_8cpp_source.html#l00666">suiTable::ComplexTable::load()</a>, <a class="el" href="suitable_8cpp_source.html#l00622">suiTable::ComplexTable::removeColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00548">suiTable::TextTable::removeColumn()</a> e <a class="el" href="suitable_8cpp_source.html#l00415">removeLine()</a>.</p>
+
+</div>
+</div>
+<a id="a6628148b3034d2bacc0b4a7405591d20" name="a6628148b3034d2bacc0b4a7405591d20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6628148b3034d2bacc0b4a7405591d20">&#9670;&#160;</a></span>syncCellToView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void suiTable::AbstractTable::syncCellToView </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sincroniza uma célula específica com o <code>oosui::Table</code> interno. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Linha.</td></tr>
+    <tr><td class="paramname">col</td><td>Coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8cpp_source.html#l00329">329</a> do arquivo <a class="el" href="suitable_8cpp_source.html">suitable.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="classsui_table_1_1_abstract_table.html#af2c2cf5399c25179616088873172c01f">getColumnCount()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8hpp_source.html#l00177">m_cells</a> e <a class="el" href="suitable_8hpp_source.html#l00178">m_view</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00653">suiTable::ComplexTable::edit()</a> e <a class="el" href="suitable_8cpp_source.html#l00564">suiTable::TextTable::edit()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Atributos</h2>
+<a id="a759d9fafb7545ba1bb9ed2735776791a" name="a759d9fafb7545ba1bb9ed2735776791a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a759d9fafb7545ba1bb9ed2735776791a">&#9670;&#160;</a></span>m_cells</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::vector&lt;std::string&gt; &gt; suiTable::AbstractTable::m_cells</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Matriz lógica das células (<code>linhas</code> x <code>colunas</code>). </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00177">177</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00521">suiTable::TextTable::addColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00460">convertToString()</a>, <a class="el" href="suitable_8cpp_source.html#l00367">edit()</a>, <a class="el" href="suitable_8cpp_source.html#l00653">suiTable::ComplexTable::edit()</a>, <a class="el" href="suitable_8cpp_source.html#l00564">suiTable::TextTable::edit()</a>, <a class="el" href="suitable_8cpp_source.html#l00486">getCellValue()</a>, <a class="el" href="suitable_8cpp_source.html#l00484">getLineCount()</a>, <a class="el" href="suitable_8cpp_source.html#l00606">suiTable::ComplexTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00531">suiTable::TextTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00432">load()</a>, <a class="el" href="suitable_8cpp_source.html#l00666">suiTable::ComplexTable::load()</a>, <a class="el" href="suitable_8cpp_source.html#l00622">suiTable::ComplexTable::removeColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00548">suiTable::TextTable::removeColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00415">removeLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a> e <a class="el" href="suitable_8cpp_source.html#l00329">syncCellToView()</a>.</p>
+
+</div>
+</div>
+<a id="a9ca3e6e196493615d22557ce72636de4" name="a9ca3e6e196493615d22557ce72636de4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ca3e6e196493615d22557ce72636de4">&#9670;&#160;</a></span>m_columns</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="classsui_table_1_1_table_column.html">TableColumn</a>&gt; suiTable::ComplexTable::m_columns</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Colunas encapsuladas como objetos <code><a class="el" href="classsui_table_1_1_table_column.html" title="Representa uma coluna individual configurável dentro de suiTable::ComplexTable.">TableColumn</a></code>. </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00389">389</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00594">addColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00598">addColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00588">canEditCell()</a>, <a class="el" href="suitable_8cpp_source.html#l00653">edit()</a>, <a class="el" href="suitable_8cpp_source.html#l00714">getColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00710">getColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00697">getColumnCount()</a>, <a class="el" href="suitable_8cpp_source.html#l00701">getColumnTitle()</a>, <a class="el" href="suitable_8cpp_source.html#l00606">insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00602">insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00666">load()</a>, <a class="el" href="suitable_8cpp_source.html#l00638">removeColumn()</a> e <a class="el" href="suitable_8cpp_source.html#l00622">removeColumn()</a>.</p>
+
+</div>
+</div>
+<a id="aa4687c948e9b32b0fac8e2b0e574f541" name="aa4687c948e9b32b0fac8e2b0e574f541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4687c948e9b32b0fac8e2b0e574f541">&#9670;&#160;</a></span>m_readOnly</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool suiTable::AbstractTable::m_readOnly = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Estado global de permissão de escrita (<code>true</code> = somente leitura). </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00175">175</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00325">canEditCell()</a>, <a class="el" href="suitable_8cpp_source.html#l00363">getReadOnly()</a> e <a class="el" href="suitable_8cpp_source.html#l00365">setReadOnly()</a>.</p>
+
+</div>
+</div>
+<a id="a948a41855789b09330c0cf11668603c4" name="a948a41855789b09330c0cf11668603c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a948a41855789b09330c0cf11668603c4">&#9670;&#160;</a></span>m_selectedLine</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int suiTable::AbstractTable::m_selectedLine = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Índice da linha selecionada (<code>-1</code> se nenhuma). </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00176">176</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00393">getSelectedLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00432">load()</a>, <a class="el" href="suitable_8cpp_source.html#l00666">suiTable::ComplexTable::load()</a>, <a class="el" href="suitable_8cpp_source.html#l00415">removeLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00382">selectLine()</a> e <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a>.</p>
+
+</div>
+</div>
+<a id="a9a5cc540a9e033af7ac8d66bcce63a30" name="a9a5cc540a9e033af7ac8d66bcce63a30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a5cc540a9e033af7ac8d66bcce63a30">&#9670;&#160;</a></span>m_view</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">oosui::Table* suiTable::AbstractTable::m_view = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Componente <code>oosui::Table</code> da SUI responsável pela visualização. </p>
+
+<p class="definition">Definição na linha <a class="el" href="suitable_8hpp_source.html#l00178">178</a> do arquivo <a class="el" href="suitable_8hpp_source.html">suitable.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="suitable_8cpp_source.html#l00319">~AbstractTable()</a>, <a class="el" href="suitable_8cpp_source.html#l00521">suiTable::TextTable::addColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00493">create()</a>, <a class="el" href="suitable_8cpp_source.html#l00606">suiTable::ComplexTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00531">suiTable::TextTable::insertColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00399">insertLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00432">load()</a>, <a class="el" href="suitable_8cpp_source.html#l00666">suiTable::ComplexTable::load()</a>, <a class="el" href="suitable_8cpp_source.html#l00622">suiTable::ComplexTable::removeColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00548">suiTable::TextTable::removeColumn()</a>, <a class="el" href="suitable_8cpp_source.html#l00415">removeLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00382">selectLine()</a>, <a class="el" href="suitable_8cpp_source.html#l00502">setPosition()</a>, <a class="el" href="suitable_8cpp_source.html#l00508">setSize()</a>, <a class="el" href="suitable_8cpp_source.html#l00335">syncAllToView()</a> e <a class="el" href="suitable_8cpp_source.html#l00329">syncCellToView()</a>.</p>
+
+</div>
+</div>
+<hr/>A documentação para essa classe foi gerada a partir dos seguintes arquivos:<ul>
+<li>libsui/include/<a class="el" href="suitable_8hpp_source.html">suitable.hpp</a></li>
+<li>libsui/src/<a class="el" href="suitable_8cpp_source.html">suitable.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacesui_table.html">suiTable</a></li><li class="navelem"><a class="el" href="classsui_table_1_1_complex_table.html">ComplexTable</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

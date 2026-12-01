@@ -1,0 +1,11 @@
+# Binários e artefatos de compilação (Code::Blocks / MinGW)
+src/bin/
+src/obj/
+*.o
+*.exe
+*.res
+*.depend
+*.workspace.layout
+
+# Arquivos de saída gerados pelos exemplos em execução
+produtos.csv
