@@ -1,4 +1,5 @@
 /**
  * @example suitable_demo.cpp
- * @brief Exemplo didático em C++ usando SUI (`oosui.hpp`) e suiTable (`suitable.hpp`).
+ * @brief Example program using SUI (`oosui.hpp`) and suiTable (`suitable.hpp`): in-place editing,
+ * read-only mode, line and column operations, CSV files and polymorphism through `AbstractTable&`.
  */

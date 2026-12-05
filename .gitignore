@@ -9,3 +9,5 @@ src/obj/
 
 # Arquivos de saída gerados pelos exemplos em execução
 produtos.csv
+TextTable.csv
+ComplexTable.csv

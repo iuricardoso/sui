@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['de_20classes_20uml_0',['Arquitetura e Diagrama de Classes UML',['../uml_architecture.html',1,'index']]],
-  ['diagrama_20de_20classes_20uml_1',['Arquitetura e Diagrama de Classes UML',['../uml_architecture.html',1,'index']]]
+  ['object_20oriented_20tables_20for_20sui_0',['suiTable — Object-Oriented Tables for SUI',['../index.html',1,'']]],
+  ['oriented_20tables_20for_20sui_1',['suiTable — Object-Oriented Tables for SUI',['../index.html',1,'']]]
 ];

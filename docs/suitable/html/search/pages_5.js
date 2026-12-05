@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['na_20sui_0',['Biblioteca suiTable — Tabelas Orientadas a Objetos na SUI',['../index.html',1,'']]]
+  ['tables_20for_20sui_0',['suiTable — Object-Oriented Tables for SUI',['../index.html',1,'']]]
 ];

@@ -1,7 +1,24 @@
 var searchData=
 [
-  ['tabelas_20orientadas_20a_20objetos_20na_20sui_0',['Biblioteca suiTable — Tabelas Orientadas a Objetos na SUI',['../index.html',1,'']]],
-  ['tablecolumn_1',['TableColumn',['../classsui_table_1_1_table_column.html',1,'suiTable::TableColumn'],['../classsui_table_1_1_table_column.html#aea89c8ab32692cb74391a29cf4e5023c',1,'suiTable::TableColumn::TableColumn()']]],
-  ['text_2',['Text',['../group__suitable__lib.html#ggaa428cdb325a1433dfea4655fef5ea524a9dffbf69ffba8bc38bc4e01abf4b1675',1,'suiTable']]],
-  ['texttable_3',['TextTable',['../classsui_table_1_1_text_table.html',1,'suiTable::TextTable'],['../classsui_table_1_1_text_table.html#aa3442f5f09765e56bc10354ddbfdaf10',1,'suiTable::TextTable::TextTable()']]]
+  ['selectline_0',['selectLine',['../classsui_table_1_1_abstract_table.html#a5ae15b3cf97b4e518d24e67f55613d8d',1,'suiTable::AbstractTable']]],
+  ['setalign_1',['setAlign',['../classsui_table_1_1_table_column.html#a0312bf4b3e3228387eb17a8806ee9956',1,'suiTable::TableColumn']]],
+  ['setdecimalplaces_2',['setDecimalPlaces',['../classsui_table_1_1_table_column.html#aa365151906bdc1b8749aa8324b816cf9',1,'suiTable::TableColumn']]],
+  ['setoneditfinished_3',['setOnEditFinished',['../classsui_table_1_1_abstract_table.html#a0e38622b7c4e61b7b8b150cae9fabd51',1,'suiTable::AbstractTable']]],
+  ['setposition_4',['setPosition',['../classsui_table_1_1_abstract_table.html#afcd68233cecaea8abab8ddd6350f1962',1,'suiTable::AbstractTable']]],
+  ['setreadonly_5',['setReadOnly',['../classsui_table_1_1_table_column.html#a91039b0e32fe703b930eed111c143345',1,'suiTable::TableColumn::setReadOnly()'],['../classsui_table_1_1_abstract_table.html#a40fcf625d345a5b84234b5e1276ea490',1,'suiTable::AbstractTable::setReadOnly(bool readOnly)']]],
+  ['setsize_6',['setSize',['../classsui_table_1_1_abstract_table.html#af7d44877383fd8450d08874ea4336e7f',1,'suiTable::AbstractTable']]],
+  ['settitle_7',['setTitle',['../classsui_table_1_1_table_column.html#a7613298febfcdbb3fb5894eb4c0ca921',1,'suiTable::TableColumn']]],
+  ['settype_8',['setType',['../classsui_table_1_1_table_column.html#a68c884da309d47a5b496f97c60bdcb7b',1,'suiTable::TableColumn']]],
+  ['setvalidator_9',['setValidator',['../classsui_table_1_1_table_column.html#aa031851db3741a83bcfa372dbcb94c27',1,'suiTable::TableColumn']]],
+  ['setwidth_10',['setWidth',['../classsui_table_1_1_table_column.html#ac82b3012f108651c2218076e9b582c2a',1,'suiTable::TableColumn']]],
+  ['start_11',['Quick start',['../index.html#suitable_quickstart',1,'']]],
+  ['status_12',['In-place editing and edit status',['../index.html#suitable_editing',1,'']]],
+  ['sui_13',['suiTable — Object-Oriented Tables for SUI',['../index.html',1,'']]],
+  ['suitable_14',['suiTable',['../namespacesui_table.html',1,'']]],
+  ['suitable_20—_20object_20oriented_20tables_20for_20sui_15',['suiTable — Object-Oriented Tables for SUI',['../index.html',1,'']]],
+  ['suitable_20library_16',['suiTable library',['../group__suitable__lib.html',1,'']]],
+  ['suitable_2ecpp_17',['suitable.cpp',['../suitable_8cpp.html',1,'']]],
+  ['suitable_2ehpp_18',['suitable.hpp',['../suitable_8hpp.html',1,'']]],
+  ['syncalltoview_19',['syncAllToView',['../classsui_table_1_1_abstract_table.html#adf84b0eab9b4f78ffd3e6c44852ef2e8',1,'suiTable::AbstractTable']]],
+  ['synccelltoview_20',['syncCellToView',['../classsui_table_1_1_abstract_table.html#a6628148b3034d2bacc0b4a7405591d20',1,'suiTable::AbstractTable']]]
 ];

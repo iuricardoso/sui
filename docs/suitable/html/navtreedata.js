@@ -24,38 +24,47 @@
 */
 var NAVTREE =
 [
-  [ "suiTable — Tabelas OO para SUI", "index.html", [
-    [ "Biblioteca suiTable — Tabelas Orientadas a Objetos na SUI", "index.html", "index" ],
-    [ "Tópicos", "topics.html", "topics" ],
+  [ "suiTable — Object-Oriented Tables for SUI", "index.html", [
+    [ "Overview", "index.html#suitable_overview", null ],
+    [ "Quick start", "index.html#suitable_quickstart", null ],
+    [ "In-place editing and edit status", "index.html#suitable_editing", null ],
+    [ "Object-oriented design", "index.html#suitable_oop", null ],
+    [ "Navigation", "index.html#suitable_nav", null ],
+    [ "UML Class Diagram", "uml_architecture.html", [
+      [ "Class diagram", "uml_architecture.html#uml_diagram", null ],
+      [ "In-place edit flow", "uml_architecture.html#uml_edit_flow", null ]
+    ] ],
+    [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
-      [ "Lista de Namespaces", "namespaces.html", "namespaces_dup" ],
-      [ "Membros do namespace", "namespacemembers.html", [
-        [ "Todos", "namespacemembers.html", null ],
-        [ "Enumerações", "namespacemembers_enum.html", null ]
+      [ "Namespace List", "namespaces.html", "namespaces_dup" ],
+      [ "Namespace Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Enumerations", "namespacemembers_enum.html", null ]
       ] ]
     ] ],
     [ "Classes", "annotated.html", [
-      [ "Lista de Classes", "annotated.html", "annotated_dup" ],
-      [ "Índice dos Componentes", "classes.html", null ],
-      [ "Hierarquia de Classes", "hierarchy.html", "hierarchy" ],
-      [ "Membros de classe", "functions.html", [
-        [ "Todos", "functions.html", null ],
-        [ "Funções", "functions_func.html", null ],
-        [ "Variáveis", "functions_vars.html", null ],
-        [ "Definições de Tipos", "functions_type.html", null ]
+      [ "Class List", "annotated.html", "annotated_dup" ],
+      [ "Class Index", "classes.html", null ],
+      [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
+      [ "Class Members", "functions.html", [
+        [ "All", "functions.html", null ],
+        [ "Functions", "functions_func.html", null ],
+        [ "Variables", "functions_vars.html", null ],
+        [ "Typedefs", "functions_type.html", null ]
       ] ]
     ] ],
-    [ "Arquivos", "files.html", [
-      [ "Lista de Arquivos", "files.html", "files_dup" ]
+    [ "Files", "files.html", [
+      [ "File List", "files.html", "files_dup" ]
     ] ],
-    [ "Exemplos", "examples.html", "examples" ]
+    [ "Examples", "examples.html", "examples" ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"uml_architecture.html"
 ];
 
-var SYNCONMSG = 'clique para desativar a sincronização do painel';
-var SYNCOFFMSG = 'clique para ativar a sincronização do painel';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';

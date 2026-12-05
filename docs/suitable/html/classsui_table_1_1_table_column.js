@@ -1,7 +1,7 @@
 var classsui_table_1_1_table_column =
 [
     [ "ValidatorFn", "classsui_table_1_1_table_column.html#a24e06a8a4bb0c3f5902a5748beedce48", null ],
-    [ "TableColumn", "classsui_table_1_1_table_column.html#aea89c8ab32692cb74391a29cf4e5023c", null ],
+    [ "TableColumn", "classsui_table_1_1_table_column.html#a3209b500ee3b6583c6c3ee1de7a1f273", null ],
     [ "format", "classsui_table_1_1_table_column.html#a0958383253ea621266a00ce40dc58833", null ],
     [ "getAlign", "classsui_table_1_1_table_column.html#a1ab98628d322646d48e0983628d635e9", null ],
     [ "getDecimalPlaces", "classsui_table_1_1_table_column.html#a0dbc2f1fd9d915692f48bd37ecb19edf", null ],

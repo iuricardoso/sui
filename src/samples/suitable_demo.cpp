@@ -7,138 +7,180 @@
 using namespace oosui;
 using namespace suiTable;
 
-std::string testarEdicaoPolimorfica(AbstractTable& tabela,
-                                    int linha,
-                                    int coluna,
-                                    const std::string& valor) {
-    bool ok = tabela.edit(linha, coluna, valor);
-    return tabela.getTableType() + ": " +
-           (ok ? "aceitou \"" + tabela.getCellValue(linha, coluna) + "\""
-               : "rejeitou valor");
-}
-
 struct AppContext {
-    Window* win;
-    TextTable* texto;
-    ComplexTable* produtos;
+    TextTable* tabelaTexto;
+    ComplexTable* tabelaProdutos;
+    AbstractTable* alvo;
+    Button* btnAlvo;
     Input* inValor;
     Output* outStatus;
 };
 
-void cbTestarPolimorfismo(Component&, void* userData) {
-    AppContext* ctx = static_cast<AppContext*>(userData);
-    std::string valor = ctx->inValor->getText();
-
-    std::string r1 = testarEdicaoPolimorfica(*ctx->texto, 0, 1, valor);
-    std::string r2 = testarEdicaoPolimorfica(*ctx->produtos, 0, 2, valor);
-
-    ctx->outStatus->setText(r1 + " | " + r2);
-}
-
-void cbEditarCelula(Component&, void* userData) {
-    AppContext* ctx = static_cast<AppContext*>(userData);
-    ctx->produtos->selectLine(0);
-    if (ctx->produtos->edit(0, 2)) {
-        ctx->outStatus->setText("Novo preço: " + ctx->produtos->getCellValue(0, 2));
-    } else if (ctx->produtos->getReadOnly()) {
-        ctx->outStatus->setText("Edição bloqueada (tabela em somente leitura).");
+std::string descreverStatus(EditStatus status) {
+    switch (status) {
+    case EditStatus::Confirmed: return "valor confirmado";
+    case EditStatus::Cancelled: return "edição cancelada";
+    case EditStatus::Invalid:   return "valor inválido para a coluna";
+    case EditStatus::Blocked:   return "edição bloqueada";
+    default:                    return "nenhuma edição";
     }
 }
 
-void cbAlternarReadOnly(Component&, void* userData) {
+std::string gravarValor(AbstractTable& tabela, int linha, int coluna, const std::string& valor) {
+    tabela.edit(linha, coluna, valor);
+    return tabela.getTableType() + ": " + descreverStatus(tabela.getLastEditStatus());
+}
+
+void aoTerminarEdicao(AbstractTable& tabela, int linha, int coluna, EditStatus status, void* userData) {
     AppContext* ctx = static_cast<AppContext*>(userData);
-    bool novoEstado = !ctx->produtos->getReadOnly();
-    ctx->produtos->setReadOnly(novoEstado);
-    ctx->outStatus->setText(
-        std::string("ComplexTable readOnly = ") + (novoEstado ? "true (bloqueada)" : "false (editável)")
-    );
+    ctx->outStatus->setText(tabela.getTableType() + " [linha " + std::to_string(linha + 1) + ", " +
+                            tabela.getColumnTitle(coluna) + "]: " + descreverStatus(status));
+}
+
+void cbAlternarAlvo(Component&, void* userData) {
+    AppContext* ctx = static_cast<AppContext*>(userData);
+    if (ctx->alvo == ctx->tabelaTexto) {
+        ctx->alvo = ctx->tabelaProdutos;
+    } else {
+        ctx->alvo = ctx->tabelaTexto;
+    }
+    ctx->btnAlvo->setLabel("Tabela alvo: " + ctx->alvo->getTableType());
+    ctx->outStatus->setText("Botões agora atuam sobre a " + ctx->alvo->getTableType() + ".");
 }
 
 void cbInserirLinha(Component&, void* userData) {
     AppContext* ctx = static_cast<AppContext*>(userData);
-    ctx->produtos->insertLine(0);
-    ctx->produtos->edit(0, 0, "999");
-    ctx->produtos->edit(0, 1, "Item Novo");
-    ctx->produtos->edit(0, 2, "49.90");
-    ctx->produtos->selectLine(0);
-    ctx->outStatus->setText("Linha inserida no índice 0 e selecionada.");
+    AbstractTable& tabela = *ctx->alvo;
+    int selecionada = tabela.getSelectedLine();
+    if (selecionada >= 0) {
+        tabela.insertLine(selecionada);
+        tabela.selectLine(selecionada);
+    } else {
+        tabela.addLine();
+        tabela.selectLine(tabela.getLineCount() - 1);
+    }
+    ctx->outStatus->setText(tabela.getTableType() + ": linha inserida.");
 }
 
 void cbRemoverLinha(Component&, void* userData) {
     AppContext* ctx = static_cast<AppContext*>(userData);
-    if (ctx->produtos->getLineCount() > 0) {
-        ctx->produtos->removeLine(0);
-        ctx->outStatus->setText("Linha 0 removida. Restam " + std::to_string(ctx->produtos->getLineCount()) + " linha(s).");
-    } else {
-        ctx->outStatus->setText("Não há linhas para remover.");
+    AbstractTable& tabela = *ctx->alvo;
+    int selecionada = tabela.getSelectedLine();
+    if (selecionada < 0) {
+        ctx->outStatus->setText("Selecione uma linha da " + tabela.getTableType() + ".");
+        return;
     }
+    tabela.removeLine(selecionada);
+    ctx->outStatus->setText(tabela.getTableType() + ": linha " + std::to_string(selecionada + 1) + " removida.");
+}
+
+void cbAdicionarColuna(Component&, void* userData) {
+    AppContext* ctx = static_cast<AppContext*>(userData);
+    AbstractTable& tabela = *ctx->alvo;
+    tabela.addColumn();
+    ctx->outStatus->setText(tabela.getTableType() + ": coluna \"" +
+                            tabela.getColumnTitle(tabela.getColumnCount() - 1) + "\" adicionada.");
+}
+
+void cbRemoverColuna(Component&, void* userData) {
+    AppContext* ctx = static_cast<AppContext*>(userData);
+    AbstractTable& tabela = *ctx->alvo;
+    if (tabela.getColumnCount() == 0) {
+        ctx->outStatus->setText(tabela.getTableType() + ": não há colunas.");
+        return;
+    }
+    tabela.removeColumn(tabela.getColumnCount() - 1);
+    ctx->outStatus->setText(tabela.getTableType() + ": última coluna removida.");
+}
+
+void cbAlternarSomenteLeitura(Component&, void* userData) {
+    AppContext* ctx = static_cast<AppContext*>(userData);
+    AbstractTable& tabela = *ctx->alvo;
+    tabela.setReadOnly(!tabela.getReadOnly());
+    ctx->outStatus->setText(tabela.getTableType() +
+                            (tabela.getReadOnly() ? ": somente leitura (duplo clique bloqueado)."
+                                                  : ": edição liberada (duplo clique edita)."));
 }
 
 void cbExportarCsv(Component&, void* userData) {
     AppContext* ctx = static_cast<AppContext*>(userData);
-    std::string csv = ctx->produtos->convertToString();
-
-    std::ofstream arquivo("produtos.csv");
-    if (arquivo.is_open()) {
-        arquivo << csv;
-        arquivo.close();
-        ctx->outStatus->setText("Arquivo produtos.csv salvo com sucesso!");
-        ShowMessage(ctx->win->getHWND(), "Arquivo produtos.csv salvo!\n\n" + csv, "CSV da ComplexTable");
-    } else {
-        ctx->outStatus->setText("Erro ao criar o arquivo produtos.csv.");
-        ShowMessage(ctx->win->getHWND(), "Não foi possível gravar produtos.csv.", "Erro");
+    AbstractTable& tabela = *ctx->alvo;
+    std::string nomeArquivo = tabela.getTableType() + ".csv";
+    std::ofstream arquivo(nomeArquivo);
+    if (!arquivo.is_open()) {
+        ctx->outStatus->setText("Não foi possível gravar " + nomeArquivo + ".");
+        return;
     }
+    arquivo << tabela.convertToString();
+    ctx->outStatus->setText(nomeArquivo + " salvo.");
 }
 
 void cbCarregarCsv(Component&, void* userData) {
     AppContext* ctx = static_cast<AppContext*>(userData);
-    std::ifstream arquivo("produtos.csv");
-    if (arquivo.is_open()) {
-        std::ostringstream ss;
-        ss << arquivo.rdbuf();
-        ctx->produtos->load(ss.str());
-        ctx->outStatus->setText("Arquivo produtos.csv carregado via load()!");
-    } else {
-        ctx->outStatus->setText("Salve produtos.csv primeiro usando Exportar CSV.");
+    AbstractTable& tabela = *ctx->alvo;
+    std::string nomeArquivo = tabela.getTableType() + ".csv";
+    std::ifstream arquivo(nomeArquivo);
+    if (!arquivo.is_open()) {
+        ctx->outStatus->setText("Exporte " + nomeArquivo + " primeiro.");
+        return;
     }
+    std::ostringstream conteudo;
+    conteudo << arquivo.rdbuf();
+    tabela.load(conteudo.str());
+    ctx->outStatus->setText(nomeArquivo + " carregado.");
+}
+
+void cbTestarPolimorfismo(Component&, void* userData) {
+    AppContext* ctx = static_cast<AppContext*>(userData);
+    std::string valor = ctx->inValor->getText();
+    std::string r1 = gravarValor(*ctx->tabelaTexto, 0, 1, valor);
+    std::string r2 = gravarValor(*ctx->tabelaProdutos, 0, 2, valor);
+    ctx->outStatus->setText(r1 + " | " + r2);
 }
 
 int main() {
-    Window win("SUI + suiTable (POO em C++)");
+    Window win("SUI + suiTable", 80, 20);
+
+    Label dica("Duplo clique numa célula para editar.");
 
     TextTable tabelaTexto;
     tabelaTexto.addColumn("Tópico");
     tabelaTexto.addColumn("Descrição");
-    tabelaTexto.load("POO,Herança e Polimorfismo\nCSV,Leitura e escrita");
+    tabelaTexto.load("POO,Herança e polimorfismo\nCSV,Leitura e escrita");
 
     ComplexTable tabelaProdutos;
-    TableColumn colCodigo("Código", 80, ColumnType::Integer, ColumnAlign::Center);
-    TableColumn colProduto("Produto", 120, ColumnType::Text, ColumnAlign::Left);
-    TableColumn colPreco("Preço", 90, ColumnType::Decimal, ColumnAlign::Right);
-
-    tabelaProdutos.addColumn(colCodigo);
-    tabelaProdutos.addColumn(colProduto);
-    tabelaProdutos.addColumn(colPreco);
+    tabelaProdutos.addColumn(TableColumn("Código", 70, ColumnType::Integer, ColumnAlign::Center));
+    tabelaProdutos.addColumn(TableColumn("Produto", 110, ColumnType::Text));
+    tabelaProdutos.addColumn(TableColumn("Preço", 90, ColumnType::Decimal, ColumnAlign::Right));
     tabelaProdutos.load("101,Teclado,249.9\n102,Mouse,135");
 
-    Input inValor("Valor para teste polimórfico:", "399.9");
-    Button btnPolimorfismo("Testar Polimorfismo (AbstractTable&)");
-    Button btnEditar("Editar Preço da Linha 1");
-    Button btnReadOnly("Alternar Somente Leitura (readOnly)");
-    Button btnInserir("Inserir Linha no Índice 0");
-    Button btnRemover("Remover Linha 0");
-    Button btnCsv("Exportar CSV (produtos.csv)");
-    Button btnCarregar("Recarregar CSV (load)");
+    Button btnAlvo("Tabela alvo: TextTable", 0, 0, 0, 28);
+    Button btnInserirLinha("Inserir linha", 0, 0, 0, 28);
+    Button btnRemoverLinha("Remover linha selecionada", 0, 0, 0, 28);
+    Button btnAdicionarColuna("Adicionar coluna", 0, 0, 0, 28);
+    Button btnRemoverColuna("Remover última coluna", 0, 0, 0, 28);
+    Button btnSomenteLeitura("Alternar somente leitura", 0, 0, 0, 28);
+    Button btnExportar("Exportar CSV", 0, 0, 0, 28);
+    Button btnCarregar("Carregar CSV", 0, 0, 0, 28);
+
+    Input inValor("Valor para o teste polimórfico:", "399.9");
+    Button btnPolimorfismo("Gravar valor nas duas tabelas", 0, 0, 0, 28);
     Output outStatus("Resultado:");
 
-    AppContext ctx{&win, &tabelaTexto, &tabelaProdutos, &inValor, &outStatus};
-    btnPolimorfismo.setCallback(cbTestarPolimorfismo, &ctx);
-    btnEditar.setCallback(cbEditarCelula, &ctx);
-    btnReadOnly.setCallback(cbAlternarReadOnly, &ctx);
-    btnInserir.setCallback(cbInserirLinha, &ctx);
-    btnRemover.setCallback(cbRemoverLinha, &ctx);
-    btnCsv.setCallback(cbExportarCsv, &ctx);
+    AppContext ctx{&tabelaTexto, &tabelaProdutos, &tabelaTexto, &btnAlvo, &inValor, &outStatus};
+
+    tabelaTexto.setOnEditFinished(aoTerminarEdicao, &ctx);
+    tabelaProdutos.setOnEditFinished(aoTerminarEdicao, &ctx);
+
+    btnAlvo.setCallback(cbAlternarAlvo, &ctx);
+    btnInserirLinha.setCallback(cbInserirLinha, &ctx);
+    btnRemoverLinha.setCallback(cbRemoverLinha, &ctx);
+    btnAdicionarColuna.setCallback(cbAdicionarColuna, &ctx);
+    btnRemoverColuna.setCallback(cbRemoverColuna, &ctx);
+    btnSomenteLeitura.setCallback(cbAlternarSomenteLeitura, &ctx);
+    btnExportar.setCallback(cbExportarCsv, &ctx);
     btnCarregar.setCallback(cbCarregarCsv, &ctx);
+    btnPolimorfismo.setCallback(cbTestarPolimorfismo, &ctx);
 
     win.show();
     win.runEventLoop();

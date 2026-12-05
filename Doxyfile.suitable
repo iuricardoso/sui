@@ -1,12 +1,12 @@
 # Doxyfile dedicado à extensão suiTable
 
 DOXYFILE_ENCODING      = UTF-8
-PROJECT_NAME           = "suiTable — Tabelas OO para SUI"
-PROJECT_NUMBER         = "1.0"
-PROJECT_BRIEF          = "Componente orientado a objetos de tabela (AbstractTable, TextTable, ComplexTable, TableColumn)"
+PROJECT_NAME           = "suiTable — Object-Oriented Tables for SUI"
+PROJECT_NUMBER         = "1.1"
+PROJECT_BRIEF          = "Table components for SUI (AbstractTable, TextTable, ComplexTable, TableColumn) by Gabriel Souza da Silva and Pedro Luis Dos Santos Morello"
 OUTPUT_DIRECTORY       = docs/suitable
 CREATE_SUBDIRS         = NO
-OUTPUT_LANGUAGE        = Brazilian
+OUTPUT_LANGUAGE        = English
 BRIEF_MEMBER_DESC      = YES
 REPEAT_BRIEF           = YES
 INLINE_INHERITED_MEMB  = YES

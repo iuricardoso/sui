@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['text_0',['Text',['../group__suitable__lib.html#ggaa428cdb325a1433dfea4655fef5ea524a9dffbf69ffba8bc38bc4e01abf4b1675',1,'suiTable']]]
+  ['right_0',['Right',['../group__suitable__lib.html#gga96f6425be83dfa3776d17ddebbec8808a92b09c7c48c520c3c55e497875da437c',1,'suiTable']]]
 ];

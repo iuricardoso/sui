@@ -1,4 +1,4 @@
 var topics =
 [
-    [ "Biblioteca suiTable (SUI C++ OO)", "group__suitable__lib.html", "group__suitable__lib" ]
+    [ "suiTable library", "group__suitable__lib.html", "group__suitable__lib" ]
 ];
